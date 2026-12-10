@@ -1,0 +1,49 @@
+{
+ "n": 12,
+ "date": "2026-12-16",
+ "slot": "pm",
+ "slug": "laravel-queue-emails",
+ "category": "Laravel",
+ "file": "OrderController.php",
+ "title": "المستخدم <span>مستني</span> عشان إيميل يتبعت؟",
+ "sub": "ابعت الإيميل في الـ <bdi class=\"num\">Queue</bdi>",
+ "og_title": "متخليش المستخدم يستنى الإيميل: Laravel Queues",
+ "og_desc": "ShouldQueue بيخلي الـ Response يرجع فوراً والإيميل يتبعت في الخلفية",
+ "visual": {
+  "type": "code",
+  "lines": [
+   {
+    "h": "<span class=\"c\">// user waits 2-3 seconds</span>"
+   },
+   {
+    "h": "Mail::<span class=\"f\">to</span>(<span class=\"v\">$user</span>)-><span class=\"f\">send</span>(<span class=\"k\">new</span> OrderPlaced(<span class=\"v\">$order</span>));",
+    "c": "hr"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\">// response returns now</span>"
+   },
+   {
+    "h": "<span class=\"k\">class</span> OrderPlaced <span class=\"k\">extends</span> Mailable",
+    "c": "hp"
+   },
+   {
+    "h": "    <span class=\"k\">implements</span> ShouldQueue",
+    "c": "hp"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\">// run the worker</span>"
+   },
+   {
+    "h": "php artisan <span class=\"f\">queue:work</span>",
+    "c": "hl"
+   }
+  ]
+ },
+ "text": "لما المستخدم يعمل أوردر، ليه يستنى 3 ثواني عشان إيميل التأكيد يتبعت؟\n\nإرسال الإيميل معناه اتصال بسيرفر خارجي، وده ممكن ياخد ثواني، ولو سيرفر الإيميل وقع، الطلب كله ممكن يفشل.\n\nالحل في Laravel بسيط: خلي الـ Mailable يعمل implements لـ ShouldQueue.\nكده لما تعمل Mail::send، Laravel بيحط الإيميل في الـ Queue ويرجع الـ Response للمستخدم فوراً، والإيميل بيتبعت في الخلفية.\n\nاللي محتاجه:\n• Queue driver غير sync، زي database أو redis، في ملف .env.\n• Worker شغال على السيرفر بـ php artisan queue:work، ويفضل يكون تحت Supervisor عشان لو وقف يشتغل تاني.\n• حدد عدد المحاولات لو الإرسال فشل، وفي Laravel 13 تقدر تكتبها Attribute فوق الكلاس.\n\nونفس الفكرة لأي حاجة تقيلة: إشعارات، تقارير PDF، رفع صور، أو API خارجي.\n\nإيه أكتر حاجة بتحطها في الـ Queue في مشاريعك؟\n\n#Laravel #PHP #Backend #Performance #WebDevelopment"
+}

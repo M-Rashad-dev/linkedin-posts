@@ -1,0 +1,55 @@
+{
+ "n": 7,
+ "date": "2026-12-14",
+ "slot": "am",
+ "slug": "git-habits",
+ "category": "Git",
+ "file": "terminal",
+ "title": "<span>4 عادات</span> في Git هتريحك قدام",
+ "sub": "خصوصاً لو بتشتغل في فريق",
+ "og_title": "4 عادات في Git هتريحك قدام",
+ "og_desc": "Commits صغيرة، رسايل واضحة، Branch لكل حاجة، ومراجعة قبل الـ Push",
+ "visual": {
+  "type": "code",
+  "lines": [
+   {
+    "h": "<span class=\"c\"># 1. small commits, clear messages</span>"
+   },
+   {
+    "h": "git <span class=\"f\">commit</span> -m <span class=\"s\">\"fix: wrong total in cart\"</span>",
+    "c": "hp"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\"># 2. one branch per task</span>"
+   },
+   {
+    "h": "git <span class=\"f\">switch</span> -c feature/booking-filter",
+    "c": "hp"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\"># 3. review before you push</span>"
+   },
+   {
+    "h": "git <span class=\"f\">diff</span> --staged",
+    "c": "hl"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\"># 4. never</span>"
+   },
+   {
+    "h": "git <span class=\"f\">push</span> --force",
+    "c": "hr"
+   }
+  ]
+ },
+ "text": "Git مش بس أوامر بتحفظها، ده طريقة شغل.\nودي 4 عادات لو بدأت بيهم من بدري هتشكر نفسك بعدين:\n\n1. Commits صغيرة ورسالة واضحة\nكل Commit يعمل حاجة واحدة، والرسالة تقول عمل إيه. مثلاً: fix wrong total in cart.\nمش update أو changes أو asdf.\n\n2. Branch لكل مهمة\nمتشتغلش على main مباشرة. كل Feature أو إصلاح ليه Branch، وكده لو حاجة باظت مش هتأثر على الباقي.\n\n3. راجع قبل ما تعمل Push\ngit diff --staged بيوريك بالظبط إيه اللي داخل في الـ Commit. هتلاقي فيه console.log وdd منسيين أكتر ما تتخيل.\n\n4. متعملش push --force على Branch مشترك\nممكن تمسح شغل زميلك في ثانية. لو لازم، استخدم --force-with-lease.\n\nإيه أكتر رسالة Commit غريبة شفتها؟\n\n#Git #GitHub #Programming #SoftwareEngineering #Teamwork"
+}

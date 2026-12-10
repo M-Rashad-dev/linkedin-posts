@@ -1,0 +1,47 @@
+{
+ "n": 4,
+ "date": "2026-12-12",
+ "slot": "pm",
+ "slug": "react-you-might-not-need-useeffect",
+ "category": "React",
+ "file": "Cart.jsx",
+ "title": "مش كل حاجة محتاجة <span class=\"lat\">useEffect</span>",
+ "sub": "القيمة اللي بتتحسب من الـ State <span>احسبها وخلاص</span>",
+ "og_title": "مش كل حاجة في React محتاجة useEffect",
+ "og_desc": "Derived State: احسب القيمة أثناء الـ Render بدل State زيادة وEffect",
+ "visual": {
+  "type": "code",
+  "lines": [
+   {
+    "h": "<span class=\"c\">// extra state + effect</span>"
+   },
+   {
+    "h": "<span class=\"k\">const</span> [total, setTotal] = <span class=\"f\">useState</span>(0);",
+    "c": "hr"
+   },
+   {
+    "h": "<span class=\"f\">useEffect</span>(() => {",
+    "c": "hr"
+   },
+   {
+    "h": "  <span class=\"f\">setTotal</span>(items.<span class=\"f\">reduce</span>(sum, 0));",
+    "c": "hr"
+   },
+   {
+    "h": "}, [items]);",
+    "c": "hr"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\">// just calculate it</span>"
+   },
+   {
+    "h": "<span class=\"k\">const</span> total = items.<span class=\"f\">reduce</span>(sum, 0);",
+    "c": "hp"
+   }
+  ]
+ },
+ "text": "من أكتر الأخطاء اللي بشوفها في كود React: State زيادة وuseEffect وظيفتهم بس يحسبوا قيمة من State تانية.\n\nمثال: عندك سلة مشتريات وعاوز تعرض الإجمالي.\nناس كتير بتعمل State اسمها total، وuseEffect كل ما items تتغير يحسب الإجمالي ويعمل setTotal.\n\nالمشكلة:\n• الكومبوننت بيعمل Render مرتين بدل مرة.\n• فيه لحظة الإجمالي بيكون قديم ومش متزامن مع المنتجات.\n• كود أطول وأصعب في القراية.\n\nالحل أبسط بكتير: الإجمالي مش State، ده قيمة بتتحسب من items.\nاكتبه متغير عادي جوه الكومبوننت، وهيتحسب صح في كل Render.\n\nولو الحساب تقيل فعلاً، استخدم useMemo، أو React Compiler اللي بيعمل ده لوحده.\n\nالقاعدة: لو تقدر تحسب القيمة من الـ Props أو الـ State، متخزنهاش في State.\n\nإنت شايف أكتر استخدام غلط لـ useEffect إيه؟\n\n#React #JavaScript #Frontend #WebDevelopment #CleanCode"
+}

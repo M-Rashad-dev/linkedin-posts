@@ -1,0 +1,47 @@
+{
+ "n": 13,
+ "date": "2026-12-17",
+ "slot": "am",
+ "slug": "laravel-rate-limiting-login",
+ "category": "Security",
+ "file": "AppServiceProvider.php",
+ "title": "صفحة الـ <span class=\"lat\">Login</span> بتاعتك مفتوحة لـ <span class=\"lat\">Brute Force</span>؟",
+ "sub": "<bdi class=\"num\">5</bdi> محاولات في الدقيقة وكفاية",
+ "og_title": "Rate Limiting لصفحة الـ Login في Laravel",
+ "og_desc": "إزاي تحمي الـ Login والـ OTP من Brute Force بسطرين",
+ "visual": {
+  "type": "code",
+  "lines": [
+   {
+    "h": "<span class=\"c\">// 5 attempts per minute</span>"
+   },
+   {
+    "h": "RateLimiter::<span class=\"f\">for</span>(<span class=\"s\">'login'</span>, <span class=\"k\">function</span> (<span class=\"v\">$request</span>) {",
+    "c": "hp"
+   },
+   {
+    "h": "    <span class=\"k\">return</span> Limit::<span class=\"f\">perMinute</span>(5)",
+    "c": "hp"
+   },
+   {
+    "h": "        -><span class=\"f\">by</span>(<span class=\"v\">$request</span>-><span class=\"f\">input</span>(<span class=\"s\">'phone'</span>).<span class=\"v\">$request</span>-><span class=\"f\">ip</span>());",
+    "c": "hp"
+   },
+   {
+    "h": "});",
+    "c": "hp"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\">// routes/web.php</span>"
+   },
+   {
+    "h": "-><span class=\"f\">middleware</span>(<span class=\"s\">'throttle:login'</span>);",
+    "c": "hl"
+   }
+  ]
+ },
+ "text": "لو صفحة الدخول عندك بتسمح بعدد لا نهائي من المحاولات، أي حد يقدر يجرب آلاف الباسوردات على حساب واحد في دقايق.\nونفس الكلام على أكواد الـ OTP: كود من 6 أرقام يعني مليون احتمال بس، ومن غير حد للمحاولات ده رقم صغير جداً.\n\nفي Laravel الحماية دي سطرين:\n1. تعرّف Rate Limiter في AppServiceProvider: 5 محاولات في الدقيقة لكل رقم موبايل أو إيميل مع الـ IP.\n2. تحط middleware اسمه throttle:login على الـ Route.\n\nبعد المحاولة الخامسة، Laravel بيرجع 429 Too Many Requests لوحده لحد ما الدقيقة تخلص.\n\nليه بالرقم والـ IP مع بعض؟\nلو بالـ IP بس، المهاجم يغيّر الـ IP ويكمل. ولو بالرقم بس، أي حد يقدر يقفل حساب حد تاني بمحاولات غلط.\n\nومتنساش تعمل نفس الحماية على: إرسال الـ OTP، ونسيت كلمة السر، وأي API بيبعت SMS أو إيميل، لأن دول بيكلفوك فلوس كمان.\n\nعندك Rate Limiting على الـ Login في مشاريعك؟\n\n#Laravel #CyberSecurity #PHP #Backend #WebDevelopment"
+}

@@ -1,0 +1,32 @@
+{
+ "n": 14,
+ "date": "2026-12-17",
+ "slot": "pm",
+ "slug": "monolith-vs-microservices",
+ "category": "نقاش",
+ "file": "architecture.md",
+ "title": "أول مشروع ليك: <span class=\"lat\">Monolith</span> ولا <span class=\"lat\">Microservices</span>؟",
+ "sub": "نقاش مهم قبل ما تكتب أول سطر",
+ "og_title": "Monolith ولا Microservices لمشروعك الأول؟",
+ "og_desc": "نقاش: امتى التقسيم بيفيد وامتى بيعقد الدنيا",
+ "visual": {
+  "type": "poll",
+  "q": "مشروع جديد وفريق صغير؟",
+  "opts": [
+   {
+    "h": "Monolith منظم",
+    "w": 0,
+    "on": true
+   },
+   {
+    "h": "Microservices من الأول",
+    "w": 0
+   },
+   {
+    "h": "على حسب المشروع",
+    "w": 0
+   }
+  ]
+ },
+ "text": "سؤال بيتسأل كتير: أبدأ المشروع Microservices عشان يبقى Scalable من الأول؟\n\nرأيي: لمشروع جديد وفريق صغير، ابدأ Monolith منظم.\n\nليه؟\n• Microservices معناها Deploy لأكتر من سيرفس، وشبكة بينهم، وداتابيز منفصلة، ومراقبة لكل حاجة. ده شغل كبير على فريق من 2 أو 3.\n• في الأول إنت لسه مش عارف حدود المشروع هتتقسم إزاي، ولو قسمت غلط هتدفع التمن بعدين.\n• Monolith كويس بيستحمل حاجات أكبر بكتير مما الناس متخيلة، بالـ Cache والـ Queues والـ Indexes الصح.\n\nامتى التقسيم بيبقى منطقي؟\nلما جزء معين بيحتاج Scaling لوحده، أو فيه فريق منفصل بيشتغل عليه، أو لما الـ Deploy بقى بيوقف الكل.\n\nولو بتبني Monolith، قسّمه من جوه Modules واضحة، عشان لو احتجت تفصل جزء بعدين يبقى سهل.\n\nإنت مع مين؟ وإيه اللي خلاك تختار كده في آخر مشروع؟\n\n#SoftwareArchitecture #Microservices #Backend #Laravel #SystemDesign"
+}

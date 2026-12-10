@@ -1,0 +1,49 @@
+{
+ "n": 9,
+ "date": "2026-12-15",
+ "slot": "am",
+ "slug": "laravel-sql-injection-whereraw",
+ "category": "Security",
+ "file": "SearchController.php",
+ "title": "<span class=\"lat\">whereRaw</span> ممكن يفتح <span>ثغرة</span> في مشروعك",
+ "sub": "الـ Eloquent بيحميك… لحد ما تكتب Raw",
+ "og_title": "whereRaw ممكن يفتح SQL Injection في مشروع Laravel",
+ "og_desc": "إزاي تستخدم Bindings وتقفل الثغرة",
+ "visual": {
+  "type": "code",
+  "lines": [
+   {
+    "h": "<span class=\"c\">// SQL Injection</span>"
+   },
+   {
+    "h": "User::<span class=\"f\">whereRaw</span>(",
+    "c": "hr"
+   },
+   {
+    "h": "  <span class=\"s\">\"name = '$name'\"</span>);",
+    "c": "hr"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\">// safe: use bindings</span>"
+   },
+   {
+    "h": "User::<span class=\"f\">whereRaw</span>(<span class=\"s\">'name = ?'</span>, [<span class=\"v\">$name</span>]);",
+    "c": "hp"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\">// or simply</span>"
+   },
+   {
+    "h": "User::<span class=\"f\">where</span>(<span class=\"s\">'name'</span>, <span class=\"v\">$name</span>);",
+    "c": "hp"
+   }
+  ]
+ },
+ "text": "Eloquent بيحميك من SQL Injection في الطبيعي، لأنه بيستخدم Bindings من غير ما تاخد بالك.\nبس أول ما تكتب Raw Query وتحط جواها متغير جاي من المستخدم، الحماية دي بتروح.\n\nالمثال الخطير:\nUser::whereRaw(\"name = '$name'\")\n\nلو المستخدم كتب في خانة البحث حاجة زي: ' OR 1=1 --\nالـ Query هترجع كل المستخدمين، وممكن الموضوع يوصل لحاجات أسوأ من كده.\n\nالحل: استخدم Bindings، وسيب Laravel يتعامل مع القيمة:\nUser::whereRaw('name = ?', [$name])\n\nأو أبسط، متستخدمش Raw أصلاً لو مش محتاجه:\nUser::where('name', $name)\n\nونفس الكلام على DB::select وselectRaw وorderByRaw.\nوخصوصاً orderByRaw، لأن ناس كتير بتحط فيه اسم العمود اللي جاي من الـ Request عشان الترتيب. اعمل لستة بالأعمدة المسموحة وقارن بيها.\n\nآخر مرة راجعت الـ Raw Queries في مشروعك كانت امتى؟\n\n#Laravel #PHP #CyberSecurity #SQL #Backend"
+}

@@ -1,0 +1,128 @@
+{
+ "2026-12-11": {
+  "am": {
+   "n": 1,
+   "comment": "كنت شغال على مشروع Laravel، وكان فيه Command بسيط بيبعت إشعار لكل المستخدمين.\nفي الأول كان شغال تمام، ولما المستخدمين بقوا أكتر من 200 ألف، السيرفر بقى يقع برسالة: Allowed memory size exhausted.\n\nالسبب كان سطر واحد:\nUser::all\\(\\)-\\>each\\(...\\)\n\nall\\(\\) بتجيب كل الصفوف مرة واحدة وتحولها لـ Models في الـ Memory. 200 ألف Model في نفس اللحظة.\n\nالحل إنك تشتغل على البيانات على دفعات:\n• chunkById بيجيب 1000 صف، يخلص عليهم، وبعدين يجيب اللي بعدهم.\n• lazyById نفس الفكرة بس بتكتبها كأنها foreach عادية.\n\nليه ById بالذات؟\nلو بتعدّل في نفس الصفوف وإنت ماشي، chunk العادية بتعتمد على offset، وممكن تنط على صفوف من غير ما تاخد بالك. chunkById بتمشي بالـ id، فمفيش حاجة بتضيع.\n\nولو التعديل بسيط ومحتاجش Model، زي إنك تغيّر Column واحد، استخدم update مباشرة على الـ Query من غير ما تحمّل أي حاجة.\n\nقابلت Memory exhausted قبل كده؟ وكان السبب إيه؟\n\n{hashtag|\\#|Laravel} {hashtag|\\#|PHP} {hashtag|\\#|Backend} {hashtag|\\#|Performance} {hashtag|\\#|WebDevelopment}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-memory-chunk-lazy/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-memory-chunk-lazy/og.png",
+   "title": "Memory exhausted في Laravel بسبب سطر واحد",
+   "description": "الفرق بين get و chunkById و lazyById لما تشتغل على بيانات كبيرة"
+  },
+  "pm": {
+   "n": 2,
+   "comment": "لو عندك أي مشروع PHP أو Laravel شغال على سيرفر، البوست ده يخصك.\n\nيوم 19 نوفمبر فريق PHP نزّل تحديث أمني بيقفل 18 ثغرة، منهم ثغرات Critical ممكن توصل لتنفيذ كود على السيرفر من غير أي تسجيل دخول.\nأخطرهم CVE-2026-129289 في PHP-FPM، تقييمها 9.2 من 10، وبتأثر على بعض إعدادات nginx وApache اللي بتعيد استخدام الاتصال مع PHP-FPM.\n\nالنسخ اللي فيها الإصلاح:\nPHP 8.5.13\nPHP 8.4.28\nPHP 8.3.37\nPHP 8.2.36\n\nاعمل إيه دلوقتي:\n• اكتب php -v على السيرفر وشوف إنت على أنهي نسخة.\n• متعتمدش إن الاستضافة حدّثت لوحدها، اتأكد بنفسك من النسخة اللي شغالة فعلاً مع الموقع.\n• لو مش هتقدر تحدّث النهارده، اقفل إعادة استخدام الاتصال بين الويب سيرفر وPHP-FPM لحد ما تحدّث.\n\nوده كان تاني تحديث خطير في شهرين بعد PHP2Shell في أكتوبر. التحديثات الأمنية مش رفاهية.\n\nإنت بتحدّث نسخة PHP على سيرفراتك كل قد إيه؟\n\n{hashtag|\\#|PHP} {hashtag|\\#|Laravel} {hashtag|\\#|CyberSecurity} {hashtag|\\#|WebDevelopment} {hashtag|\\#|Backend}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/php-security-update-dec-2026/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/php-security-update-dec-2026/og.png",
+   "title": "تحديث PHP الأمني: 18 ثغرة منهم Critical",
+   "description": "النسخ اللي فيها الإصلاح وإزاي تتأكد من سيرفرك"
+  }
+ },
+ "2026-12-12": {
+  "am": {
+   "n": 3,
+   "comment": "أكتر غلطة بشوفها عند المبتدئين: أول ما يظهر Error يقفله بسرعة ويروح يغيّر في الكود عشوائي.\n\nرسالة الخطأ غالباً بتقولك المشكلة فين بالظبط، لو قريتها صح.\n\n4 خطوات بسيطة:\n1. اقرا أول سطر للآخر، ده غالباً نوع المشكلة وسببها.\n2. دوّر على اسم الملف ورقم السطر، وروح للسطر ده الأول.\n3. افهم نوع الخطأ: Undefined variable غير Class not found غير SQL error، وكل واحد ليه طريقة.\n4. لو مفهمتش، انسخ الجزء الثابت من الرسالة من غير أسامي ملفاتك ودوّر بيه، هتلاقي ناس كتير قابلت نفس المشكلة.\n\nونصيحة زيادة: في Laravel الـ Stack Trace بيكون طويل، ابدأ من أول سطر فيه ملف من مشروعك إنت مش من vendor.\n\nالمبرمج الشاطر مش اللي مبيطلعلوش Errors، ده اللي بيقراها كويس.\n\nإيه أغرب Error قابلك وإنت بتتعلم؟\n\n{hashtag|\\#|Programming} {hashtag|\\#|Debugging} {hashtag|\\#|Beginners} {hashtag|\\#|Laravel} {hashtag|\\#|WebDevelopment}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/read-error-messages/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/read-error-messages/og.png",
+   "title": "إزاي تقرا رسالة الخطأ صح",
+   "description": "4 خطوات بسيطة بتوفر ساعات من الـ Debugging"
+  },
+  "pm": {
+   "n": 4,
+   "comment": "من أكتر الأخطاء اللي بشوفها في كود React: State زيادة وuseEffect وظيفتهم بس يحسبوا قيمة من State تانية.\n\nمثال: عندك سلة مشتريات وعاوز تعرض الإجمالي.\nناس كتير بتعمل State اسمها total، وuseEffect كل ما items تتغير يحسب الإجمالي ويعمل setTotal.\n\nالمشكلة:\n• الكومبوننت بيعمل Render مرتين بدل مرة.\n• فيه لحظة الإجمالي بيكون قديم ومش متزامن مع المنتجات.\n• كود أطول وأصعب في القراية.\n\nالحل أبسط بكتير: الإجمالي مش State، ده قيمة بتتحسب من items.\nاكتبه متغير عادي جوه الكومبوننت، وهيتحسب صح في كل Render.\n\nولو الحساب تقيل فعلاً، استخدم useMemo، أو React Compiler اللي بيعمل ده لوحده.\n\nالقاعدة: لو تقدر تحسب القيمة من الـ Props أو الـ State، متخزنهاش في State.\n\nإنت شايف أكتر استخدام غلط لـ useEffect إيه؟\n\n{hashtag|\\#|React} {hashtag|\\#|JavaScript} {hashtag|\\#|Frontend} {hashtag|\\#|WebDevelopment} {hashtag|\\#|CleanCode}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/react-you-might-not-need-useeffect/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/react-you-might-not-need-useeffect/og.png",
+   "title": "مش كل حاجة في React محتاجة useEffect",
+   "description": "Derived State: احسب القيمة أثناء الـ Render بدل State زيادة وEffect"
+  }
+ },
+ "2026-12-13": {
+  "am": {
+   "n": 5,
+   "comment": "لو بتدور على أول شغل، البورتفوليو بتاعك أهم من الـ CV نفسه.\nبس أغلب البورتفوليوهات اللي بشوفها شبه بعض: Todo App وWeather App وCalculator.\n\nاللي بيعين بيشوف المشاريع دي كل يوم، ومش بتفرق معاه.\n\nبدل 20 مشروع صغير، اعمل 3 مشاريع حقيقية:\n• مشروع بيحل مشكلة حقيقية، حتى لو صغيرة: نظام حجز لعيادة قريبك، أو متجر بسيط لحد تعرفه.\n• فيه الحاجات اللي هتعملها في الشغل فعلاً: تسجيل دخول وصلاحيات، Database فيها علاقات، رفع ملفات، ومنشور على سيرفر.\n• فيه لينك شغال يقدر يجربه، وREADME يشرح المشكلة والتقنيات وإيه اللي اتعلمته.\n\nولو حد استخدم المشروع فعلاً، اكتب ده. مستخدمين حقيقيين بيفرقوا أكتر من أي تقنية.\n\nاللي بيعين مش بيدور على حد عارف كل حاجة، بيدور على حد يقدر يخلص حاجة للآخر.\n\nإيه أول مشروع حقيقي عملته؟\n\n{hashtag|\\#|Junior} {hashtag|\\#|Career} {hashtag|\\#|WebDevelopment} {hashtag|\\#|Portfolio} {hashtag|\\#|Programming}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/junior-portfolio-projects/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/junior-portfolio-projects/og.png",
+   "title": "3 مشاريع في البورتفوليو أحسن من 20 Todo App",
+   "description": "إزاي تختار مشاريع بورتفوليو بتفرق معاك في التقديم على الشغل"
+  },
+  "pm": {
+   "n": 6,
+   "comment": "Laravel 13 نزل في مارس، وأغلب الناس اللي حدّثت مركزة على الـ AI SDK بس.\nبس فيه حاجات أصغر بتوفر كود كتير كل يوم:\n\n1. Queue::route\nبدل ما تحدد الـ queue والـ connection جوه كل Job، تقدر تحدد القواعد دي في مكان واحد.\nQueue::route بتاخد كلاس الـ Job وتحدد له connection وqueue، وكده كل الإعدادات قدامك في ملف واحد.\n\n2. PHP Attributes\nالـ Middleware والـ Authorization وإعدادات الـ Queue زي Tries وTimeout بقت تتكتب فوق الكلاس أو الميثود نفسها.\nالكود بقى واضح أكتر وإنت بتقراه.\n\n3. Cache::touch\nبتمد مدة صلاحية عنصر في الكاش من غير ما تجيبه وتخزنه تاني.\n\nومعلومة مهمة: Laravel 11 خلص دعمه الأمني في مارس 2026، وLaravel 12 بياخد إصلاحات أمنية بس لحد فبراير 2027.\nلو لسه على 11، ده وقت التحديث.\n\nإنت على أنهي نسخة Laravel دلوقتي؟\n\n{hashtag|\\#|Laravel} {hashtag|\\#|PHP} {hashtag|\\#|Backend} {hashtag|\\#|WebDevelopment}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-13-features/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-13-features/og.png",
+   "title": "3 حاجات في Laravel 13 غالباً مش بتستخدمها",
+   "description": "Queue::route و PHP Attributes و Cache::touch"
+  }
+ },
+ "2026-12-14": {
+  "am": {
+   "n": 7,
+   "comment": "Git مش بس أوامر بتحفظها، ده طريقة شغل.\nودي 4 عادات لو بدأت بيهم من بدري هتشكر نفسك بعدين:\n\n1. Commits صغيرة ورسالة واضحة\nكل Commit يعمل حاجة واحدة، والرسالة تقول عمل إيه. مثلاً: fix wrong total in cart.\nمش update أو changes أو asdf.\n\n2. Branch لكل مهمة\nمتشتغلش على main مباشرة. كل Feature أو إصلاح ليه Branch، وكده لو حاجة باظت مش هتأثر على الباقي.\n\n3. راجع قبل ما تعمل Push\ngit diff --staged بيوريك بالظبط إيه اللي داخل في الـ Commit. هتلاقي فيه console.log وdd منسيين أكتر ما تتخيل.\n\n4. متعملش push --force على Branch مشترك\nممكن تمسح شغل زميلك في ثانية. لو لازم، استخدم --force-with-lease.\n\nإيه أكتر رسالة Commit غريبة شفتها؟\n\n{hashtag|\\#|Git} {hashtag|\\#|GitHub} {hashtag|\\#|Programming} {hashtag|\\#|SoftwareEngineering} {hashtag|\\#|Teamwork}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/git-habits/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/git-habits/og.png",
+   "title": "4 عادات في Git هتريحك قدام",
+   "description": "Commits صغيرة، رسايل واضحة، Branch لكل حاجة، ومراجعة قبل الـ Push"
+  },
+  "pm": {
+   "n": 8,
+   "comment": "السؤال اللي بيتسأل في كل جروب برمجة: الـ AI هياخد شغلنا؟\n\nاللي شايفه في شغلي اليومي:\n• الحاجات المتكررة بقت أسرع بكتير: CRUD وTests وكتابة Queries وتحويل تصميم لكود.\n• بس فهم المشكلة نفسها، واختيار الحل المناسب، والتعامل مع العميل، ومسؤولية إن السيستم يفضل شغال، لسه عليك إنت.\n• الكود اللي الـ AI بيكتبه محتاج حد فاهم يراجعه، وإلا بيدخل Bugs وثغرات أمنية من غير ما تاخد بالك.\n\nاللي بيتغير فعلاً: المبرمج اللي شغله كله كتابة كود من غير تفكير هيلاقي منافسة صعبة.\nوالمبرمج اللي فاهم Business وبيعرف يستخدم الأدوات دي صح، إنتاجيته بقت الضعف.\n\nيعني من وجهة نظري الـ AI مش هياخد شغلك، بس ممكن مبرمج بيستخدم الـ AI ياخده.\n\nإنت شايف إيه؟ وهل الـ AI غيّر طريقة شغلك فعلاً؟\n\n{hashtag|\\#|AI} {hashtag|\\#|Programming} {hashtag|\\#|FutureOfWork} {hashtag|\\#|SoftwareEngineering} {hashtag|\\#|Developers}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/will-ai-replace-developers/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/will-ai-replace-developers/og.png",
+   "title": "هل الـ AI هياخد شغل المبرمجين؟",
+   "description": "نقاش: إيه اللي اتغير فعلاً في شغلنا وإيه اللي لسه محتاجك"
+  }
+ },
+ "2026-12-15": {
+  "am": {
+   "n": 9,
+   "comment": "Eloquent بيحميك من SQL Injection في الطبيعي، لأنه بيستخدم Bindings من غير ما تاخد بالك.\nبس أول ما تكتب Raw Query وتحط جواها متغير جاي من المستخدم، الحماية دي بتروح.\n\nالمثال الخطير:\nUser::whereRaw\\(\"name = '$name'\"\\)\n\nلو المستخدم كتب في خانة البحث حاجة زي: ' OR 1=1 --\nالـ Query هترجع كل المستخدمين، وممكن الموضوع يوصل لحاجات أسوأ من كده.\n\nالحل: استخدم Bindings، وسيب Laravel يتعامل مع القيمة:\nUser::whereRaw\\('name = ?', \\[$name\\]\\)\n\nأو أبسط، متستخدمش Raw أصلاً لو مش محتاجه:\nUser::where\\('name', $name\\)\n\nونفس الكلام على DB::select وselectRaw وorderByRaw.\nوخصوصاً orderByRaw، لأن ناس كتير بتحط فيه اسم العمود اللي جاي من الـ Request عشان الترتيب. اعمل لستة بالأعمدة المسموحة وقارن بيها.\n\nآخر مرة راجعت الـ Raw Queries في مشروعك كانت امتى؟\n\n{hashtag|\\#|Laravel} {hashtag|\\#|PHP} {hashtag|\\#|CyberSecurity} {hashtag|\\#|SQL} {hashtag|\\#|Backend}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-sql-injection-whereraw/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-sql-injection-whereraw/og.png",
+   "title": "whereRaw ممكن يفتح SQL Injection في مشروع Laravel",
+   "description": "إزاي تستخدم Bindings وتقفل الثغرة"
+  },
+  "pm": {
+   "n": 10,
+   "comment": "من أكتر الحاجات اللي كانت بتاخد وقت في React: أنيميشن لطيف لما الصفحة أو العنصر يتغير.\nغالباً كنا بنستخدم مكتبة زي Framer Motion أو نكتب CSS كتير.\n\nReact 19.3 اللي نزلت في سبتمبر خلّت ViewTransition مستقر رسمياً.\nالفكرة بسيطة: بتلف الجزء اللي عاوزه يتحرك بـ ViewTransition، وأي تغيير بيحصل جوه startTransition بيتحرك بأنيميشن، بيستخدم View Transition API بتاعة المتصفح.\n\nحاجات مهمة:\n• الأنيميشن بيشتغل بس مع التحديثات اللي معلمة Transition، زي startTransition أو Suspense أو useDeferredValue.\n• تقدر تفرق بين الاتجاهات، يعني التالي يدخل من اليمين والسابق من الشمال، باستخدام addTransitionType.\n• شغال على الـ DOM بس دلوقتي.\n\nونفس الإصدار خلّى Fragment Refs مستقرة، تقدر تحط ref على Fragment وتتعامل مع العناصر اللي جواه من غير div زيادة.\n\nجربت ViewTransition قبل كده؟ ولا لسه على Framer Motion؟\n\n{hashtag|\\#|React} {hashtag|\\#|JavaScript} {hashtag|\\#|Frontend} {hashtag|\\#|WebDevelopment} {hashtag|\\#|UI}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/react-19-3-view-transition/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/react-19-3-view-transition/og.png",
+   "title": "ViewTransition في React 19.3: أنيميشن من غير مكتبات",
+   "description": "React 19.3 خلّى ViewTransition و Fragment Refs مستقرين"
+  }
+ },
+ "2026-12-16": {
+  "am": {
+   "n": 11,
+   "comment": "لو خلصت كورسات كتير، ولما تقعد قدام ملف فاضي مش عارف تبدأ منين، إنت في اللي بيسموه Tutorial Hell.\n\nالكورس بيديك إحساس إنك فاهم، لأن حد تاني بياخد كل القرارات بدالك.\nوالفهم الحقيقي بيحصل لما إنت اللي تاخد القرار وتغلط.\n\nخطة بسيطة للخروج:\n1. اختار كورس واحد بس للأساسيات وخلصه، متبدأش التاني قبله.\n2. بعد كل جزء، اقفل الفيديو وابني نفس الفكرة لوحدك من غير ما تبص.\n3. غيّر في المشروع 3 حاجات مش موجودة في الكورس، هنا هتتعلم بجد.\n4. ابدأ مشروع من دماغك، وكل ما تقف دوّر على الحتة دي بس.\n\nهتحس إنك أبطأ بكتير، وده طبيعي. البطء ده هو التعلم نفسه.\n\nإنت قضيت قد إيه في الكورسات قبل ما تبني أول حاجة لوحدك؟\n\n{hashtag|\\#|Beginners} {hashtag|\\#|Programming} {hashtag|\\#|LearnToCode} {hashtag|\\#|WebDevelopment} {hashtag|\\#|Career}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/escape-tutorial-hell/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/escape-tutorial-hell/og.png",
+   "title": "إزاي تطلع من Tutorial Hell",
+   "description": "خطة بسيطة تنقلك من مشاهدة الكورسات لبناء مشاريع بنفسك"
+  },
+  "pm": {
+   "n": 12,
+   "comment": "لما المستخدم يعمل أوردر، ليه يستنى 3 ثواني عشان إيميل التأكيد يتبعت؟\n\nإرسال الإيميل معناه اتصال بسيرفر خارجي، وده ممكن ياخد ثواني، ولو سيرفر الإيميل وقع، الطلب كله ممكن يفشل.\n\nالحل في Laravel بسيط: خلي الـ Mailable يعمل implements لـ ShouldQueue.\nكده لما تعمل Mail::send، Laravel بيحط الإيميل في الـ Queue ويرجع الـ Response للمستخدم فوراً، والإيميل بيتبعت في الخلفية.\n\nاللي محتاجه:\n• Queue driver غير sync، زي database أو redis، في ملف .env.\n• Worker شغال على السيرفر بـ php artisan queue:work، ويفضل يكون تحت Supervisor عشان لو وقف يشتغل تاني.\n• حدد عدد المحاولات لو الإرسال فشل، وفي Laravel 13 تقدر تكتبها Attribute فوق الكلاس.\n\nونفس الفكرة لأي حاجة تقيلة: إشعارات، تقارير PDF، رفع صور، أو API خارجي.\n\nإيه أكتر حاجة بتحطها في الـ Queue في مشاريعك؟\n\n{hashtag|\\#|Laravel} {hashtag|\\#|PHP} {hashtag|\\#|Backend} {hashtag|\\#|Performance} {hashtag|\\#|WebDevelopment}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-queue-emails/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-queue-emails/og.png",
+   "title": "متخليش المستخدم يستنى الإيميل: Laravel Queues",
+   "description": "ShouldQueue بيخلي الـ Response يرجع فوراً والإيميل يتبعت في الخلفية"
+  }
+ },
+ "2026-12-17": {
+  "am": {
+   "n": 13,
+   "comment": "لو صفحة الدخول عندك بتسمح بعدد لا نهائي من المحاولات، أي حد يقدر يجرب آلاف الباسوردات على حساب واحد في دقايق.\nونفس الكلام على أكواد الـ OTP: كود من 6 أرقام يعني مليون احتمال بس، ومن غير حد للمحاولات ده رقم صغير جداً.\n\nفي Laravel الحماية دي سطرين:\n1. تعرّف Rate Limiter في AppServiceProvider: 5 محاولات في الدقيقة لكل رقم موبايل أو إيميل مع الـ IP.\n2. تحط middleware اسمه throttle:login على الـ Route.\n\nبعد المحاولة الخامسة، Laravel بيرجع 429 Too Many Requests لوحده لحد ما الدقيقة تخلص.\n\nليه بالرقم والـ IP مع بعض؟\nلو بالـ IP بس، المهاجم يغيّر الـ IP ويكمل. ولو بالرقم بس، أي حد يقدر يقفل حساب حد تاني بمحاولات غلط.\n\nومتنساش تعمل نفس الحماية على: إرسال الـ OTP، ونسيت كلمة السر، وأي API بيبعت SMS أو إيميل، لأن دول بيكلفوك فلوس كمان.\n\nعندك Rate Limiting على الـ Login في مشاريعك؟\n\n{hashtag|\\#|Laravel} {hashtag|\\#|CyberSecurity} {hashtag|\\#|PHP} {hashtag|\\#|Backend} {hashtag|\\#|WebDevelopment}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-rate-limiting-login/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-rate-limiting-login/og.png",
+   "title": "Rate Limiting لصفحة الـ Login في Laravel",
+   "description": "إزاي تحمي الـ Login والـ OTP من Brute Force بسطرين"
+  },
+  "pm": {
+   "n": 14,
+   "comment": "سؤال بيتسأل كتير: أبدأ المشروع Microservices عشان يبقى Scalable من الأول؟\n\nرأيي: لمشروع جديد وفريق صغير، ابدأ Monolith منظم.\n\nليه؟\n• Microservices معناها Deploy لأكتر من سيرفس، وشبكة بينهم، وداتابيز منفصلة، ومراقبة لكل حاجة. ده شغل كبير على فريق من 2 أو 3.\n• في الأول إنت لسه مش عارف حدود المشروع هتتقسم إزاي، ولو قسمت غلط هتدفع التمن بعدين.\n• Monolith كويس بيستحمل حاجات أكبر بكتير مما الناس متخيلة، بالـ Cache والـ Queues والـ Indexes الصح.\n\nامتى التقسيم بيبقى منطقي؟\nلما جزء معين بيحتاج Scaling لوحده، أو فيه فريق منفصل بيشتغل عليه، أو لما الـ Deploy بقى بيوقف الكل.\n\nولو بتبني Monolith، قسّمه من جوه Modules واضحة، عشان لو احتجت تفصل جزء بعدين يبقى سهل.\n\nإنت مع مين؟ وإيه اللي خلاك تختار كده في آخر مشروع؟\n\n{hashtag|\\#|SoftwareArchitecture} {hashtag|\\#|Microservices} {hashtag|\\#|Backend} {hashtag|\\#|Laravel} {hashtag|\\#|SystemDesign}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/monolith-vs-microservices/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/monolith-vs-microservices/og.png",
+   "title": "Monolith ولا Microservices لمشروعك الأول؟",
+   "description": "نقاش: امتى التقسيم بيفيد وامتى بيعقد الدنيا"
+  }
+ }
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--bg:#F8F6FF;--ink:#2E2847;--mut:#7A7398;--pri:#8B6CF6;--priD:#6A4BD8;--sec:#FFD43B;--secD:#E0B000;--ext:#FF7EB0;--tint:#F1EDFF;--tint2:#FFF6CF;--line:#E4DEFA;--red:#E5484D;--rt:#FDE8EA;--bd:rgba(46,40,71,.10)}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg)}
+#stage{position:relative;width:1200px;height:627px;overflow:hidden;background:var(--bg);font-family:'Readex Pro',sans-serif;color:var(--ink);direction:rtl}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(139,108,246,.18) 1.6px,transparent 2px);background-size:30px 30px}
+.m{font-family:'JetBrains Mono',monospace;direction:ltr;unicode-bidi:isolate}
+.right{position:absolute;right:56px;top:0;bottom:0;width:560px;display:flex;flex-direction:column;justify-content:center;gap:22px}
+.top{display:flex;align-items:center;gap:14px}
+.badge{min-width:52px;height:52px;padding:0 10px;border-radius:10px;background:var(--sec);color:var(--ink);display:flex;align-items:center;justify-content:center;font:700 26px 'Readex Pro'}
+.chip{display:inline-flex;align-items:center;padding:9px 18px;border-radius:8px;background:var(--pri);color:#fff;font:600 22px 'Readex Pro'}
+.title{font:700 52px/1.32 'Readex Pro';letter-spacing:-.3px}
+.title span{color:var(--pri)}
+.title .lat{font-family:'Readex Pro';direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.sub{font:500 24px/1.5 'Readex Pro';color:var(--mut)}
+.sub .num{direction:ltr;unicode-bidi:isolate;color:var(--pri);font-weight:700}
+.win{position:absolute;left:48px;top:70px;width:520px;height:487px;background:#fff;border:1.5px solid var(--bd);border-radius:14px;box-shadow:0 24px 50px -30px rgba(139,108,246,.6);overflow:hidden}
+.bar{position:absolute;top:0;left:0;right:0;height:46px;background:var(--tint);border-bottom:1.5px solid rgba(46,40,71,.08);
+ background-image:radial-gradient(circle at 22px 23px,#FF7EB0 6px,transparent 7px),radial-gradient(circle at 43px 23px,#FFD43B 6px,transparent 7px),radial-gradient(circle at 64px 23px,#8B6CF6 6px,transparent 7px);background-repeat:no-repeat}
+.tab{position:absolute;top:0;left:86px;height:46px;line-height:46px;padding:0 16px;background:#fff;border-left:1.5px solid rgba(46,40,71,.08);border-right:1.5px solid rgba(46,40,71,.08);font:500 17px 'JetBrains Mono';color:var(--mut);direction:ltr}
+.body{position:absolute;top:46px;left:0;right:0;bottom:0;padding:26px 26px}
+/* code */
+.code{counter-reset:ln;direction:ltr}
+.cl{font:500 19px/1.75 'JetBrains Mono';white-space:pre;font-variant-ligatures:none;counter-increment:ln;padding:0 8px;border-radius:5px;color:var(--ink)}
+.cl::before{content:counter(ln);display:inline-block;width:28px;color:rgba(46,40,71,.3);font-size:15px}
+.cl.hl{background:var(--tint2)}.cl.hr{background:var(--rt)}.cl.hp{background:var(--tint)}
+.k{color:#8B6CF6;font-weight:700}.s{color:#C2417A}.c{color:#9A93B5;font-style:italic}.v{color:#6A4BD8}.f{font-weight:700}
+/* logos */
+.logos{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;align-content:center;height:100%}
+.tile{width:136px;height:150px;border-radius:12px;background:#fff;border:1.5px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.tile img{width:70px;height:70px}
+.tile .m{font-size:15px;color:var(--mut)}
+.tile.vs{width:60px;border:none;background:transparent;font:700 26px 'Readex Pro';color:var(--pri)}
+/* list */
+.rows{display:flex;flex-direction:column;gap:14px;height:100%;justify-content:center}
+.row{padding:15px 18px;border-radius:8px;font:600 23px/1.4 'Readex Pro';background:var(--tint);display:flex;align-items:center;gap:14px}
+.row i{font-style:normal;min-width:34px;height:34px;border-radius:8px;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center;font:700 18px 'Readex Pro'}
+.row.y{background:var(--tint2)}.row.y i{background:var(--sec);color:var(--ink)}
+.row.bad{background:var(--rt);color:var(--red)}.row.bad i{background:var(--red)}
+.row .m{font-size:21px}
+/* poll */
+.poll{display:flex;flex-direction:column;gap:16px;height:100%;justify-content:center}
+.q{font:700 26px/1.45 'Readex Pro';margin-bottom:6px}
+.opt{position:relative;height:56px;border-radius:8px;border:1.5px solid var(--line);display:flex;align-items:center;padding:0 18px;font:600 22px 'Readex Pro';overflow:hidden}
+.opt b{position:absolute;inset:0 auto 0 0;background:var(--tint);z-index:0}
+.opt span{position:relative;z-index:1}
+.opt.on{border-color:var(--pri)}.opt.on b{background:#E6DEFF}
+.wmk{position:absolute;bottom:24px;right:56px;font:600 20px 'JetBrains Mono';color:var(--ink);direction:ltr}
+.wmk em{font-style:normal;color:var(--pri)}
+</style>
+</head>
+<body>
+<div id="stage">
+ <div class="dots"></div>
+ <div class="win"><div class="bar"></div><div class="tab" id="tab"></div><div class="body" id="body"></div></div>
+ <div class="right">
+  <div class="top"><div class="badge m" id="badge"></div><div class="chip" id="chip"></div></div>
+  <div class="title" id="title"></div>
+  <div class="sub" id="sub"></div>
+ </div>
+ <div class="wmk">M<em>.</em>Rashad<em>.</em>Dev</div>
+</div>
+<script>
+const P=window.POST;
+document.getElementById('tab').textContent=P.file;
+document.getElementById('badge').textContent='#'+P.n;
+document.getElementById('chip').textContent=P.category;
+document.getElementById('title').innerHTML=P.title;
+document.getElementById('sub').innerHTML=P.sub||'';
+const B=document.getElementById('body'),V=P.visual;
+if(V.type==='code') B.innerHTML='<div class="code">'+V.lines.map(l=>`<div class="cl ${l.c||''}">${l.h}</div>`).join('')+'</div>';
+if(V.type==='logos') B.innerHTML='<div class="logos">'+V.items.map(x=>x==='vs'?'<div class="tile vs">vs</div>':`<div class="tile"><img src="logos/${x.logo}.svg"><div class="m">${x.label||''}</div></div>`).join('')+'</div>';
+if(V.type==='list') B.innerHTML='<div class="rows">'+V.items.map((x,i)=>`<div class="row ${x.c||''}"><i>${x.i||i+1}</i><span>${x.h}</span></div>`).join('')+'</div>';
+if(V.type==='poll') B.innerHTML='<div class="poll"><div class="q">'+V.q+'</div>'+V.opts.map(o=>`<div class="opt ${o.on?'on':''}"><b style="width:${o.w||0}%"></b><span>${o.h}</span></div>`).join('')+'</div>';
+window.ready=document.fonts.ready.then(()=>{const bd=document.getElementById('body');const cls=[...bd.querySelectorAll('.cl')];if(cls.length){let f=19;const over=()=>cls.some(c=>c.scrollWidth>bd.clientWidth-52)||bd.scrollHeight>bd.clientHeight+2;while(over()&&f>13){f-=0.5;cls.forEach(c=>c.style.fontSize=f+'px');}}const t=document.getElementById('title');let fs=52;while(t.scrollHeight>230&&fs>34){fs-=2;t.style.fontSize=fs+'px';}return true;});
+</script>
+</body>
+</html>

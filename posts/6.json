@@ -1,0 +1,52 @@
+{
+ "n": 6,
+ "date": "2026-12-13",
+ "slot": "pm",
+ "slug": "laravel-13-features",
+ "category": "Laravel 13",
+ "file": "routes.php",
+ "title": "حاجات في <span class=\"lat\">Laravel 13</span> غالباً <span>مش بتستخدمها</span>",
+ "sub": "من غير ما تغيّر طريقة شغلك",
+ "og_title": "3 حاجات في Laravel 13 غالباً مش بتستخدمها",
+ "og_desc": "Queue::route و PHP Attributes و Cache::touch",
+ "visual": {
+  "type": "code",
+  "lines": [
+   {
+    "h": "<span class=\"c\">// one place for queue rules</span>"
+   },
+   {
+    "h": "Queue::<span class=\"f\">route</span>(ProcessPodcast::<span class=\"k\">class</span>,",
+    "c": "hp"
+   },
+   {
+    "h": "    connection: <span class=\"s\">'redis'</span>, queue: <span class=\"s\">'podcasts'</span>);",
+    "c": "hp"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\">// settings on the class itself</span>"
+   },
+   {
+    "h": "#[<span class=\"f\">Middleware</span>(<span class=\"s\">'auth'</span>)]",
+    "c": "hl"
+   },
+   {
+    "h": "<span class=\"k\">class</span> CommentController"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\">// extend TTL, keep the value</span>"
+   },
+   {
+    "h": "Cache::<span class=\"f\">touch</span>(<span class=\"s\">'stats'</span>, 3600);",
+    "c": "hp"
+   }
+  ]
+ },
+ "text": "Laravel 13 نزل في مارس، وأغلب الناس اللي حدّثت مركزة على الـ AI SDK بس.\nبس فيه حاجات أصغر بتوفر كود كتير كل يوم:\n\n1. Queue::route\nبدل ما تحدد الـ queue والـ connection جوه كل Job، تقدر تحدد القواعد دي في مكان واحد.\nQueue::route بتاخد كلاس الـ Job وتحدد له connection وqueue، وكده كل الإعدادات قدامك في ملف واحد.\n\n2. PHP Attributes\nالـ Middleware والـ Authorization وإعدادات الـ Queue زي Tries وTimeout بقت تتكتب فوق الكلاس أو الميثود نفسها.\nالكود بقى واضح أكتر وإنت بتقراه.\n\n3. Cache::touch\nبتمد مدة صلاحية عنصر في الكاش من غير ما تجيبه وتخزنه تاني.\n\nومعلومة مهمة: Laravel 11 خلص دعمه الأمني في مارس 2026، وLaravel 12 بياخد إصلاحات أمنية بس لحد فبراير 2027.\nلو لسه على 11، ده وقت التحديث.\n\nإنت على أنهي نسخة Laravel دلوقتي؟\n\n#Laravel #PHP #Backend #WebDevelopment"
+}

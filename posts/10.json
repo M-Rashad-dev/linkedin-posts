@@ -1,0 +1,51 @@
+{
+ "n": 10,
+ "date": "2026-12-15",
+ "slot": "pm",
+ "slug": "react-19-3-view-transition",
+ "category": "React 19.3",
+ "file": "Gallery.jsx",
+ "title": "أنيميشن بين الصفحات <span>من غير مكتبات</span> في React",
+ "sub": "<bdi class=\"num\">ViewTransition</bdi> بقى Stable",
+ "og_title": "ViewTransition في React 19.3: أنيميشن من غير مكتبات",
+ "og_desc": "React 19.3 خلّى ViewTransition و Fragment Refs مستقرين",
+ "visual": {
+  "type": "code",
+  "lines": [
+   {
+    "h": "<span class=\"k\">import</span> { ViewTransition } <span class=\"k\">from</span> <span class=\"s\">'react'</span>;"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"f\">startTransition</span>(() => {",
+    "c": "hl"
+   },
+   {
+    "h": "  <span class=\"f\">setPage</span>(next);",
+    "c": "hl"
+   },
+   {
+    "h": "});",
+    "c": "hl"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "&lt;ViewTransition&gt;",
+    "c": "hp"
+   },
+   {
+    "h": "  &lt;Page /&gt;",
+    "c": "hp"
+   },
+   {
+    "h": "&lt;/ViewTransition&gt;",
+    "c": "hp"
+   }
+  ]
+ },
+ "text": "من أكتر الحاجات اللي كانت بتاخد وقت في React: أنيميشن لطيف لما الصفحة أو العنصر يتغير.\nغالباً كنا بنستخدم مكتبة زي Framer Motion أو نكتب CSS كتير.\n\nReact 19.3 اللي نزلت في سبتمبر خلّت ViewTransition مستقر رسمياً.\nالفكرة بسيطة: بتلف الجزء اللي عاوزه يتحرك بـ ViewTransition، وأي تغيير بيحصل جوه startTransition بيتحرك بأنيميشن، بيستخدم View Transition API بتاعة المتصفح.\n\nحاجات مهمة:\n• الأنيميشن بيشتغل بس مع التحديثات اللي معلمة Transition، زي startTransition أو Suspense أو useDeferredValue.\n• تقدر تفرق بين الاتجاهات، يعني التالي يدخل من اليمين والسابق من الشمال، باستخدام addTransitionType.\n• شغال على الـ DOM بس دلوقتي.\n\nونفس الإصدار خلّى Fragment Refs مستقرة، تقدر تحط ref على Fragment وتتعامل مع العناصر اللي جواه من غير div زيادة.\n\nجربت ViewTransition قبل كده؟ ولا لسه على Framer Motion؟\n\n#React #JavaScript #Frontend #WebDevelopment #UI"
+}
