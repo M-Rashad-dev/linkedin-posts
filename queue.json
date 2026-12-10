@@ -1,13 +1,5 @@
 {
  "2026-12-11": {
-  "am": {
-   "n": 1,
-   "comment": "كنت شغال على مشروع Laravel، وكان فيه Command بسيط بيبعت إشعار لكل المستخدمين.\nفي الأول كان شغال تمام، ولما المستخدمين بقوا أكتر من 200 ألف، السيرفر بقى يقع برسالة: Allowed memory size exhausted.\n\nالسبب كان سطر واحد:\nUser::all\\(\\)-\\>each\\(...\\)\n\nall\\(\\) بتجيب كل الصفوف مرة واحدة وتحولها لـ Models في الـ Memory. 200 ألف Model في نفس اللحظة.\n\nالحل إنك تشتغل على البيانات على دفعات:\n• chunkById بيجيب 1000 صف، يخلص عليهم، وبعدين يجيب اللي بعدهم.\n• lazyById نفس الفكرة بس بتكتبها كأنها foreach عادية.\n\nليه ById بالذات؟\nلو بتعدّل في نفس الصفوف وإنت ماشي، chunk العادية بتعتمد على offset، وممكن تنط على صفوف من غير ما تاخد بالك. chunkById بتمشي بالـ id، فمفيش حاجة بتضيع.\n\nولو التعديل بسيط ومحتاجش Model، زي إنك تغيّر Column واحد، استخدم update مباشرة على الـ Query من غير ما تحمّل أي حاجة.\n\nقابلت Memory exhausted قبل كده؟ وكان السبب إيه؟\n\n{hashtag|\\#|Laravel} {hashtag|\\#|PHP} {hashtag|\\#|Backend} {hashtag|\\#|Performance} {hashtag|\\#|WebDevelopment}",
-   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-memory-chunk-lazy/",
-   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-memory-chunk-lazy/og.png",
-   "title": "Memory exhausted في Laravel بسبب سطر واحد",
-   "description": "الفرق بين get و chunkById و lazyById لما تشتغل على بيانات كبيرة"
-  },
   "pm": {
    "n": 2,
    "comment": "لو عندك أي مشروع PHP أو Laravel شغال على سيرفر، البوست ده يخصك.\n\nيوم 19 نوفمبر فريق PHP نزّل تحديث أمني بيقفل 18 ثغرة، منهم ثغرات Critical ممكن توصل لتنفيذ كود على السيرفر من غير أي تسجيل دخول.\nأخطرهم CVE-2026-129289 في PHP-FPM، تقييمها 9.2 من 10، وبتأثر على بعض إعدادات nginx وApache اللي بتعيد استخدام الاتصال مع PHP-FPM.\n\nالنسخ اللي فيها الإصلاح:\nPHP 8.5.13\nPHP 8.4.28\nPHP 8.3.37\nPHP 8.2.36\n\nاعمل إيه دلوقتي:\n• اكتب php -v على السيرفر وشوف إنت على أنهي نسخة.\n• متعتمدش إن الاستضافة حدّثت لوحدها، اتأكد بنفسك من النسخة اللي شغالة فعلاً مع الموقع.\n• لو مش هتقدر تحدّث النهارده، اقفل إعادة استخدام الاتصال بين الويب سيرفر وPHP-FPM لحد ما تحدّث.\n\nوده كان تاني تحديث خطير في شهرين بعد PHP2Shell في أكتوبر. التحديثات الأمنية مش رفاهية.\n\nإنت بتحدّث نسخة PHP على سيرفراتك كل قد إيه؟\n\n{hashtag|\\#|PHP} {hashtag|\\#|Laravel} {hashtag|\\#|CyberSecurity} {hashtag|\\#|WebDevelopment} {hashtag|\\#|Backend}",

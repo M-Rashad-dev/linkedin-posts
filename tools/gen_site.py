@@ -44,8 +44,13 @@ DAYS = ["الاتنين", "التلات", "الأربع", "الخميس", "ال�
 MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
 SLOT_TIME = {"am": (8, "8:00 الصبح"), "pm": (18, "6:00 بالليل")}
 rows = []
-for p in sorted(posts, key=lambda p: (p.get("date") or "9999", p.get("slot") or "zz", p["n"])):
-    if p.get("date") and p.get("slot") in SLOT_TIME:
+for p in sorted(posts, key=lambda p: p["n"]):
+    if p.get("posted_at"):
+        dt = datetime.fromisoformat(p["posted_at"]).astimezone(CAIRO)
+        hh = dt.hour % 12 or 12
+        when = f'{DAYS[dt.weekday()]} {dt.day} {MONTHS[dt.month-1]} · {hh}:{dt.minute:02d} {"الصبح" if dt.hour < 12 else ("العصر" if dt.hour < 18 else "بالليل")}'
+        ts = int(dt.timestamp() * 1000)
+    elif p.get("date") and p.get("slot") in SLOT_TIME:
         h, label = SLOT_TIME[p["slot"]]
         dt = datetime.fromisoformat(p["date"]).replace(hour=h, tzinfo=CAIRO)
         when = f'{DAYS[dt.weekday()]} {dt.day} {MONTHS[dt.month-1]} · {label}'
@@ -96,7 +101,7 @@ def little(t):
     return t
 queue = {}
 for p in posts:
-    if not p.get("date"): continue
+    if not p.get("date") or p.get("posted_at"): continue  # posted_at = already published by hand/test
     url = f"{BASE}/p/{p['slug']}/"
     comment = little(p["text"]) if cfg.get("escape_little_text", True) else p["text"]
     queue.setdefault(p["date"], {})[p["slot"]] = {"n": p["n"], "comment": comment, "url": url, "image": url + "og.png",
