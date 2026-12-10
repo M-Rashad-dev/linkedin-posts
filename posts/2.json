@@ -2,38 +2,51 @@
  "n": 2,
  "date": "2026-12-11",
  "slot": "pm",
- "slug": "php-security-update-dec-2026",
- "category": "Security",
- "file": "php -v",
- "title": "سيرفرك شغال بـ <span>PHP</span> قديمة؟ <span>حدّثها النهارده</span>",
- "sub": "<bdi class=\"num\">18</bdi> ثغرة اتقفلت في تحديث نوفمبر",
- "og_title": "تحديث PHP الأمني: 18 ثغرة منهم Critical",
- "og_desc": "النسخ اللي فيها الإصلاح وإزاي تتأكد من سيرفرك",
+ "slug": "laravel-env-config-cache",
+ "category": "Laravel",
+ "file": "PaymentService.php",
+ "title": "شغال <span>Local</span> و<span>بايظ</span> على السيرفر؟",
+ "sub": "السبب غالباً <bdi class=\"num\">env()</bdi> برة ملفات config",
+ "og_title": "env() بترجع null بعد config:cache في Laravel",
+ "og_desc": "ليه env() برة ملفات config بتبوظ على السيرفر وإزاي تحلها",
  "visual": {
-  "type": "list",
-  "items": [
+  "type": "code",
+  "lines": [
    {
-    "h": "<span class=\"m\">8.5.13</span>",
-    "i": "8.5"
+    "h": "<span class=\"c\">// after config:cache → null</span>"
    },
    {
-    "h": "<span class=\"m\">8.4.28</span>",
-    "i": "8.4"
+    "h": "<span class=\"v\">$key</span> = <span class=\"f\">env</span>(<span class=\"s\">'PAYMENT_KEY'</span>);",
+    "c": "hr"
    },
    {
-    "h": "<span class=\"m\">8.3.37</span>",
-    "i": "8.3"
+    "h": " "
    },
    {
-    "h": "<span class=\"m\">8.2.36</span>",
-    "i": "8.2"
+    "h": "<span class=\"c\">// config/services.php</span>"
    },
    {
-    "h": "أقدم من كده؟ لازم تحدّث",
-    "c": "bad",
-    "i": "!"
+    "h": "<span class=\"s\">'payment'</span> => [<span class=\"s\">'key'</span> => <span class=\"f\">env</span>(<span class=\"s\">'PAYMENT_KEY'</span>)],",
+    "c": "hp"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\">// in your code</span>"
+   },
+   {
+    "h": "<span class=\"v\">$key</span> = <span class=\"f\">config</span>(<span class=\"s\">'services.payment.key'</span>);",
+    "c": "hp"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "php artisan <span class=\"f\">config:cache</span>",
+    "c": "hl"
    }
   ]
  },
- "text": "لو عندك أي مشروع PHP أو Laravel شغال على سيرفر، البوست ده يخصك.\n\nيوم 19 نوفمبر فريق PHP نزّل تحديث أمني بيقفل 18 ثغرة، منهم ثغرات Critical ممكن توصل لتنفيذ كود على السيرفر من غير أي تسجيل دخول.\nأخطرهم CVE-2026-129289 في PHP-FPM، تقييمها 9.2 من 10، وبتأثر على بعض إعدادات nginx وApache اللي بتعيد استخدام الاتصال مع PHP-FPM.\n\nالنسخ اللي فيها الإصلاح:\nPHP 8.5.13\nPHP 8.4.28\nPHP 8.3.37\nPHP 8.2.36\n\nاعمل إيه دلوقتي:\n• اكتب php -v على السيرفر وشوف إنت على أنهي نسخة.\n• متعتمدش إن الاستضافة حدّثت لوحدها، اتأكد بنفسك من النسخة اللي شغالة فعلاً مع الموقع.\n• لو مش هتقدر تحدّث النهارده، اقفل إعادة استخدام الاتصال بين الويب سيرفر وPHP-FPM لحد ما تحدّث.\n\nوده كان تاني تحديث خطير في شهرين بعد PHP2Shell في أكتوبر. التحديثات الأمنية مش رفاهية.\n\nإنت بتحدّث نسخة PHP على سيرفراتك كل قد إيه؟\n\n#PHP #Laravel #CyberSecurity #WebDevelopment #Backend"
+ "text": "كنت شغال على مشروع Laravel، وكل حاجة شغالة تمام على جهازي.\nرفعته على السيرفر، وشغلت أوامر الـ Deploy العادية، ومنهم:\nphp artisan config:cache\n\nوفجأة الدفع بقى يرجع Error، ومفتاح الـ API طالع فاضي.\n\nالسبب كان سطر واحد في Service:\nenv('PAYMENT_KEY')\n\nلما بتعمل config:cache، Laravel بيجمع كل ملفات config في ملف واحد، ومبيقراش ملف .env تاني.\nفأي env() مكتوبة برة ملفات config بترجع null.\n\nالحل:\n• خلي env() في ملفات config بس، زي config/services.php.\n• في الكود استخدم config('services.payment.key').\n• لو عدلت في .env على السيرفر، شغّل config:cache تاني عشان التعديل يتقري.\n\nولو حاجة مش راكبة عندك Local، جرب config:clear الأول، بيحل مشاكل كتير.\n\nحصلتلك مشكلة شغالة Local وبايظة على السيرفر؟ وكان السبب إيه؟\n\n#Laravel #PHP #Backend #DevOps #WebDevelopment"
 }

@@ -3,7 +3,7 @@
  "date": "2026-12-15",
  "slot": "pm",
  "slug": "react-19-3-view-transition",
- "category": "React 19.3",
+ "category": "React.js",
  "file": "Gallery.jsx",
  "title": "أنيميشن بين الصفحات <span>من غير مكتبات</span> في React",
  "sub": "<bdi class=\"num\">ViewTransition</bdi> بقى Stable",

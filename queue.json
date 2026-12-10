@@ -2,11 +2,11 @@
  "2026-12-11": {
   "pm": {
    "n": 2,
-   "comment": "لو عندك أي مشروع PHP أو Laravel شغال على سيرفر، البوست ده يخصك.\n\nيوم 19 نوفمبر فريق PHP نزّل تحديث أمني بيقفل 18 ثغرة، منهم ثغرات Critical ممكن توصل لتنفيذ كود على السيرفر من غير أي تسجيل دخول.\nأخطرهم CVE-2026-129289 في PHP-FPM، تقييمها 9.2 من 10، وبتأثر على بعض إعدادات nginx وApache اللي بتعيد استخدام الاتصال مع PHP-FPM.\n\nالنسخ اللي فيها الإصلاح:\nPHP 8.5.13\nPHP 8.4.28\nPHP 8.3.37\nPHP 8.2.36\n\nاعمل إيه دلوقتي:\n• اكتب php -v على السيرفر وشوف إنت على أنهي نسخة.\n• متعتمدش إن الاستضافة حدّثت لوحدها، اتأكد بنفسك من النسخة اللي شغالة فعلاً مع الموقع.\n• لو مش هتقدر تحدّث النهارده، اقفل إعادة استخدام الاتصال بين الويب سيرفر وPHP-FPM لحد ما تحدّث.\n\nوده كان تاني تحديث خطير في شهرين بعد PHP2Shell في أكتوبر. التحديثات الأمنية مش رفاهية.\n\nإنت بتحدّث نسخة PHP على سيرفراتك كل قد إيه؟\n\n{hashtag|\\#|PHP} {hashtag|\\#|Laravel} {hashtag|\\#|CyberSecurity} {hashtag|\\#|WebDevelopment} {hashtag|\\#|Backend}",
-   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/php-security-update-dec-2026/",
-   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/php-security-update-dec-2026/og.png",
-   "title": "تحديث PHP الأمني: 18 ثغرة منهم Critical",
-   "description": "النسخ اللي فيها الإصلاح وإزاي تتأكد من سيرفرك"
+   "comment": "كنت شغال على مشروع Laravel، وكل حاجة شغالة تمام على جهازي.\nرفعته على السيرفر، وشغلت أوامر الـ Deploy العادية، ومنهم:\nphp artisan config:cache\n\nوفجأة الدفع بقى يرجع Error، ومفتاح الـ API طالع فاضي.\n\nالسبب كان سطر واحد في Service:\nenv\\('PAYMENT\\_KEY'\\)\n\nلما بتعمل config:cache، Laravel بيجمع كل ملفات config في ملف واحد، ومبيقراش ملف .env تاني.\nفأي env\\(\\) مكتوبة برة ملفات config بترجع null.\n\nالحل:\n• خلي env\\(\\) في ملفات config بس، زي config/services.php.\n• في الكود استخدم config\\('services.payment.key'\\).\n• لو عدلت في .env على السيرفر، شغّل config:cache تاني عشان التعديل يتقري.\n\nولو حاجة مش راكبة عندك Local، جرب config:clear الأول، بيحل مشاكل كتير.\n\nحصلتلك مشكلة شغالة Local وبايظة على السيرفر؟ وكان السبب إيه؟\n\n{hashtag|\\#|Laravel} {hashtag|\\#|PHP} {hashtag|\\#|Backend} {hashtag|\\#|DevOps} {hashtag|\\#|WebDevelopment}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-env-config-cache/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-env-config-cache/og.png",
+   "title": "env() بترجع null بعد config:cache في Laravel",
+   "description": "ليه env() برة ملفات config بتبوظ على السيرفر وإزاي تحلها"
   }
  },
  "2026-12-12": {

@@ -3,7 +3,7 @@
  "date": "2026-12-15",
  "slot": "am",
  "slug": "laravel-sql-injection-whereraw",
- "category": "Security",
+ "category": "Laravel",
  "file": "SearchController.php",
  "title": "<span class=\"lat\">whereRaw</span> ممكن يفتح <span>ثغرة</span> في مشروعك",
  "sub": "الـ Eloquent بيحميك… لحد ما تكتب Raw",

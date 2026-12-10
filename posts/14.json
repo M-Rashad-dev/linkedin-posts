@@ -3,7 +3,7 @@
  "date": "2026-12-17",
  "slot": "pm",
  "slug": "monolith-vs-microservices",
- "category": "نقاش",
+ "category": "System Design",
  "file": "architecture.md",
  "title": "أول مشروع ليك: <span class=\"lat\">Monolith</span> ولا <span class=\"lat\">Microservices</span>؟",
  "sub": "نقاش مهم قبل ما تكتب أول سطر",

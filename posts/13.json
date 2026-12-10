@@ -3,7 +3,7 @@
  "date": "2026-12-17",
  "slot": "am",
  "slug": "laravel-rate-limiting-login",
- "category": "Security",
+ "category": "Laravel",
  "file": "AppServiceProvider.php",
  "title": "صفحة الـ <span class=\"lat\">Login</span> بتاعتك مفتوحة لـ <span class=\"lat\">Brute Force</span>؟",
  "sub": "<bdi class=\"num\">5</bdi> محاولات في الدقيقة وكفاية",

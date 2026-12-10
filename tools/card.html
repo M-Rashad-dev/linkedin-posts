@@ -59,7 +59,7 @@ html,body{background:var(--bg)}
  <div class="dots"></div>
  <div class="win"><div class="bar"></div><div class="tab" id="tab"></div><div class="body" id="body"></div></div>
  <div class="right">
-  <div class="top"><div class="badge m" id="badge"></div><div class="chip" id="chip"></div></div>
+  <div class="top"><div class="chip" id="chip" dir="auto"></div></div>
   <div class="title" id="title"></div>
   <div class="sub" id="sub"></div>
  </div>
@@ -68,7 +68,6 @@ html,body{background:var(--bg)}
 <script>
 const P=window.POST;
 document.getElementById('tab').textContent=P.file;
-document.getElementById('badge').textContent='#'+P.n;
 document.getElementById('chip').textContent=P.category;
 document.getElementById('title').innerHTML=P.title;
 document.getElementById('sub').innerHTML=P.sub||'';

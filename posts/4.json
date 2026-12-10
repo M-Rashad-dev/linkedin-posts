@@ -3,7 +3,7 @@
  "date": "2026-12-12",
  "slot": "pm",
  "slug": "react-you-might-not-need-useeffect",
- "category": "React",
+ "category": "React.js",
  "file": "Cart.jsx",
  "title": "مش كل حاجة محتاجة <span class=\"lat\">useEffect</span>",
  "sub": "القيمة اللي بتتحسب من الـ State <span>احسبها وخلاص</span>",
