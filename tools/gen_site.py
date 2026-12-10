@@ -36,10 +36,52 @@ for p in posts:
 {FONTS}<style>{CSS}</style></head><body><div class="wrap"><div class="head">{WM}<a class="btn" href="{PROFILE}">تابعني على LinkedIn</a></div>
 <div class="win">{BAR(p['file'])}<img src="og.png" alt="{t}"><div class="txt">{''.join(f'<div dir="{"ltr" if re.fullmatch(r"[^\u0600-\u06FF]+",l.strip() or "x") else "rtl"}">{html.escape(l) if l.strip() else "&nbsp;"}</div>' for l in p['text'].split(chr(10)))}</div></div>
 <a class="btn" href="{BASE}/">كل البوستات</a></div></body></html>""")
-items = "".join(f'<a href="p/{p["slug"]}/"><span>#{p["n"]}</span>{html.escape(p["og_title"])}</a>' for p in reversed(posts))
+# ---- index.html: schedule list with status + filter ----
+from datetime import datetime
+from zoneinfo import ZoneInfo
+CAIRO = ZoneInfo("Africa/Cairo")
+DAYS = ["الاتنين", "التلات", "الأربع", "الخميس", "الجمعة", "السبت", "الحد"]
+MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+SLOT_TIME = {"am": (8, "8:00 الصبح"), "pm": (18, "6:00 بالليل")}
+rows = []
+for p in sorted(posts, key=lambda p: (p.get("date") or "9999", p.get("slot") or "zz", p["n"])):
+    if p.get("date") and p.get("slot") in SLOT_TIME:
+        h, label = SLOT_TIME[p["slot"]]
+        dt = datetime.fromisoformat(p["date"]).replace(hour=h, tzinfo=CAIRO)
+        when = f'{DAYS[dt.weekday()]} {dt.day} {MONTHS[dt.month-1]} · {label}'
+        ts = int(dt.timestamp() * 1000)
+    else:
+        when, ts = "مش متحدد له معاد", 0
+    rows.append(f'<a class="row" data-ts="{ts}" href="p/{p["slug"]}/"><bdi class="num">#{p["n"]}</bdi>'
+                f'<div class="info"><div class="ttl" dir="rtl">{html.escape(p["og_title"])}</div><div class="when">{when}</div></div>'
+                f'<span class="st"></span></a>')
+LIST_CSS = """.filters{display:flex;gap:8px;padding:14px 20px;border-bottom:1px solid #F1EDFF;flex-wrap:wrap}
+.filters button{font:600 14px 'Readex Pro',sans-serif;border:1.5px solid #E4DDFF;background:#fff;color:#5B5477;padding:7px 16px;border-radius:999px;cursor:pointer}
+.filters button.on{background:#8B6CF6;border-color:#8B6CF6;color:#fff}.filters button b{font-family:'JetBrains Mono',monospace;font-weight:500;margin-inline-start:6px;opacity:.8}
+.list .row{display:flex;align-items:center;gap:14px;color:#2E2847;text-decoration:none;padding:14px 20px;border-bottom:1px solid #F1EDFF}
+.row:hover{background:#FBFAFF}.row .num{flex:0 0 44px;color:#8B6CF6;font:600 15px 'JetBrains Mono',monospace;direction:ltr;text-align:center}
+.info{flex:1;min-width:0}.ttl{font-weight:600;line-height:1.6;text-align:right;unicode-bidi:isolate}.when{font-size:13.5px;color:#7A7398;margin-top:3px}
+.st{flex:0 0 auto;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.st.done{background:#E3F7EC;color:#1E7A4A}.st.next{background:#8B6CF6;color:#fff}.st.wait{background:#F1EDFF;color:#6B5FA8}
+.note{font-size:13px;color:#7A7398;padding:14px 20px}.empty{padding:22px 20px;color:#7A7398;display:none}"""
+JS = """<script>
+(function(){var now=Date.now(),rows=[].slice.call(document.querySelectorAll('.row')),next=null,c={all:rows.length,done:0,wait:0};
+rows.forEach(function(r){var t=+r.dataset.ts,st=r.querySelector('.st');
+ if(t&&t<=now){r.dataset.s='done';st.className='st done';st.textContent='✓ نزل';c.done++;}
+ else{r.dataset.s='wait';st.className='st wait';st.textContent='لسه';c.wait++;if(t&&(!next||t<+next.dataset.ts))next=r;}});
+if(next){var s=next.querySelector('.st');s.className='st next';s.textContent='الجاي';}
+var bs=[].slice.call(document.querySelectorAll('.filters button'));
+bs.forEach(function(b){b.querySelector('b').textContent=c[b.dataset.f];
+ b.onclick=function(){bs.forEach(function(x){x.classList.toggle('on',x===b)});var f=b.dataset.f,n=0;
+  rows.forEach(function(r){var v=f==='all'||r.dataset.s===f;r.style.display=v?'':'none';if(v)n++;});
+  document.querySelector('.empty').style.display=n?'none':'block';};});})();
+</script>"""
+items = "".join(rows)
 open(f"{SITE}/index.html", "w").write(f"""<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>M.Rashad.Dev — Posts</title>{FONTS}<style>{CSS}</style></head><body><div class="wrap"><div class="head">{WM}<a class="btn" href="{PROFILE}">LinkedIn</a></div>
-<div class="win">{BAR('posts.md')}<div class="list">{items}</div></div></div></body></html>""")
+<title>M.Rashad.Dev — Posts</title>{FONTS}<style>{CSS}{LIST_CSS}</style></head><body><div class="wrap"><div class="head">{WM}<a class="btn" href="{PROFILE}">LinkedIn</a></div>
+<div class="win">{BAR('posts.md')}<div class="filters"><button class="on" data-f="all">الكل<b></b></button><button data-f="done">نزل<b></b></button><button data-f="wait">لسه منزلش<b></b></button></div>
+<div class="list">{items}</div><div class="empty">مفيش بوستات هنا.</div>
+<div class="note">المواعيد بتوقيت القاهرة. علامة "نزل" معناها إن معاد البوست عدّى.</div></div></div>{JS}</body></html>""")
 open(f"{SITE}/.nojekyll", "w").write("")
 # ---- queue.json for the Zapier workflow (keys: date -> slot am/pm) ----
 RES = re.compile(r"[\\|{}@\[\]()<>#*_~]")
