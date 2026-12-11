@@ -31,5 +31,11 @@
 | 14 | 2026-12-17 pm | نقاش: Monolith ولا Microservices |
 | 15 | 2026-12-11 (بدري، ~1 الضهر) | خبر: Laravel Rust و Laravel Go |
 | 16 | 2026-12-11 pm | أسيب PHP وأروح لـ Laravel Rust؟ الأرقام والتمن |
+| 17 | 2026-12-12 pm | خبر: Packagist بيجيب الـ Advisories من GitHub مباشرة (composer update بيفشل، composer audit) |
 
 ملحوظة: بوست #2 (env و config:cache) اتنقل لـ 2026-12-18 am عشان خبر Laravel Rust/Go.
+ملحوظة: بوست #4 (React useEffect) اتنقل لـ 2026-12-18 pm عشان خبر Packagist/Composer.
+
+## أخبار اتشافت ومتكتبش عنها (عشان متتكررش)
+- 2026-12-11: Node.js security release يوم 9 ديسمبر (22.24.0 / 24.24.0 / 26.15.0، 17 CVE، 4 High). اتشاف ومتكتبش لأن أغلب المشاريع مش متأثرة.
+- 2026-12-11: Laravel security advisories (اتصلحت في 12.75.0 / 13.45.0 يوم 1 ديسمبر) قديمة أكتر من أسبوع، اتذكرت بس جوه بوست #17.

@@ -1,0 +1,45 @@
+{
+ "n": 17,
+ "date": "2026-12-12",
+ "slot": "pm",
+ "slug": "packagist-github-advisories-composer",
+ "category": "Laravel",
+ "file": "terminal",
+ "title": "ليه <span class=\"lat\">composer update</span> فشل فجأة؟",
+ "sub": "التحذيرات الأمنية بقت جاية من <span>GitHub</span> مباشرة",
+ "og_title": "ليه composer update فشل فجأة في مشاريع Laravel؟",
+ "og_desc": "Packagist بقى بيجيب الـ Security Advisories من GitHub مباشرة، وده اللي تعمله",
+ "visual": {
+  "type": "code",
+  "lines": [
+   {
+    "h": "<span class=\"c\"># Dec 10: advisories straight from GitHub</span>"
+   },
+   {
+    "h": "composer <span class=\"f\">audit</span>",
+    "c": "hl"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\"># Laravel 12</span>"
+   },
+   {
+    "h": "composer <span class=\"f\">update</span> laravel/framework",
+    "c": "hp"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\"># Laravel 13 (patched): just retry</span>"
+   },
+   {
+    "h": "composer <span class=\"f\">update</span>",
+    "c": "hp"
+   }
+  ]
+ },
+ "text": "لو في اليومين اللي فاتوا عملت composer update في مشروع Laravel وفشل فجأة، أو composer audit طلعلك تحذيرات أمنية كتير مرة واحدة، متقلقش، ده مش هجوم.\n\nيوم 10 ديسمبر Packagist بدأ يجيب الـ Security Advisories مباشرة من الـ GitHub Repositories بتاعة الباكدجات، أول ما الـ Maintainer ينشرها.\nقبل كده كان بيستنى مراجعة GitHub Advisory Database، والمراجعة دي كانت بتاخد أسابيع.\n\nالنتيجة:\n• فيه Advisories قديمة كتير ظهرت مرة واحدة. أغلبها مش ثغرات جديدة، كانت منشورة على GitHub بس Composer مكانش شايفها.\n• من أول Composer 2.9، الأمر composer update بيمنع النسخ اللي عليها Advisory بشكل افتراضي. فلو الـ Constraint بتاعك مفيهوش غير نسخ عليها تحذير، الـ Update بيفشل.\n• الـ Advisories بتاعة laravel/framework وlaravel/mcp كانت معلّمة كل النسخ إنها متأثرة، حتى اللي فيها الإصلاح. فريق Laravel صلّح النطاقات وPackagist اتزامن معاها.\n• ولو مركّب Laravel Boost، هو بيعتمد على laravel/mcp، فممكن يكون قابلك نفس الخطأ.\n\nتعمل إيه:\n1. لو على Laravel 12، شغّل:\ncomposer update laravel/framework\n2. لو على Laravel 13 ونسختك فيها الإصلاحات، جرب الأمر اللي فشل تاني.\n3. شغّل composer audit واقرا النتيجة كويس، وحدّث أي باكدج عليها ثغرة بجد.\n4. متعملش Ignore لأي Advisory غير لو متأكد إنها مش بتأثر على استخدامك.\n\nوخد بالك إن نتايج composer audit ممكن تتغير من مرة للتانية لحد ما المزامنة تخلص، لأن Packagist بيحدّث الـ Webhooks لحد يوم 13 ديسمبر.\n\nإنت بتشغّل composer audit في الـ CI عندك، ولا أول مرة تسمع عنه؟\n\n#Laravel #PHP #Composer #CyberSecurity #Backend"
+}

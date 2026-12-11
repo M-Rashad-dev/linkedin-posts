@@ -7,6 +7,14 @@
    "image": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-env-config-cache/og.png",
    "title": "env() بترجع null بعد config:cache في Laravel",
    "description": "ليه env() برة ملفات config بتبوظ على السيرفر وإزاي تحلها"
+  },
+  "pm": {
+   "n": 4,
+   "comment": "من أكتر الأخطاء اللي بشوفها في كود React: State زيادة وuseEffect وظيفتهم بس يحسبوا قيمة من State تانية.\n\nمثال: عندك سلة مشتريات وعاوز تعرض الإجمالي.\nناس كتير بتعمل State اسمها total، وuseEffect كل ما items تتغير يحسب الإجمالي ويعمل setTotal.\n\nالمشكلة:\n• الكومبوننت بيعمل Render مرتين بدل مرة.\n• فيه لحظة الإجمالي بيكون قديم ومش متزامن مع المنتجات.\n• كود أطول وأصعب في القراية.\n\nالحل أبسط بكتير: الإجمالي مش State، ده قيمة بتتحسب من items.\nاكتبه متغير عادي جوه الكومبوننت، وهيتحسب صح في كل Render.\n\nولو الحساب تقيل فعلاً، استخدم useMemo، أو React Compiler اللي بيعمل ده لوحده.\n\nالقاعدة: لو تقدر تحسب القيمة من الـ Props أو الـ State، متخزنهاش في State.\n\nإنت شايف أكتر استخدام غلط لـ useEffect إيه؟\n\n{hashtag|\\#|React} {hashtag|\\#|JavaScript} {hashtag|\\#|Frontend} {hashtag|\\#|WebDevelopment} {hashtag|\\#|CleanCode}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/react-you-might-not-need-useeffect/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/react-you-might-not-need-useeffect/og.png",
+   "title": "مش كل حاجة في React محتاجة useEffect",
+   "description": "Derived State: احسب القيمة أثناء الـ Render بدل State زيادة وEffect"
   }
  },
  "2026-12-12": {
@@ -19,12 +27,12 @@
    "description": "4 خطوات بسيطة بتوفر ساعات من الـ Debugging"
   },
   "pm": {
-   "n": 4,
-   "comment": "من أكتر الأخطاء اللي بشوفها في كود React: State زيادة وuseEffect وظيفتهم بس يحسبوا قيمة من State تانية.\n\nمثال: عندك سلة مشتريات وعاوز تعرض الإجمالي.\nناس كتير بتعمل State اسمها total، وuseEffect كل ما items تتغير يحسب الإجمالي ويعمل setTotal.\n\nالمشكلة:\n• الكومبوننت بيعمل Render مرتين بدل مرة.\n• فيه لحظة الإجمالي بيكون قديم ومش متزامن مع المنتجات.\n• كود أطول وأصعب في القراية.\n\nالحل أبسط بكتير: الإجمالي مش State، ده قيمة بتتحسب من items.\nاكتبه متغير عادي جوه الكومبوننت، وهيتحسب صح في كل Render.\n\nولو الحساب تقيل فعلاً، استخدم useMemo، أو React Compiler اللي بيعمل ده لوحده.\n\nالقاعدة: لو تقدر تحسب القيمة من الـ Props أو الـ State، متخزنهاش في State.\n\nإنت شايف أكتر استخدام غلط لـ useEffect إيه؟\n\n{hashtag|\\#|React} {hashtag|\\#|JavaScript} {hashtag|\\#|Frontend} {hashtag|\\#|WebDevelopment} {hashtag|\\#|CleanCode}",
-   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/react-you-might-not-need-useeffect/",
-   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/react-you-might-not-need-useeffect/og.png",
-   "title": "مش كل حاجة في React محتاجة useEffect",
-   "description": "Derived State: احسب القيمة أثناء الـ Render بدل State زيادة وEffect"
+   "n": 17,
+   "comment": "لو في اليومين اللي فاتوا عملت composer update في مشروع Laravel وفشل فجأة، أو composer audit طلعلك تحذيرات أمنية كتير مرة واحدة، متقلقش، ده مش هجوم.\n\nيوم 10 ديسمبر Packagist بدأ يجيب الـ Security Advisories مباشرة من الـ GitHub Repositories بتاعة الباكدجات، أول ما الـ Maintainer ينشرها.\nقبل كده كان بيستنى مراجعة GitHub Advisory Database، والمراجعة دي كانت بتاخد أسابيع.\n\nالنتيجة:\n• فيه Advisories قديمة كتير ظهرت مرة واحدة. أغلبها مش ثغرات جديدة، كانت منشورة على GitHub بس Composer مكانش شايفها.\n• من أول Composer 2.9، الأمر composer update بيمنع النسخ اللي عليها Advisory بشكل افتراضي. فلو الـ Constraint بتاعك مفيهوش غير نسخ عليها تحذير، الـ Update بيفشل.\n• الـ Advisories بتاعة laravel/framework وlaravel/mcp كانت معلّمة كل النسخ إنها متأثرة، حتى اللي فيها الإصلاح. فريق Laravel صلّح النطاقات وPackagist اتزامن معاها.\n• ولو مركّب Laravel Boost، هو بيعتمد على laravel/mcp، فممكن يكون قابلك نفس الخطأ.\n\nتعمل إيه:\n1. لو على Laravel 12، شغّل:\ncomposer update laravel/framework\n2. لو على Laravel 13 ونسختك فيها الإصلاحات، جرب الأمر اللي فشل تاني.\n3. شغّل composer audit واقرا النتيجة كويس، وحدّث أي باكدج عليها ثغرة بجد.\n4. متعملش Ignore لأي Advisory غير لو متأكد إنها مش بتأثر على استخدامك.\n\nوخد بالك إن نتايج composer audit ممكن تتغير من مرة للتانية لحد ما المزامنة تخلص، لأن Packagist بيحدّث الـ Webhooks لحد يوم 13 ديسمبر.\n\nإنت بتشغّل composer audit في الـ CI عندك، ولا أول مرة تسمع عنه؟\n\n{hashtag|\\#|Laravel} {hashtag|\\#|PHP} {hashtag|\\#|Composer} {hashtag|\\#|CyberSecurity} {hashtag|\\#|Backend}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/packagist-github-advisories-composer/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/packagist-github-advisories-composer/og.png",
+   "title": "ليه composer update فشل فجأة في مشاريع Laravel؟",
+   "description": "Packagist بقى بيجيب الـ Security Advisories من GitHub مباشرة، وده اللي تعمله"
   }
  },
  "2026-12-13": {
