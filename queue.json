@@ -118,14 +118,6 @@
   }
  },
  "2026-12-11": {
-  "am": {
-   "n": 15,
-   "comment": "خلاص، Laravel بقى مش PHP بس.\n\nفي أول ديسمبر Taylor Otwell أعلن Laravel Rust، وتاني يوم على طول نزل Laravel Go. والاتنين Beta دلوقتي.\n\nالفكرة: نفس طريقة Laravel اللي إحنا عارفينها، بس مكتوبة من الأول بلغات Compiled وType-safe.\n\nاللي جاي معاهم من أول يوم:\n• فيه Routing وMiddleware وValidation وAuthentication.\n• فيه ORM وMigrations وQueues وScheduler.\n• بيدعموا Inertia مع React وVue وSvelte، والـ Broadcasting مع Reverb.\n• وفيه Workflows للعمليات اللي بتاخد وقت طويل.\n\nالأرقام من Benchmark فريق Laravel نفسه، على نفس السيرفر ونفس التطبيق:\nفي Rust حوالي 1,774 request في الثانية.\nفي Go حوالي 1,294.\nفي PHP حوالي 97.\n\nطب ليه دلوقتي؟\nحسب كلام Taylor، الـ AI Agents بقت بتكتب جزء كبير من الكود، وده بيغيّر اختيار اللغة: اللغة الـ Typed والـ Compiled بتمسك الأخطاء قبل ما الكود يوصل للسيرفر.\n\nوالسؤال اللي في دماغ كل مطور PHP: هل Laravel PHP رايح؟\nالرد الرسمي لأ. فريق Laravel قال إن Laravel PHP مدعوم بالكامل، ولو بتكتب PHP مفيش حاجة اتغيرت.\n\nومعاهم كمان، Laravel Cloud بقى بيشغّل تطبيقات Rails وDjango وNext.js وGo وRust، مش Laravel بس.\n\nإنت هتجرب أنهي واحد فيهم الأول؟\n\n{hashtag|\\#|Laravel} {hashtag|\\#|Rust} {hashtag|\\#|Go} {hashtag|\\#|PHP} {hashtag|\\#|Backend}",
-   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-rust-and-go/",
-   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-rust-and-go/og.png",
-   "title": "Laravel Rust و Laravel Go: Laravel بقى مش PHP بس",
-   "description": "إيه اللي نزل، الأرقام، ومصير Laravel PHP"
-  },
   "pm": {
    "n": 16,
    "comment": "بعد إعلان Laravel Rust وLaravel Go، أكتر سؤال بيتسأل: أسيب PHP وأتعلم Rust؟\n\nرأيي: لأ، مش دلوقتي. وده السبب بالأرقام من Benchmark فريق Laravel نفسه.\n\nالسرعة:\nفي Rust حوالي 1,774 request في الثانية، وفي Go حوالي 1,294، وفي PHP حوالي 97.\nفرق كبير فعلاً.\n\nبس خد بالك من التمن:\n• وقت الـ Build على Laravel Cloud: حوالي 27 ثانية لـ PHP، ودقيقة و4 ثواني لـ Go، و3 دقايق لـ Rust.\n• الاتنين لسه Beta، وفريق Laravel قال إن Rust هيبقى Stable بعد حوالي 6 لـ 8 أسابيع من الـ Feedback.\n• الـ Packages والمجتمع والوظايف لسه كلها حوالين Laravel PHP.\n\nوكمان الـ Benchmark ده قراءة من الداتابيز تحت ضغط عالي جداً. أغلب المشاريع اللي بنشتغل عليها مشكلتها مش عدد الـ Requests في الثانية، مشكلتها Queries بطيئة وCache مش موجود.\n\nإمتى أفكر فيهم؟\n• لو عندك جزء في السيستم عليه ضغط عالي جداً وعاوز تفصله.\n• لو عاوز تتعلم لغة جديدة، Laravel Go مدخل سهل لحد عارف Laravel، لأن نفس الأفكار ونفس الأسامي تقريباً.\n\nاللي بيفرق فعلاً إنك تكون فاهم أفكار Laravel نفسها، لأنها دلوقتي بقت شغالة في تلات لغات.\n\nوإنت؟ هتفضل على PHP ولا هتجرب Go أو Rust؟\n\n{hashtag|\\#|Laravel} {hashtag|\\#|PHP} {hashtag|\\#|Go} {hashtag|\\#|Rust} {hashtag|\\#|SoftwareEngineering}",
