@@ -1,6 +1,6 @@
 {
- "2026-12-11": {
-  "pm": {
+ "2026-12-18": {
+  "am": {
    "n": 2,
    "comment": "كنت شغال على مشروع Laravel، وكل حاجة شغالة تمام على جهازي.\nرفعته على السيرفر، وشغلت أوامر الـ Deploy العادية، ومنهم:\nphp artisan config:cache\n\nوفجأة الدفع بقى يرجع Error، ومفتاح الـ API طالع فاضي.\n\nالسبب كان سطر واحد في Service:\nenv\\('PAYMENT\\_KEY'\\)\n\nلما بتعمل config:cache، Laravel بيجمع كل ملفات config في ملف واحد، ومبيقراش ملف .env تاني.\nفأي env\\(\\) مكتوبة برة ملفات config بترجع null.\n\nالحل:\n• خلي env\\(\\) في ملفات config بس، زي config/services.php.\n• في الكود استخدم config\\('services.payment.key'\\).\n• لو عدلت في .env على السيرفر، شغّل config:cache تاني عشان التعديل يتقري.\n\nولو حاجة مش راكبة عندك Local، جرب config:clear الأول، بيحل مشاكل كتير.\n\nحصلتلك مشكلة شغالة Local وبايظة على السيرفر؟ وكان السبب إيه؟\n\n{hashtag|\\#|Laravel} {hashtag|\\#|PHP} {hashtag|\\#|Backend} {hashtag|\\#|DevOps} {hashtag|\\#|WebDevelopment}",
    "url": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-env-config-cache/",
@@ -115,6 +115,24 @@
    "image": "https://m-rashad-dev.github.io/linkedin-posts/p/monolith-vs-microservices/og.png",
    "title": "Monolith ولا Microservices لمشروعك الأول؟",
    "description": "نقاش: امتى التقسيم بيفيد وامتى بيعقد الدنيا"
+  }
+ },
+ "2026-12-11": {
+  "am": {
+   "n": 15,
+   "comment": "خلاص، Laravel بقى مش PHP بس.\n\nفي أول ديسمبر Taylor Otwell أعلن Laravel Rust، وتاني يوم على طول نزل Laravel Go. والاتنين Beta دلوقتي.\n\nالفكرة: نفس طريقة Laravel اللي إحنا عارفينها، بس مكتوبة من الأول بلغات Compiled وType-safe.\n\nاللي جاي معاهم من أول يوم:\n• فيه Routing وMiddleware وValidation وAuthentication.\n• فيه ORM وMigrations وQueues وScheduler.\n• بيدعموا Inertia مع React وVue وSvelte، والـ Broadcasting مع Reverb.\n• وفيه Workflows للعمليات اللي بتاخد وقت طويل.\n\nالأرقام من Benchmark فريق Laravel نفسه، على نفس السيرفر ونفس التطبيق:\nفي Rust حوالي 1,774 request في الثانية.\nفي Go حوالي 1,294.\nفي PHP حوالي 97.\n\nطب ليه دلوقتي؟\nحسب كلام Taylor، الـ AI Agents بقت بتكتب جزء كبير من الكود، وده بيغيّر اختيار اللغة: اللغة الـ Typed والـ Compiled بتمسك الأخطاء قبل ما الكود يوصل للسيرفر.\n\nوالسؤال اللي في دماغ كل مطور PHP: هل Laravel PHP رايح؟\nالرد الرسمي لأ. فريق Laravel قال إن Laravel PHP مدعوم بالكامل، ولو بتكتب PHP مفيش حاجة اتغيرت.\n\nومعاهم كمان، Laravel Cloud بقى بيشغّل تطبيقات Rails وDjango وNext.js وGo وRust، مش Laravel بس.\n\nإنت هتجرب أنهي واحد فيهم الأول؟\n\n{hashtag|\\#|Laravel} {hashtag|\\#|Rust} {hashtag|\\#|Go} {hashtag|\\#|PHP} {hashtag|\\#|Backend}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-rust-and-go/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-rust-and-go/og.png",
+   "title": "Laravel Rust و Laravel Go: Laravel بقى مش PHP بس",
+   "description": "إيه اللي نزل، الأرقام، ومصير Laravel PHP"
+  },
+  "pm": {
+   "n": 16,
+   "comment": "بعد إعلان Laravel Rust وLaravel Go، أكتر سؤال بيتسأل: أسيب PHP وأتعلم Rust؟\n\nرأيي: لأ، مش دلوقتي. وده السبب بالأرقام من Benchmark فريق Laravel نفسه.\n\nالسرعة:\nفي Rust حوالي 1,774 request في الثانية، وفي Go حوالي 1,294، وفي PHP حوالي 97.\nفرق كبير فعلاً.\n\nبس خد بالك من التمن:\n• وقت الـ Build على Laravel Cloud: حوالي 27 ثانية لـ PHP، ودقيقة و4 ثواني لـ Go، و3 دقايق لـ Rust.\n• الاتنين لسه Beta، وفريق Laravel قال إن Rust هيبقى Stable بعد حوالي 6 لـ 8 أسابيع من الـ Feedback.\n• الـ Packages والمجتمع والوظايف لسه كلها حوالين Laravel PHP.\n\nوكمان الـ Benchmark ده قراءة من الداتابيز تحت ضغط عالي جداً. أغلب المشاريع اللي بنشتغل عليها مشكلتها مش عدد الـ Requests في الثانية، مشكلتها Queries بطيئة وCache مش موجود.\n\nإمتى أفكر فيهم؟\n• لو عندك جزء في السيستم عليه ضغط عالي جداً وعاوز تفصله.\n• لو عاوز تتعلم لغة جديدة، Laravel Go مدخل سهل لحد عارف Laravel، لأن نفس الأفكار ونفس الأسامي تقريباً.\n\nاللي بيفرق فعلاً إنك تكون فاهم أفكار Laravel نفسها، لأنها دلوقتي بقت شغالة في تلات لغات.\n\nوإنت؟ هتفضل على PHP ولا هتجرب Go أو Rust؟\n\n{hashtag|\\#|Laravel} {hashtag|\\#|PHP} {hashtag|\\#|Go} {hashtag|\\#|Rust} {hashtag|\\#|SoftwareEngineering}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/should-you-leave-php-for-laravel-rust/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/should-you-leave-php-for-laravel-rust/og.png",
+   "title": "أسيب PHP وأروح لـ Laravel Rust أو Go؟",
+   "description": "الأرقام، وقت الـ Build، وإمتى يستاهل تفكر فيهم"
   }
  }
 }

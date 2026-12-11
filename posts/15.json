@@ -1,0 +1,30 @@
+{
+ "n": 15,
+ "date": "2026-12-11",
+ "slot": "am",
+ "slug": "laravel-rust-and-go",
+ "category": "Laravel",
+ "file": "announcement.md",
+ "title": "خلاص… <span class=\"lat\">Laravel</span> بقى <span class=\"lat\">Rust</span> و<span class=\"lat\">Go</span> كمان",
+ "sub": "نفس أفكار Laravel بلغات <bdi class=\"num\">Compiled</bdi>",
+ "og_title": "Laravel Rust و Laravel Go: Laravel بقى مش PHP بس",
+ "og_desc": "إيه اللي نزل، الأرقام، ومصير Laravel PHP",
+ "visual": {
+  "type": "logos",
+  "items": [
+   {
+    "logo": "laravel",
+    "label": "Laravel PHP"
+   },
+   {
+    "logo": "rust",
+    "label": "Laravel Rust"
+   },
+   {
+    "logo": "go",
+    "label": "Laravel Go"
+   }
+  ]
+ },
+ "text": "خلاص، Laravel بقى مش PHP بس.\n\nفي أول ديسمبر Taylor Otwell أعلن Laravel Rust، وتاني يوم على طول نزل Laravel Go. والاتنين Beta دلوقتي.\n\nالفكرة: نفس طريقة Laravel اللي إحنا عارفينها، بس مكتوبة من الأول بلغات Compiled وType-safe.\n\nاللي جاي معاهم من أول يوم:\n• فيه Routing وMiddleware وValidation وAuthentication.\n• فيه ORM وMigrations وQueues وScheduler.\n• بيدعموا Inertia مع React وVue وSvelte، والـ Broadcasting مع Reverb.\n• وفيه Workflows للعمليات اللي بتاخد وقت طويل.\n\nالأرقام من Benchmark فريق Laravel نفسه، على نفس السيرفر ونفس التطبيق:\nفي Rust حوالي 1,774 request في الثانية.\nفي Go حوالي 1,294.\nفي PHP حوالي 97.\n\nطب ليه دلوقتي؟\nحسب كلام Taylor، الـ AI Agents بقت بتكتب جزء كبير من الكود، وده بيغيّر اختيار اللغة: اللغة الـ Typed والـ Compiled بتمسك الأخطاء قبل ما الكود يوصل للسيرفر.\n\nوالسؤال اللي في دماغ كل مطور PHP: هل Laravel PHP رايح؟\nالرد الرسمي لأ. فريق Laravel قال إن Laravel PHP مدعوم بالكامل، ولو بتكتب PHP مفيش حاجة اتغيرت.\n\nومعاهم كمان، Laravel Cloud بقى بيشغّل تطبيقات Rails وDjango وNext.js وGo وRust، مش Laravel بس.\n\nإنت هتجرب أنهي واحد فيهم الأول؟\n\n#Laravel #Rust #Go #PHP #Backend"
+}

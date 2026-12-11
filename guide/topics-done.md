@@ -29,3 +29,7 @@
 | 12 | 2026-12-16 pm | إرسال الإيميل في Queue: ShouldQueue |
 | 13 | 2026-12-17 am | Rate Limiting للـ Login والـ OTP |
 | 14 | 2026-12-17 pm | نقاش: Monolith ولا Microservices |
+| 15 | 2026-12-11 (بدري، ~1 الضهر) | خبر: Laravel Rust و Laravel Go |
+| 16 | 2026-12-11 pm | أسيب PHP وأروح لـ Laravel Rust؟ الأرقام والتمن |
+
+ملحوظة: بوست #2 (env و config:cache) اتنقل لـ 2026-12-18 am عشان خبر Laravel Rust/Go.

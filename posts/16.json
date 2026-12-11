@@ -1,0 +1,36 @@
+{
+ "n": 16,
+ "date": "2026-12-11",
+ "slot": "pm",
+ "slug": "should-you-leave-php-for-laravel-rust",
+ "category": "Laravel",
+ "file": "benchmark.md",
+ "title": "أسيب <span class=\"lat\">PHP</span> وأروح لـ <span class=\"lat\">Laravel Rust</span>؟",
+ "sub": "الأرقام والتمن قبل ما تقرر",
+ "og_title": "أسيب PHP وأروح لـ Laravel Rust أو Go؟",
+ "og_desc": "الأرقام، وقت الـ Build، وإمتى يستاهل تفكر فيهم",
+ "visual": {
+  "type": "list",
+  "items": [
+   {
+    "h": "<span class=\"m\">Rust · 1,774 req/s · build ~3m</span>",
+    "i": "1"
+   },
+   {
+    "h": "<span class=\"m\">Go · 1,294 req/s · build ~1m</span>",
+    "i": "2"
+   },
+   {
+    "h": "<span class=\"m\">PHP · 97 req/s · build 27s</span>",
+    "i": "3",
+    "c": "y"
+   },
+   {
+    "h": "Rust و Go لسه <span class=\"m\">Beta</span>",
+    "i": "!",
+    "c": "bad"
+   }
+  ]
+ },
+ "text": "بعد إعلان Laravel Rust وLaravel Go، أكتر سؤال بيتسأل: أسيب PHP وأتعلم Rust؟\n\nرأيي: لأ، مش دلوقتي. وده السبب بالأرقام من Benchmark فريق Laravel نفسه.\n\nالسرعة:\nفي Rust حوالي 1,774 request في الثانية، وفي Go حوالي 1,294، وفي PHP حوالي 97.\nفرق كبير فعلاً.\n\nبس خد بالك من التمن:\n• وقت الـ Build على Laravel Cloud: حوالي 27 ثانية لـ PHP، ودقيقة و4 ثواني لـ Go، و3 دقايق لـ Rust.\n• الاتنين لسه Beta، وفريق Laravel قال إن Rust هيبقى Stable بعد حوالي 6 لـ 8 أسابيع من الـ Feedback.\n• الـ Packages والمجتمع والوظايف لسه كلها حوالين Laravel PHP.\n\nوكمان الـ Benchmark ده قراءة من الداتابيز تحت ضغط عالي جداً. أغلب المشاريع اللي بنشتغل عليها مشكلتها مش عدد الـ Requests في الثانية، مشكلتها Queries بطيئة وCache مش موجود.\n\nإمتى أفكر فيهم؟\n• لو عندك جزء في السيستم عليه ضغط عالي جداً وعاوز تفصله.\n• لو عاوز تتعلم لغة جديدة، Laravel Go مدخل سهل لحد عارف Laravel، لأن نفس الأفكار ونفس الأسامي تقريباً.\n\nاللي بيفرق فعلاً إنك تكون فاهم أفكار Laravel نفسها، لأنها دلوقتي بقت شغالة في تلات لغات.\n\nوإنت؟ هتفضل على PHP ولا هتجرب Go أو Rust؟\n\n#Laravel #PHP #Go #Rust #SoftwareEngineering"
+}

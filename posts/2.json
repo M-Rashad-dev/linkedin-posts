@@ -1,7 +1,7 @@
 {
  "n": 2,
- "date": "2026-12-11",
- "slot": "pm",
+ "date": "2026-12-18",
+ "slot": "am",
  "slug": "laravel-env-config-cache",
  "category": "Laravel",
  "file": "PaymentService.php",
