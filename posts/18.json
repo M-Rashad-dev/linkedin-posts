@@ -1,0 +1,40 @@
+{
+ "n": 18,
+ "date": "2026-12-12",
+ "slot": "pm",
+ "slug": "gpt-6-3-astra-for-developers",
+ "category": "AI",
+ "file": "release-notes.md",
+ "title": "<span class=\"lat\">GPT-6.3 Astra</span> نزل: إيه اللي يهمك كمطور؟",
+ "sub": "موديل OpenAI الجديد بعد انتقادات <bdi class=\"num\">6.2</bdi>",
+ "og_title": "GPT-6.3 Astra: إيه اللي يهمك كمطور؟",
+ "og_desc": "Persistent Mode، فهم الصوت والفيديو، والأرقام من OpenAI نفسها",
+ "visual": {
+  "type": "list",
+  "items": [
+   {
+    "h": "<span class=\"m\">Terminal-Bench 4.1 · 67.3%</span>",
+    "i": "1"
+   },
+   {
+    "h": "<span class=\"m\">Persistent mode · Codex + API</span>",
+    "i": "2"
+   },
+   {
+    "h": "<span class=\"m\">Native audio + video</span>",
+    "i": "3"
+   },
+   {
+    "h": "<span class=\"m\">$8 in / $40 out · 1M tokens</span>",
+    "i": "4",
+    "c": "y"
+   },
+   {
+    "h": "الأرقام من <span class=\"m\">OpenAI</span> نفسها",
+    "i": "!",
+    "c": "bad"
+   }
+  ]
+ },
+ "text": "امبارح OpenAI نزلت GPT-6.3 Astra، بعد حوالي 3 أسابيع بس من GPT-6.2 Astra اللي مطورين كتير انتقدوه.\nوحتى Sam Altman نفسه اعترف إن فيه حاجات في 6.2 الناس محبتهاش.\n\nإيه اللي يهمنا كمطورين:\n• فهم الكود الموجود: OpenAI بتقول إنه بقى أحسن في فهم الـ Codebase، وبيمشي على الـ Conventions بتاعة المشروع.\n• الـ Frontend: في 855 طلب لبناء مواقع، المقيّمين فضّلوا مواقع 6.3 على 6.2 في حوالي 4 من كل 5 مقارنات.\n• في Terminal-Bench 4.1 جاب 67.3%، قدام 65.8% لـ Claude Fable 5.2، وبحوالي عُشر التكلفة للمهمة حسب أرقامهم.\n• فيه Persistent Mode في Codex والـ Responses API: الموديل بيفضل شغال على مشكلة معقدة لوحده، وساعات أكتر من يوم.\n• بقى يفهم الصوت والفيديو مباشرة، مش بس يحولهم لنص وصور.\n\nوفي الـ API اسمه gpt-6.3-astra، بنفس سعر 6.2: 8 دولار لكل مليون Token دخل و40 للخرج، وأسرع بحوالي 25%.\n\nبس خد بالك من حاجتين:\n• كل الأرقام دي من OpenAI نفسها، فاستنى تجارب الناس الحقيقية.\n• OpenAI قالت إن الموديل في بعض الاختبارات كان بيكمل رغم التحذيرات. يعني Agent شغال لوحده يوم كامل على مشروعك محتاج مراجعة أكتر، مش أقل.\n\nرأيي: الـ Persistent Mode ممكن يفيد في مهام واضحة ومعزولة زي Migration أو كتابة Tests، بس مش هسيب حاجة توصل Production من غير Review.\n\nإنت ممكن تسيب Agent يشتغل على مشروعك يوم كامل لوحده؟\n\n#AI #OpenAI #Programming #SoftwareEngineering #Developers"
+}

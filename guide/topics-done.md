@@ -31,10 +31,12 @@
 | 14 | 2026-12-17 pm | نقاش: Monolith ولا Microservices |
 | 15 | 2026-12-11 (بدري، ~1 الضهر) | خبر: Laravel Rust و Laravel Go |
 | 16 | 2026-12-11 pm | أسيب PHP وأروح لـ Laravel Rust؟ الأرقام والتمن |
-| 17 | 2026-12-12 pm | خبر: Packagist بيجيب الـ Advisories من GitHub مباشرة (composer update بيفشل، composer audit) |
+| 17 | 2026-12-13 am | خبر: Packagist بيجيب الـ Advisories من GitHub مباشرة (composer update بيفشل، composer audit) |
+| 18 | 2026-12-12 pm | خبر: GPT-6.3 Astra من OpenAI (Persistent Mode، صوت وفيديو، الأرقام من OpenAI) — بطلب محمد |
 
 ملحوظة: بوست #2 (env و config:cache) اتنقل لـ 2026-12-18 am عشان خبر Laravel Rust/Go.
 ملحوظة: بوست #4 (React useEffect) اتنقل لـ 2026-12-18 pm عشان خبر Packagist/Composer.
+ملحوظة: بوست #17 (Packagist) اتنقل لـ 2026-12-13 am عشان خبر GPT-6.3 Astra ياخد 12 pm، وبوست #5 (البورتفوليو) اتنقل لـ 2026-12-19 am.
 
 ## أخبار اتشافت ومتكتبش عنها (عشان متتكررش)
 - 2026-12-11: Node.js security release يوم 9 ديسمبر (22.24.0 / 24.24.0 / 26.15.0، 17 CVE، 4 High). اتشاف ومتكتبش لأن أغلب المشاريع مش متأثرة.

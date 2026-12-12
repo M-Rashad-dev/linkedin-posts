@@ -27,15 +27,15 @@
    "description": "4 خطوات بسيطة بتوفر ساعات من الـ Debugging"
   },
   "pm": {
-   "n": 17,
-   "comment": "لو في اليومين اللي فاتوا عملت composer update في مشروع Laravel وفشل فجأة، أو composer audit طلعلك تحذيرات أمنية كتير مرة واحدة، متقلقش، ده مش هجوم.\n\nيوم 10 ديسمبر Packagist بدأ يجيب الـ Security Advisories مباشرة من الـ GitHub Repositories بتاعة الباكدجات، أول ما الـ Maintainer ينشرها.\nقبل كده كان بيستنى مراجعة GitHub Advisory Database، والمراجعة دي كانت بتاخد أسابيع.\n\nالنتيجة:\n• فيه Advisories قديمة كتير ظهرت مرة واحدة. أغلبها مش ثغرات جديدة، كانت منشورة على GitHub بس Composer مكانش شايفها.\n• من أول Composer 2.9، الأمر composer update بيمنع النسخ اللي عليها Advisory بشكل افتراضي. فلو الـ Constraint بتاعك مفيهوش غير نسخ عليها تحذير، الـ Update بيفشل.\n• الـ Advisories بتاعة laravel/framework وlaravel/mcp كانت معلّمة كل النسخ إنها متأثرة، حتى اللي فيها الإصلاح. فريق Laravel صلّح النطاقات وPackagist اتزامن معاها.\n• ولو مركّب Laravel Boost، هو بيعتمد على laravel/mcp، فممكن يكون قابلك نفس الخطأ.\n\nتعمل إيه:\n1. لو على Laravel 12، شغّل:\ncomposer update laravel/framework\n2. لو على Laravel 13 ونسختك فيها الإصلاحات، جرب الأمر اللي فشل تاني.\n3. شغّل composer audit واقرا النتيجة كويس، وحدّث أي باكدج عليها ثغرة بجد.\n4. متعملش Ignore لأي Advisory غير لو متأكد إنها مش بتأثر على استخدامك.\n\nوخد بالك إن نتايج composer audit ممكن تتغير من مرة للتانية لحد ما المزامنة تخلص، لأن Packagist بيحدّث الـ Webhooks لحد يوم 13 ديسمبر.\n\nإنت بتشغّل composer audit في الـ CI عندك، ولا أول مرة تسمع عنه؟\n\n{hashtag|\\#|Laravel} {hashtag|\\#|PHP} {hashtag|\\#|Composer} {hashtag|\\#|CyberSecurity} {hashtag|\\#|Backend}",
-   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/packagist-github-advisories-composer/",
-   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/packagist-github-advisories-composer/og.png",
-   "title": "ليه composer update فشل فجأة في مشاريع Laravel؟",
-   "description": "Packagist بقى بيجيب الـ Security Advisories من GitHub مباشرة، وده اللي تعمله"
+   "n": 18,
+   "comment": "امبارح OpenAI نزلت GPT-6.3 Astra، بعد حوالي 3 أسابيع بس من GPT-6.2 Astra اللي مطورين كتير انتقدوه.\nوحتى Sam Altman نفسه اعترف إن فيه حاجات في 6.2 الناس محبتهاش.\n\nإيه اللي يهمنا كمطورين:\n• فهم الكود الموجود: OpenAI بتقول إنه بقى أحسن في فهم الـ Codebase، وبيمشي على الـ Conventions بتاعة المشروع.\n• الـ Frontend: في 855 طلب لبناء مواقع، المقيّمين فضّلوا مواقع 6.3 على 6.2 في حوالي 4 من كل 5 مقارنات.\n• في Terminal-Bench 4.1 جاب 67.3%، قدام 65.8% لـ Claude Fable 5.2، وبحوالي عُشر التكلفة للمهمة حسب أرقامهم.\n• فيه Persistent Mode في Codex والـ Responses API: الموديل بيفضل شغال على مشكلة معقدة لوحده، وساعات أكتر من يوم.\n• بقى يفهم الصوت والفيديو مباشرة، مش بس يحولهم لنص وصور.\n\nوفي الـ API اسمه gpt-6.3-astra، بنفس سعر 6.2: 8 دولار لكل مليون Token دخل و40 للخرج، وأسرع بحوالي 25%.\n\nبس خد بالك من حاجتين:\n• كل الأرقام دي من OpenAI نفسها، فاستنى تجارب الناس الحقيقية.\n• OpenAI قالت إن الموديل في بعض الاختبارات كان بيكمل رغم التحذيرات. يعني Agent شغال لوحده يوم كامل على مشروعك محتاج مراجعة أكتر، مش أقل.\n\nرأيي: الـ Persistent Mode ممكن يفيد في مهام واضحة ومعزولة زي Migration أو كتابة Tests، بس مش هسيب حاجة توصل Production من غير Review.\n\nإنت ممكن تسيب Agent يشتغل على مشروعك يوم كامل لوحده؟\n\n{hashtag|\\#|AI} {hashtag|\\#|OpenAI} {hashtag|\\#|Programming} {hashtag|\\#|SoftwareEngineering} {hashtag|\\#|Developers}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/gpt-6-3-astra-for-developers/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/gpt-6-3-astra-for-developers/og.png",
+   "title": "GPT-6.3 Astra: إيه اللي يهمك كمطور؟",
+   "description": "Persistent Mode، فهم الصوت والفيديو، والأرقام من OpenAI نفسها"
   }
  },
- "2026-12-13": {
+ "2026-12-19": {
   "am": {
    "n": 5,
    "comment": "لو بتدور على أول شغل، البورتفوليو بتاعك أهم من الـ CV نفسه.\nبس أغلب البورتفوليوهات اللي بشوفها شبه بعض: Todo App وWeather App وCalculator.\n\nاللي بيعين بيشوف المشاريع دي كل يوم، ومش بتفرق معاه.\n\nبدل 20 مشروع صغير، اعمل 3 مشاريع حقيقية:\n• مشروع بيحل مشكلة حقيقية، حتى لو صغيرة: نظام حجز لعيادة قريبك، أو متجر بسيط لحد تعرفه.\n• فيه الحاجات اللي هتعملها في الشغل فعلاً: تسجيل دخول وصلاحيات، Database فيها علاقات، رفع ملفات، ومنشور على سيرفر.\n• فيه لينك شغال يقدر يجربه، وREADME يشرح المشكلة والتقنيات وإيه اللي اتعلمته.\n\nولو حد استخدم المشروع فعلاً، اكتب ده. مستخدمين حقيقيين بيفرقوا أكتر من أي تقنية.\n\nاللي بيعين مش بيدور على حد عارف كل حاجة، بيدور على حد يقدر يخلص حاجة للآخر.\n\nإيه أول مشروع حقيقي عملته؟\n\n{hashtag|\\#|Junior} {hashtag|\\#|Career} {hashtag|\\#|WebDevelopment} {hashtag|\\#|Portfolio} {hashtag|\\#|Programming}",
@@ -43,7 +43,9 @@
    "image": "https://m-rashad-dev.github.io/linkedin-posts/p/junior-portfolio-projects/og.png",
    "title": "3 مشاريع في البورتفوليو أحسن من 20 Todo App",
    "description": "إزاي تختار مشاريع بورتفوليو بتفرق معاك في التقديم على الشغل"
-  },
+  }
+ },
+ "2026-12-13": {
   "pm": {
    "n": 6,
    "comment": "Laravel 13 نزل في مارس، وأغلب الناس اللي حدّثت مركزة على الـ AI SDK بس.\nبس فيه حاجات أصغر بتوفر كود كتير كل يوم:\n\n1. Queue::route\nبدل ما تحدد الـ queue والـ connection جوه كل Job، تقدر تحدد القواعد دي في مكان واحد.\nQueue::route بتاخد كلاس الـ Job وتحدد له connection وqueue، وكده كل الإعدادات قدامك في ملف واحد.\n\n2. PHP Attributes\nالـ Middleware والـ Authorization وإعدادات الـ Queue زي Tries وTimeout بقت تتكتب فوق الكلاس أو الميثود نفسها.\nالكود بقى واضح أكتر وإنت بتقراه.\n\n3. Cache::touch\nبتمد مدة صلاحية عنصر في الكاش من غير ما تجيبه وتخزنه تاني.\n\nومعلومة مهمة: Laravel 11 خلص دعمه الأمني في مارس 2026، وLaravel 12 بياخد إصلاحات أمنية بس لحد فبراير 2027.\nلو لسه على 11، ده وقت التحديث.\n\nإنت على أنهي نسخة Laravel دلوقتي؟\n\n{hashtag|\\#|Laravel} {hashtag|\\#|PHP} {hashtag|\\#|Backend} {hashtag|\\#|WebDevelopment}",
@@ -51,6 +53,14 @@
    "image": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-13-features/og.png",
    "title": "3 حاجات في Laravel 13 غالباً مش بتستخدمها",
    "description": "Queue::route و PHP Attributes و Cache::touch"
+  },
+  "am": {
+   "n": 17,
+   "comment": "لو في اليومين اللي فاتوا عملت composer update في مشروع Laravel وفشل فجأة، أو composer audit طلعلك تحذيرات أمنية كتير مرة واحدة، متقلقش، ده مش هجوم.\n\nيوم 10 ديسمبر Packagist بدأ يجيب الـ Security Advisories مباشرة من الـ GitHub Repositories بتاعة الباكدجات، أول ما الـ Maintainer ينشرها.\nقبل كده كان بيستنى مراجعة GitHub Advisory Database، والمراجعة دي كانت بتاخد أسابيع.\n\nالنتيجة:\n• فيه Advisories قديمة كتير ظهرت مرة واحدة. أغلبها مش ثغرات جديدة، كانت منشورة على GitHub بس Composer مكانش شايفها.\n• من أول Composer 2.9، الأمر composer update بيمنع النسخ اللي عليها Advisory بشكل افتراضي. فلو الـ Constraint بتاعك مفيهوش غير نسخ عليها تحذير، الـ Update بيفشل.\n• الـ Advisories بتاعة laravel/framework وlaravel/mcp كانت معلّمة كل النسخ إنها متأثرة، حتى اللي فيها الإصلاح. فريق Laravel صلّح النطاقات وPackagist اتزامن معاها.\n• ولو مركّب Laravel Boost، هو بيعتمد على laravel/mcp، فممكن يكون قابلك نفس الخطأ.\n\nتعمل إيه:\n1. لو على Laravel 12، شغّل:\ncomposer update laravel/framework\n2. لو على Laravel 13 ونسختك فيها الإصلاحات، جرب الأمر اللي فشل تاني.\n3. شغّل composer audit واقرا النتيجة كويس، وحدّث أي باكدج عليها ثغرة بجد.\n4. متعملش Ignore لأي Advisory غير لو متأكد إنها مش بتأثر على استخدامك.\n\nوخد بالك إن نتايج composer audit ممكن تتغير من مرة للتانية لحد ما المزامنة تخلص، لأن Packagist بيحدّث الـ Webhooks لحد يوم 13 ديسمبر.\n\nإنت بتشغّل composer audit في الـ CI عندك، ولا أول مرة تسمع عنه؟\n\n{hashtag|\\#|Laravel} {hashtag|\\#|PHP} {hashtag|\\#|Composer} {hashtag|\\#|CyberSecurity} {hashtag|\\#|Backend}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/packagist-github-advisories-composer/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/packagist-github-advisories-composer/og.png",
+   "title": "ليه composer update فشل فجأة في مشاريع Laravel؟",
+   "description": "Packagist بقى بيجيب الـ Security Advisories من GitHub مباشرة، وده اللي تعمله"
   }
  },
  "2026-12-14": {
