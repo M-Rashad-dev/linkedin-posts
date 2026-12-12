@@ -1,0 +1,55 @@
+{
+ "n": 27,
+ "date": "2026-12-23",
+ "slot": "pm",
+ "slug": "laravel-idor-policies",
+ "category": "Laravel",
+ "file": "OrderController.php",
+ "title": "غيّر رقم في الـ <span>URL</span>… وشاف أوردر <span>غيره</span>",
+ "sub": "ثغرة IDOR وإزاي الـ Policies بتقفلها",
+ "og_title": "ثغرة IDOR في Laravel: لما المستخدم يشوف بيانات غيره",
+ "og_desc": "الـ Login مش كفاية، محتاج Authorization، وده بالـ Policies",
+ "visual": {
+  "type": "code",
+  "lines": [
+   {
+    "h": "<span class=\"c\">// anyone can open any order</span>"
+   },
+   {
+    "h": "Order::<span class=\"f\">findOrFail</span>(<span class=\"v\">$id</span>);",
+    "c": "hr"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\">// OrderPolicy@view</span>"
+   },
+   {
+    "h": "<span class=\"v\">$user</span>-&gt;id === <span class=\"v\">$order</span>-&gt;user_id",
+    "c": "hl"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\">// controller</span>"
+   },
+   {
+    "h": "Gate::<span class=\"f\">authorize</span>(<span class=\"s\">'view'</span>, <span class=\"v\">$order</span>);",
+    "c": "hp"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\">// or scope it</span>"
+   },
+   {
+    "h": "<span class=\"v\">$user</span>-&gt;<span class=\"f\">orders</span>()-&gt;<span class=\"f\">findOrFail</span>(<span class=\"v\">$id</span>);",
+    "c": "hp"
+   }
+  ]
+ },
+ "text": "كنت بعمل Review لمشروع Laravel، فيه صفحة تفاصيل الأوردر:\n/orders/1520\n\nجربت أغير الرقم لـ 1519، والصفحة فتحت أوردر عميل تاني، باسمه وعنوانه وتليفونه.\n\nالكونترولر كان كده:\n$order = Order::findOrFail($id);\n\nالكود بيتأكد إن المستخدم عامل Login، بس مش بيتأكد إن الأوردر ده بتاعه. الثغرة دي اسمها IDOR، ومن أشهر الثغرات في أي API.\n\nالحل:\n• اعمل Policy للموديل:\nphp artisan make:policy OrderPolicy --model=Order\n• جواها في ميثود view، اتأكد إن user_id بتاع الأوردر هو نفس id المستخدم.\n• في الكونترولر قبل ما ترجع الداتا:\nGate::authorize('view', $order);\nولو مش مسموح، Laravel بيرجع 403 لوحده.\n• أو هات الأوردر من علاقات المستخدم من الأول:\n$request->user()->orders()->findOrFail($id);\n\nونفس الكلام على update وdelete، وعلى أي API بيستخدمه تطبيق React أو موبايل، لأن أي حد يقدر يبعت Request بإيده.\n\nالـ Login بيقولك المستخدم مين، والـ Authorization بيقولك يقدر يعمل إيه.\n\nبتعمل Policies في مشاريعك، ولا بتتحقق جوه الكونترولر؟\n\n#Laravel #PHP #CyberSecurity #WebSecurity #Backend"
+}

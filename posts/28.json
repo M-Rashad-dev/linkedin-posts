@@ -1,0 +1,54 @@
+{
+ "n": 28,
+ "date": "2026-12-24",
+ "slot": "am",
+ "slug": "react-state-snapshot",
+ "category": "React.js",
+ "file": "Counter.jsx",
+ "title": "ليه <span class=\"lat\">setCount</span> مش بيغيّر القيمة <span>فوراً</span>؟",
+ "sub": "الـ State في React زي صورة للـ Render ده",
+ "og_title": "ليه setState مش بيغيّر القيمة فوراً في React",
+ "og_desc": "الـ State زي صورة، وده الحل لما القيمة الجديدة بتعتمد على القديمة",
+ "visual": {
+  "type": "code",
+  "lines": [
+   {
+    "h": "<span class=\"c\">// count = 0</span>"
+   },
+   {
+    "h": "<span class=\"f\">setCount</span>(count + 1);",
+    "c": "hr"
+   },
+   {
+    "h": "<span class=\"f\">setCount</span>(count + 1);",
+    "c": "hr"
+   },
+   {
+    "h": "<span class=\"f\">setCount</span>(count + 1);",
+    "c": "hr"
+   },
+   {
+    "h": "<span class=\"c\">// count = 1</span>"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"f\">setCount</span>(c =&gt; c + 1);",
+    "c": "hp"
+   },
+   {
+    "h": "<span class=\"f\">setCount</span>(c =&gt; c + 1);",
+    "c": "hp"
+   },
+   {
+    "h": "<span class=\"f\">setCount</span>(c =&gt; c + 1);",
+    "c": "hp"
+   },
+   {
+    "h": "<span class=\"c\">// count = 3</span>"
+   }
+  ]
+ },
+ "text": "سؤال بيتكرر كتير من اللي لسه بيبدأ React:\nعملت كده:\nsetCount(count + 1);\nconsole.log(count);\nوالقيمة اللي اتطبعت هي القديمة. ليه؟\n\nلأن الـ State في React زي صورة متصورة للـ Render ده. الـ setCount مش بيغيّر المتغير اللي في إيدك دلوقتي، هو بيطلب Render جديد بالقيمة الجديدة.\n\nمثال أوضح، لو كتبت السطر ده 3 مرات ورا بعض:\nsetCount(count + 1);\n\nهتتوقع إن العداد يزيد 3، بس هو بيزيد 1 بس. لأن count في السطور التلاتة هي نفس القيمة.\n\nالحل لما القيمة الجديدة بتعتمد على القديمة:\nsetCount(c => c + 1);\n\nكده React بيدي كل Update آخر قيمة، والعداد يزيد 3.\n\nوعشان تستخدم القيمة الجديدة:\n• اعرضها في الـ JSX، وهتظهر في الـ Render الجاي.\n• أو احسبها في متغير قبل ما تعمل set، واستخدم المتغير ده.\n\nإيه أكتر حاجة لخبطتك في React وإنت بتبدأ؟\n\n#React #JavaScript #Frontend #Beginners #WebDevelopment"
+}

@@ -1,0 +1,47 @@
+{
+ "n": 30,
+ "date": "2026-12-25",
+ "slot": "am",
+ "slug": "laravel-http-timeout-retry",
+ "category": "Laravel",
+ "file": "ShippingService.php",
+ "title": "الـ <span>API</span> الخارجي وقّع <span>موقعك</span>",
+ "sub": "timeout و retry في Laravel Http",
+ "og_title": "لما API خارجي يبطّأ موقعك: timeout و retry في Laravel",
+ "og_desc": "الـ HTTP Client بيستنى 30 ثانية بشكل افتراضي، وده اللي تغيره",
+ "visual": {
+  "type": "code",
+  "lines": [
+   {
+    "h": "<span class=\"c\">// waits 30s by default</span>"
+   },
+   {
+    "h": "Http::<span class=\"f\">get</span>(<span class=\"v\">$url</span>);",
+    "c": "hr"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\">// fail fast, retry once</span>"
+   },
+   {
+    "h": "Http::<span class=\"f\">timeout</span>(3)",
+    "c": "hp"
+   },
+   {
+    "h": "  -&gt;<span class=\"f\">connectTimeout</span>(2)",
+    "c": "hp"
+   },
+   {
+    "h": "  -&gt;<span class=\"f\">retry</span>(2, 200)",
+    "c": "hp"
+   },
+   {
+    "h": "  -&gt;<span class=\"f\">get</span>(<span class=\"v\">$url</span>);",
+    "c": "hp"
+   }
+  ]
+ },
+ "text": "كنت شغال على مشروع Laravel بيكلم API بتاع شركة شحن عشان يحسب سعر التوصيل في صفحة الـ Checkout.\nفي يوم الـ API بتاعهم بقى بطيء جداً، وصفحة الـ Checkout بقت بتاخد نص دقيقة، وكل الـ PHP Workers بقت مستنية، فالموقع كله بقى بطيء.\n\nالسبب إني كنت بستخدم Http::get من غير أي حدود.\nوالـ HTTP Client في Laravel بيستنى 30 ثانية بشكل افتراضي قبل ما يعمل Timeout.\n\nاللي غيرته:\n• حطيت timeout قصير يناسب الصفحة:\nHttp::timeout(3)->connectTimeout(2)->get($url);\n• ضفت retry للأخطاء المؤقتة:\nHttp::retry(2, 200)->get($url);\nيعني يجرب لحد مرتين، ويستنى 200 ميلي ثانية بينهم.\n• لو كل المحاولات فشلت، Laravel بيرمي Exception. مسكتها ورجعت سعر توصيل ثابت مع رسالة للمستخدم، بدل ما الصفحة تقع.\n• والحاجات اللي مش لازم تحصل قدام المستخدم، زي تحديث حالة الشحنة، نقلتها لـ Job في Queue.\n\nالقاعدة: أي خدمة خارجية هتقع في يوم، والسؤال هو موقعك هيعمل إيه ساعتها.\n\nإنت بتحط timeout على الـ Requests الخارجية، ولا سايبها على الـ Default؟\n\n#Laravel #PHP #Backend #API #WebDevelopment"
+}

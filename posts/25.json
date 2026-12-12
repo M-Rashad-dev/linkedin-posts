@@ -1,0 +1,51 @@
+{
+ "n": 25,
+ "date": "2026-12-22",
+ "slot": "pm",
+ "slug": "react-key-index-bug",
+ "category": "React.js",
+ "file": "Cart.jsx",
+ "title": "ليه <span class=\"lat\">key={index}</span> بيلخبط اللستة؟",
+ "sub": "الـ Bug اللي بيظهر لما تمسح عنصر",
+ "og_title": "ليه key={index} بيعمل Bugs في React",
+ "og_desc": "الـ key هو اللي React بيعرف بيه العناصر، وده الصح",
+ "visual": {
+  "type": "code",
+  "lines": [
+   {
+    "h": "<span class=\"c\">// bug after delete</span>"
+   },
+   {
+    "h": "items.<span class=\"f\">map</span>((item, i) =&gt;"
+   },
+   {
+    "h": "  &lt;CartItem key={i} /&gt;)",
+    "c": "hr"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\">// stable id from data</span>"
+   },
+   {
+    "h": "items.<span class=\"f\">map</span>(item =&gt;"
+   },
+   {
+    "h": "  &lt;CartItem key={item.id} /&gt;)",
+    "c": "hp"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\">// never</span>"
+   },
+   {
+    "h": "&lt;CartItem key={Math.<span class=\"f\">random</span>()} /&gt;",
+    "c": "hr"
+   }
+  ]
+ },
+ "text": "كنت شغال على صفحة سلة مشتريات في React، وكل منتج جنبه Input للكمية.\nلما المستخدم يمسح أول منتج، الكميات تتلخبط: الكمية اللي كانت مكتوبة للمنتج الأول تروح للمنتج اللي بعده.\n\nالسبب كان في الـ map:\nkey={index}\n\nالـ key هو اللي React بيعرف بيه كل عنصر بين Render والتاني.\nلما تمسح أول عنصر، العنصر التاني بياخد index رقم 0. فـ React بيفتكره نفس العنصر القديم، ويسيبله الـ State بتاعة اللي اتمسح.\n\nوالـ Documentation بتاعة React بتقول إن استخدام الـ index كـ key غالباً بيعمل Bugs غريبة لما العناصر تتضاف أو تتمسح أو يتغير ترتيبها.\n\nالحل:\n• استخدم id ثابت جاي من الداتا:\nkey={item.id}\n• الـ key لازم يكون Unique بين العناصر اللي جنب بعض، وميتغيرش.\n• متعملش key={Math.random()}، لأنه بيتغير في كل Render، فالـ State بتضيع كل مرة.\n• لو الداتا مفيهاش id، اعمله وإنت بتضيف العنصر، مش وإنت بتعمل Render.\n\nإنت كنت بتستخدم الـ index كـ key قبل كده؟ وقابلك Bug بسببه؟\n\n#React #JavaScript #Frontend #WebDevelopment #ReactJS"
+}

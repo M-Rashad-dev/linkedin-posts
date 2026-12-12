@@ -1,0 +1,51 @@
+{
+ "n": 26,
+ "date": "2026-12-23",
+ "slot": "am",
+ "slug": "laravel-timezones-utc",
+ "category": "Laravel",
+ "file": "Appointment.php",
+ "title": "خزّن الوقت <span>UTC</span>… واعرضه بتوقيت <span>المستخدم</span>",
+ "sub": "مواعيد الحجز اللي كانت بتتأخر ساعة",
+ "og_title": "التوقيت في Laravel: خزّن UTC واعرض بتوقيت المستخدم",
+ "og_desc": "ليه مواعيد الحجز بتبوظ، وإزاي تتعامل مع الـ Timezones صح",
+ "visual": {
+  "type": "code",
+  "lines": [
+   {
+    "h": "<span class=\"c\">// config/app.php</span>"
+   },
+   {
+    "h": "<span class=\"s\">'timezone'</span> =&gt; <span class=\"s\">'UTC'</span>,",
+    "c": "hl"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\">// show in the clinic's time</span>"
+   },
+   {
+    "h": "<span class=\"v\">$appt</span>-&gt;starts_at"
+   },
+   {
+    "h": "  -&gt;<span class=\"f\">setTimezone</span>(<span class=\"s\">'Africa/Cairo'</span>)",
+    "c": "hp"
+   },
+   {
+    "h": "  -&gt;<span class=\"f\">format</span>(<span class=\"s\">'h:i A'</span>);"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\">// save: back to UTC</span>"
+   },
+   {
+    "h": "Carbon::<span class=\"f\">parse</span>(<span class=\"v\">$input</span>, <span class=\"v\">$tz</span>)-&gt;<span class=\"f\">utc</span>();",
+    "c": "hp"
+   }
+  ]
+ },
+ "text": "كنت شغال على منصة حجز دكاترة بـ Laravel، وفي يوم بدأت تيجي شكاوى: المريض يوصل العيادة يلاقي الميعاد عدّى، أو يستنى ساعة.\n\nالمشكلة إن المواعيد كانت بتتخزن بتوقيت السيرفر، والسيرفر كان على توقيت غير توقيت العيادة. وأي تغيير في الساعة، زي التوقيت الصيفي، كان بيبوظ الحسبة.\n\nاللي عملناه:\n• خلينا timezone في config/app.php على UTC، وكل التواريخ تتخزن UTC.\n• كل عيادة بقى ليها عمود timezone، زي Africa/Cairo.\n• وإحنا بنعرض الميعاد بنحوّله لتوقيت العيادة:\n$appt->starts_at->setTimezone($clinic->timezone)\n• ولما المريض يختار ميعاد، بنحوّله من توقيت العيادة لـ UTC قبل ما نخزن.\n• وفي React بنعرض التاريخ بالـ timezone اللي جاية من الـ API، مش بتوقيت جهاز المستخدم.\n\nالقاعدة: الداتابيز تفضل UTC، والتحويل يحصل بس لما تعرض للمستخدم أو تستقبل منه.\n\nقابلتك مشكلة توقيت في مشروع قبل كده؟\n\n#Laravel #PHP #Backend #WebDevelopment #Carbon"
+}

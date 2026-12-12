@@ -33,11 +33,31 @@
 | 16 | 2026-12-11 pm | أسيب PHP وأروح لـ Laravel Rust؟ الأرقام والتمن |
 | 17 | 2026-12-13 am | خبر: Packagist بيجيب الـ Advisories من GitHub مباشرة (composer update بيفشل، composer audit) |
 | 18 | 2026-12-12 pm | خبر: GPT-6.3 Astra من OpenAI (Persistent Mode، صوت وفيديو، الأرقام من OpenAI) — بطلب محمد |
+| 19 | 2026-12-13 pm | خبر: قاعدة dimensions بقت بترفض SVG (Stored XSS، image:allow_svg) — Laravel News 10 ديسمبر |
+| 20 | 2026-12-20 am | APP_DEBUG=true في Production |
+| 21 | 2026-12-20 pm | الـ Job بتشتغل قبل الـ Commit: afterCommit و after_commit |
+| 22 | 2026-12-21 am | إزاي تسأل سؤال تقني صح |
+| 23 | 2026-12-21 pm | Mass Assignment: $request->all() و $fillable و validated() |
+| 24 | 2026-12-22 am | الفلوس متتخزنش float: decimal أو Integer بالقروش |
+| 25 | 2026-12-22 pm | React: key={index} بيلخبط اللستة |
+| 26 | 2026-12-23 am | التوقيت: خزّن UTC واعرض بتوقيت العيادة/المستخدم |
+| 27 | 2026-12-23 pm | IDOR و Policies و Gate::authorize |
+| 28 | 2026-12-24 am | React: الـ State زي Snapshot و setCount(c => c + 1) |
+| 29 | 2026-12-24 pm | الـ Scheduler على أكتر من سيرفر: onOneServer و withoutOverlapping |
+| 30 | 2026-12-25 am | Http Client: timeout و connectTimeout و retry |
+| 31 | 2026-12-25 pm | نقاش: Inertia ولا API منفصل مع React |
+| 32 | 2026-12-26 am | نقاش: بتكتب Tests؟ |
+| 33 | 2026-12-26 pm | cursorPaginate بدل paginate (OFFSET) في الجداول الكبيرة |
 
 ملحوظة: بوست #2 (env و config:cache) اتنقل لـ 2026-12-18 am عشان خبر Laravel Rust/Go.
 ملحوظة: بوست #4 (React useEffect) اتنقل لـ 2026-12-18 pm عشان خبر Packagist/Composer.
+ملحوظة: بوست #6 (Laravel 13 features) اتنقل لـ 2026-12-19 pm عشان خبر SVG (#19) ياخد 13 pm. اتحط في pm مش am عشان خبر Packagist (#17) في 13 am ميتأجلش ويبقى قديم.
 ملحوظة: بوست #17 (Packagist) اتنقل لـ 2026-12-13 am عشان خبر GPT-6.3 Astra ياخد 12 pm، وبوست #5 (البورتفوليو) اتنقل لـ 2026-12-19 am.
 
 ## أخبار اتشافت ومتكتبش عنها (عشان متتكررش)
 - 2026-12-11: Node.js security release يوم 9 ديسمبر (22.24.0 / 24.24.0 / 26.15.0، 17 CVE، 4 High). اتشاف ومتكتبش لأن أغلب المشاريع مش متأثرة.
 - 2026-12-11: Laravel security advisories (اتصلحت في 12.75.0 / 13.45.0 يوم 1 ديسمبر) قديمة أكتر من أسبوع، اتذكرت بس جوه بوست #17.
+- 2026-12-12: PHP2Shell (CVE-2026-109618/109619) ثغرات PHP من 21 أكتوبر، وتحديثات PHP يوم 19 نوفمبر (8.5.13 / 8.4.28 / 8.6.0): قديمة، متكتبش.
+- 2026-12-12: React RSC CVE-2026-126187 (أكتوبر/نوفمبر) و React Router CVE-2026-139995 (18 نوفمبر): قديمة، متكتبش.
+- 2026-12-12: Laravel 13.46 (9 ديسمبر: Worker::reportUsing و DB::usingReadPdo و Process::inheritStdio): إصدار أسبوعي عادي، اتشاف ومتكتبش لوحده.
+- 2026-12-12: هجوم PostHog (6-8 ديسمبر، مفاتيح AI في الـ Traces) و GitHub تقرير حادثة مايو: بعيد عن مجال محمد، متكتبش.

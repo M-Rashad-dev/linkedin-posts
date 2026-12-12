@@ -43,9 +43,7 @@
    "image": "https://m-rashad-dev.github.io/linkedin-posts/p/junior-portfolio-projects/og.png",
    "title": "3 مشاريع في البورتفوليو أحسن من 20 Todo App",
    "description": "إزاي تختار مشاريع بورتفوليو بتفرق معاك في التقديم على الشغل"
-  }
- },
- "2026-12-13": {
+  },
   "pm": {
    "n": 6,
    "comment": "Laravel 13 نزل في مارس، وأغلب الناس اللي حدّثت مركزة على الـ AI SDK بس.\nبس فيه حاجات أصغر بتوفر كود كتير كل يوم:\n\n1. Queue::route\nبدل ما تحدد الـ queue والـ connection جوه كل Job، تقدر تحدد القواعد دي في مكان واحد.\nQueue::route بتاخد كلاس الـ Job وتحدد له connection وqueue، وكده كل الإعدادات قدامك في ملف واحد.\n\n2. PHP Attributes\nالـ Middleware والـ Authorization وإعدادات الـ Queue زي Tries وTimeout بقت تتكتب فوق الكلاس أو الميثود نفسها.\nالكود بقى واضح أكتر وإنت بتقراه.\n\n3. Cache::touch\nبتمد مدة صلاحية عنصر في الكاش من غير ما تجيبه وتخزنه تاني.\n\nومعلومة مهمة: Laravel 11 خلص دعمه الأمني في مارس 2026، وLaravel 12 بياخد إصلاحات أمنية بس لحد فبراير 2027.\nلو لسه على 11، ده وقت التحديث.\n\nإنت على أنهي نسخة Laravel دلوقتي؟\n\n{hashtag|\\#|Laravel} {hashtag|\\#|PHP} {hashtag|\\#|Backend} {hashtag|\\#|WebDevelopment}",
@@ -53,14 +51,6 @@
    "image": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-13-features/og.png",
    "title": "3 حاجات في Laravel 13 غالباً مش بتستخدمها",
    "description": "Queue::route و PHP Attributes و Cache::touch"
-  },
-  "am": {
-   "n": 17,
-   "comment": "لو في اليومين اللي فاتوا عملت composer update في مشروع Laravel وفشل فجأة، أو composer audit طلعلك تحذيرات أمنية كتير مرة واحدة، متقلقش، ده مش هجوم.\n\nيوم 10 ديسمبر Packagist بدأ يجيب الـ Security Advisories مباشرة من الـ GitHub Repositories بتاعة الباكدجات، أول ما الـ Maintainer ينشرها.\nقبل كده كان بيستنى مراجعة GitHub Advisory Database، والمراجعة دي كانت بتاخد أسابيع.\n\nالنتيجة:\n• فيه Advisories قديمة كتير ظهرت مرة واحدة. أغلبها مش ثغرات جديدة، كانت منشورة على GitHub بس Composer مكانش شايفها.\n• من أول Composer 2.9، الأمر composer update بيمنع النسخ اللي عليها Advisory بشكل افتراضي. فلو الـ Constraint بتاعك مفيهوش غير نسخ عليها تحذير، الـ Update بيفشل.\n• الـ Advisories بتاعة laravel/framework وlaravel/mcp كانت معلّمة كل النسخ إنها متأثرة، حتى اللي فيها الإصلاح. فريق Laravel صلّح النطاقات وPackagist اتزامن معاها.\n• ولو مركّب Laravel Boost، هو بيعتمد على laravel/mcp، فممكن يكون قابلك نفس الخطأ.\n\nتعمل إيه:\n1. لو على Laravel 12، شغّل:\ncomposer update laravel/framework\n2. لو على Laravel 13 ونسختك فيها الإصلاحات، جرب الأمر اللي فشل تاني.\n3. شغّل composer audit واقرا النتيجة كويس، وحدّث أي باكدج عليها ثغرة بجد.\n4. متعملش Ignore لأي Advisory غير لو متأكد إنها مش بتأثر على استخدامك.\n\nوخد بالك إن نتايج composer audit ممكن تتغير من مرة للتانية لحد ما المزامنة تخلص، لأن Packagist بيحدّث الـ Webhooks لحد يوم 13 ديسمبر.\n\nإنت بتشغّل composer audit في الـ CI عندك، ولا أول مرة تسمع عنه؟\n\n{hashtag|\\#|Laravel} {hashtag|\\#|PHP} {hashtag|\\#|Composer} {hashtag|\\#|CyberSecurity} {hashtag|\\#|Backend}",
-   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/packagist-github-advisories-composer/",
-   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/packagist-github-advisories-composer/og.png",
-   "title": "ليه composer update فشل فجأة في مشاريع Laravel؟",
-   "description": "Packagist بقى بيجيب الـ Security Advisories من GitHub مباشرة، وده اللي تعمله"
   }
  },
  "2026-12-14": {
@@ -143,6 +133,150 @@
    "image": "https://m-rashad-dev.github.io/linkedin-posts/p/should-you-leave-php-for-laravel-rust/og.png",
    "title": "أسيب PHP وأروح لـ Laravel Rust أو Go؟",
    "description": "الأرقام، وقت الـ Build، وإمتى يستاهل تفكر فيهم"
+  }
+ },
+ "2026-12-13": {
+  "am": {
+   "n": 17,
+   "comment": "لو في اليومين اللي فاتوا عملت composer update في مشروع Laravel وفشل فجأة، أو composer audit طلعلك تحذيرات أمنية كتير مرة واحدة، متقلقش، ده مش هجوم.\n\nيوم 10 ديسمبر Packagist بدأ يجيب الـ Security Advisories مباشرة من الـ GitHub Repositories بتاعة الباكدجات، أول ما الـ Maintainer ينشرها.\nقبل كده كان بيستنى مراجعة GitHub Advisory Database، والمراجعة دي كانت بتاخد أسابيع.\n\nالنتيجة:\n• فيه Advisories قديمة كتير ظهرت مرة واحدة. أغلبها مش ثغرات جديدة، كانت منشورة على GitHub بس Composer مكانش شايفها.\n• من أول Composer 2.9، الأمر composer update بيمنع النسخ اللي عليها Advisory بشكل افتراضي. فلو الـ Constraint بتاعك مفيهوش غير نسخ عليها تحذير، الـ Update بيفشل.\n• الـ Advisories بتاعة laravel/framework وlaravel/mcp كانت معلّمة كل النسخ إنها متأثرة، حتى اللي فيها الإصلاح. فريق Laravel صلّح النطاقات وPackagist اتزامن معاها.\n• ولو مركّب Laravel Boost، هو بيعتمد على laravel/mcp، فممكن يكون قابلك نفس الخطأ.\n\nتعمل إيه:\n1. لو على Laravel 12، شغّل:\ncomposer update laravel/framework\n2. لو على Laravel 13 ونسختك فيها الإصلاحات، جرب الأمر اللي فشل تاني.\n3. شغّل composer audit واقرا النتيجة كويس، وحدّث أي باكدج عليها ثغرة بجد.\n4. متعملش Ignore لأي Advisory غير لو متأكد إنها مش بتأثر على استخدامك.\n\nوخد بالك إن نتايج composer audit ممكن تتغير من مرة للتانية لحد ما المزامنة تخلص، لأن Packagist بيحدّث الـ Webhooks لحد يوم 13 ديسمبر.\n\nإنت بتشغّل composer audit في الـ CI عندك، ولا أول مرة تسمع عنه؟\n\n{hashtag|\\#|Laravel} {hashtag|\\#|PHP} {hashtag|\\#|Composer} {hashtag|\\#|CyberSecurity} {hashtag|\\#|Backend}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/packagist-github-advisories-composer/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/packagist-github-advisories-composer/og.png",
+   "title": "ليه composer update فشل فجأة في مشاريع Laravel؟",
+   "description": "Packagist بقى بيجيب الـ Security Advisories من GitHub مباشرة، وده اللي تعمله"
+  },
+  "pm": {
+   "n": 19,
+   "comment": "لو عندك فورم في Laravel بيرفع لوجو أو صورة بروفايل، وبعد آخر composer update رفع ملفات SVG بقى بيفشل في الـ Validation، فده مقصود.\n\nيوم 10 ديسمبر Laravel News نشر إن قاعدة dimensions بقت بترفض ملفات SVG بشكل افتراضي، في آخر تحديثات Laravel 13 ومعاها Laravel 12.\n\nليه؟\nقبل كده dimensions كانت بتعدّي أي SVG، لأن ملف الـ SVG مالوش أبعاد بالـ Pixel أصلاً، فالقاعدة مكانتش بتقيس حاجة.\nوالمشكلة إن ملف SVG ممكن يكون جواه JavaScript. ولو بتعرض الملفات اللي المستخدمين رفعوها من الدومين بتاعك، زي الـ public disk، ده ممكن يبقى Stored XSS.\n\nاللي اتغير:\n• ملف SVG بيعدّي dimensions بس لو فيه قاعدة تانية على نفس الحقل بتسمح بـ SVG صراحة.\n• يعني image:allow\\_svg، أو mimes فيها svg، أو mimetypes فيها image/svg+xml.\n• حتى mimetypes:image/\\* لوحدها مبقتش كفاية.\n\nلو محتاج SVG فعلاً:\n'logo' =\\> \\['image:allow\\_svg', 'dimensions:max\\_width=1000'\\]\n\nوخد بالك من حاجتين:\n• قيود الأبعاد زي max\\_width مش بتتطبق على SVG أصلاً، فاستخدم max عشان تحدد حجم الملف.\n• السماح بـ SVG مش بيشيل السكريبتات اللي جواه. نضّف الملفات، أو اعرضها كـ Download.\n\nإنت بتسمح برفع SVG في مشاريعك، ولا بتمنعه خالص؟\n\n{hashtag|\\#|Laravel} {hashtag|\\#|PHP} {hashtag|\\#|CyberSecurity} {hashtag|\\#|WebSecurity} {hashtag|\\#|Backend}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-dimensions-rule-svg/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-dimensions-rule-svg/og.png",
+   "title": "قاعدة dimensions في Laravel بقت بترفض SVG: ليه وإزاي تتعامل",
+   "description": "ملف SVG ممكن يكون جواه JavaScript، وده اللي اتغير في الـ Validation"
+  }
+ },
+ "2026-12-20": {
+  "am": {
+   "n": 20,
+   "comment": "كنت شغال على مشروع Laravel لعميل، وطلب مني أبص على مشكلة في الموقع وهو شغال Live.\nفتحت صفحة فيها Error، ولقيت صفحة الخطأ الكاملة بتاعة Laravel: الـ Stack Trace وأجزاء من الكود ومعلومات عن السيرفر، قدام أي زائر.\n\nالسبب سطر واحد في .env على السيرفر:\nAPP\\_DEBUG=true\n\nالوضع ده معمول للتطوير على جهازك بس. والـ Documentation بتاعة Laravel بتقول صراحة إن القيمة دي لازم تبقى false في الـ Production، ولو true ممكن تكشف قيم Configuration حساسة للمستخدمين.\n\nاللي عملته:\n• خليت APP\\_DEBUG=false وAPP\\_ENV=production على السيرفر.\n• شغلت php artisan config:cache تاني عشان التعديل يتقري.\n• بقيت أتابع الأخطاء من storage/logs أو من أداة زي Sentry، مش من صفحة الخطأ.\n• غيّرت أي Keys أو Passwords كان ممكن تكون ظهرت، لأن مفيش طريقة تعرف مين شافها.\n\nومن ساعتها قبل أي Deploy بقيت أراجع .env بتاع السيرفر سطر سطر.\n\nإنت عندك Checklist بتراجعها قبل ما ترفع مشروع على السيرفر؟\n\n{hashtag|\\#|Laravel} {hashtag|\\#|PHP} {hashtag|\\#|CyberSecurity} {hashtag|\\#|DevOps} {hashtag|\\#|Backend}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-app-debug-production/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-app-debug-production/og.png",
+   "title": "APP_DEBUG=true في Production بيكشف بيانات مشروعك",
+   "description": "ليه لازم تبقى false على السيرفر، وإزاي تتابع الأخطاء من غيرها"
+  },
+  "pm": {
+   "n": 21,
+   "comment": "كنت شغال على مشروع Laravel، متجر إلكتروني، ولما الأوردر يتعمل بنبعت Job تجهز الفاتورة وتبعتها للعميل.\nالكود كان جوه DB::transaction: نعمل الأوردر، نضيف المنتجات، وبعدين dispatch للـ Job.\n\nمرة كل فين وفين الـ Job كانت بتفشل بـ ModelNotFoundException، أو الفاتورة تطلع من غير منتجات. ولما أجرب بإيدي كل حاجة تمام.\n\nالسبب:\nالـ Worker ممكن يمسك الـ Job ويشغلها قبل ما الـ Transaction تعمل Commit. ساعتها البيانات اللي اتعملت جوه الـ Transaction لسه مش موجودة بالنسبة له.\nوالـ Documentation بتاعة Laravel بتحذر من ده بالظبط.\n\nالحل:\n• ابعت الـ Job بعد الـ Commit:\nSendInvoice::dispatch\\($order\\)-\\>afterCommit\\(\\);\n• أو فعّل after\\_commit على الـ Connection كلها في config/queue.php، وكل الـ Jobs هتستنى الـ Commit.\n• ولو فعّلتها على الـ Connection واحتجت Job معينة تتبعت فوراً، فيه beforeCommit.\n• ولو الـ Transaction عملت Rollback، الـ Job مش هتتبعت أصلاً، وده الصح، لأن الأوردر مبقاش موجود.\n\nالـ Bugs اللي بتظهر ساعات بس، غالباً وراها توقيت مش كود غلط.\n\nقابلك Bug بيظهر مرة كل فين وفين؟ وكان سببه إيه؟\n\n{hashtag|\\#|Laravel} {hashtag|\\#|PHP} {hashtag|\\#|Queues} {hashtag|\\#|Backend} {hashtag|\\#|Database}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-jobs-after-commit/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-jobs-after-commit/og.png",
+   "title": "ليه الـ Job مش لاقية الأوردر؟ afterCommit في Laravel",
+   "description": "الـ Worker ممكن يشغّل الـ Job قبل الـ Commit، وده الحل"
+  }
+ },
+ "2026-12-21": {
+  "am": {
+   "n": 22,
+   "comment": "كل يوم بشوف في جروبات البرمجة سؤال زي: الكود مش شغال، حد يساعدني؟ ومن غير أي تفاصيل.\nوالنتيجة غالباً إن محدش بيرد. مش عشان الناس مش عاوزة تساعد، عشان مفيش حاجة يساعدوا فيها.\n\nالسؤال اللي بياخد رد بسرعة فيه 5 حاجات:\n1. إنت عاوز تعمل إيه، في سطر واحد.\n2. إيه اللي حصل بدل كده، ورسالة الخطأ كاملة كـ Text، مش صورة من الموبايل للشاشة.\n3. الجزء الصغير من الكود اللي فيه المشكلة، مش المشروع كله.\n4. النسخ اللي شغال عليها: Laravel أو PHP أو Node أو React.\n5. جربت إيه قبل ما تسأل، عشان محدش يقترح عليك نفس الحاجة.\n\nوفيه حاجة هتحصلك كتير: وإنت بتكتب السؤال بالشكل ده هتلاقي الحل لوحدك، لأنك أخيراً بصيت على المشكلة بهدوء وخطوة خطوة.\n\nولما حد يساعدك، ارجع اكتب الحل كان إيه. اللي هيقابل نفس المشكلة بعدك هيستفيد.\n\nإيه أكتر حاجة بتضايقك في الأسئلة اللي بتتسأل في الجروبات؟\n\n{hashtag|\\#|Programming} {hashtag|\\#|Beginners} {hashtag|\\#|Developers} {hashtag|\\#|CareerAdvice} {hashtag|\\#|WebDevelopment}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/how-to-ask-technical-question/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/how-to-ask-technical-question/og.png",
+   "title": "إزاي تسأل سؤال تقني صح وتاخد رد بسرعة",
+   "description": "5 حاجات لازم تكون في أي سؤال بتسأله في جروب أو لزميل"
+  },
+  "pm": {
+   "n": 23,
+   "comment": "كنت شغال على مشروع Laravel فيه صفحة تعديل البروفايل، وفي الكونترولر سطر شكله بريء:\n$user-\\>update\\($request-\\>all\\(\\)\\);\n\nوفي الموديل:\nprotected $guarded = \\[\\];\n\nيعني أي حقل ييجي في الـ Request يتحفظ. وجدول users فيه عمود is\\_admin.\nأي حد يفتح الـ DevTools ويضيف is\\_admin=1 للفورم، يبقى Admin.\n\nده اسمه Mass Assignment، وOWASP بيحذر منه بالاسم في الـ Laravel Cheat Sheet بتاعه.\n\nالحل:\n• متستخدمش $request-\\>all\\(\\) في create أو update. استخدم:\n$user-\\>update\\($request-\\>validated\\(\\)\\);\n• الـ Validation نفسها يبقى فيها الحقول المسموحة بس.\n• حدد $fillable في الموديل بالحقول اللي المستخدم يقدر يغيرها، ومتسيبش $guarded فاضية.\n• حقول زي is\\_admin وrole وbalance تتغير في كود لوحدها، وبعد Authorization.\n• خد بالك من forceFill وforceCreate، لأنهم بيتخطوا الحماية دي.\n\nالقاعدة: الـ Request بيقولك المستخدم عاوز إيه، مش إيه اللي هيتحفظ.\n\nإنت بتستخدم $fillable ولا $guarded في موديلاتك؟\n\n{hashtag|\\#|Laravel} {hashtag|\\#|PHP} {hashtag|\\#|CyberSecurity} {hashtag|\\#|WebSecurity} {hashtag|\\#|Backend}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-mass-assignment/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-mass-assignment/og.png",
+   "title": "ثغرة Mass Assignment في Laravel: ليه $request->all() خطر",
+   "description": "حقل is_admin واحد زيادة في الفورم كان كفاية، وده الحل"
+  }
+ },
+ "2026-12-22": {
+  "am": {
+   "n": 24,
+   "comment": "كنت شغال على مشروع Laravel، متجر إلكتروني، والعميل كلمني يقول إن إجمالي الأوردرات في التقرير مش مطابق للي في حساب البنك. الفرق قروش، بس بيكبر مع الوقت.\n\nالسبب كان عمود price في الـ Migration:\n$table-\\>float\\('price'\\);\n\nالـ float مش بيخزن الكسور العشرية بالظبط، بيخزن أقرب قيمة ليها. جرب في أي لغة:\n0.1 + 0.2\nهتلاقي الناتج 0.30000000000000004 مش 0.3.\nومع آلاف الأوردرات والخصومات والضرايب، الفروق الصغيرة دي بتتجمع.\n\nالحل:\n• في الداتابيز استخدم decimal بدل float:\n$table-\\>decimal\\('price', 10, 2\\);\n• في الموديل استخدم Cast من نوع decimal:2، عشان القيمة توصلك String مظبوطة.\n• أو خزّن المبلغ كـ Integer بأصغر وحدة، يعني بالقروش، واقسم على 100 وإنت بتعرض بس.\n• وأي حساب على الفلوس متعملوش بـ float، لا في PHP ولا في JavaScript.\n\nونفس الكلام في React: اعرض الإجمالي اللي جاي من الـ API، متحسبوش من جديد في الـ Frontend.\n\nإنت بتخزن الفلوس decimal ولا Integer؟\n\n{hashtag|\\#|Laravel} {hashtag|\\#|PHP} {hashtag|\\#|MySQL} {hashtag|\\#|Backend} {hashtag|\\#|Ecommerce}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/money-not-float/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/money-not-float/og.png",
+   "title": "متخزنش الأسعار float في Laravel وMySQL",
+   "description": "الـ float مش بيخزن الكسور بالظبط، وده البديل"
+  },
+  "pm": {
+   "n": 25,
+   "comment": "كنت شغال على صفحة سلة مشتريات في React، وكل منتج جنبه Input للكمية.\nلما المستخدم يمسح أول منتج، الكميات تتلخبط: الكمية اللي كانت مكتوبة للمنتج الأول تروح للمنتج اللي بعده.\n\nالسبب كان في الـ map:\nkey=\\{index\\}\n\nالـ key هو اللي React بيعرف بيه كل عنصر بين Render والتاني.\nلما تمسح أول عنصر، العنصر التاني بياخد index رقم 0. فـ React بيفتكره نفس العنصر القديم، ويسيبله الـ State بتاعة اللي اتمسح.\n\nوالـ Documentation بتاعة React بتقول إن استخدام الـ index كـ key غالباً بيعمل Bugs غريبة لما العناصر تتضاف أو تتمسح أو يتغير ترتيبها.\n\nالحل:\n• استخدم id ثابت جاي من الداتا:\nkey=\\{item.id\\}\n• الـ key لازم يكون Unique بين العناصر اللي جنب بعض، وميتغيرش.\n• متعملش key=\\{Math.random\\(\\)\\}، لأنه بيتغير في كل Render، فالـ State بتضيع كل مرة.\n• لو الداتا مفيهاش id، اعمله وإنت بتضيف العنصر، مش وإنت بتعمل Render.\n\nإنت كنت بتستخدم الـ index كـ key قبل كده؟ وقابلك Bug بسببه؟\n\n{hashtag|\\#|React} {hashtag|\\#|JavaScript} {hashtag|\\#|Frontend} {hashtag|\\#|WebDevelopment} {hashtag|\\#|ReactJS}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/react-key-index-bug/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/react-key-index-bug/og.png",
+   "title": "ليه key={index} بيعمل Bugs في React",
+   "description": "الـ key هو اللي React بيعرف بيه العناصر، وده الصح"
+  }
+ },
+ "2026-12-23": {
+  "am": {
+   "n": 26,
+   "comment": "كنت شغال على منصة حجز دكاترة بـ Laravel، وفي يوم بدأت تيجي شكاوى: المريض يوصل العيادة يلاقي الميعاد عدّى، أو يستنى ساعة.\n\nالمشكلة إن المواعيد كانت بتتخزن بتوقيت السيرفر، والسيرفر كان على توقيت غير توقيت العيادة. وأي تغيير في الساعة، زي التوقيت الصيفي، كان بيبوظ الحسبة.\n\nاللي عملناه:\n• خلينا timezone في config/app.php على UTC، وكل التواريخ تتخزن UTC.\n• كل عيادة بقى ليها عمود timezone، زي Africa/Cairo.\n• وإحنا بنعرض الميعاد بنحوّله لتوقيت العيادة:\n$appt-\\>starts\\_at-\\>setTimezone\\($clinic-\\>timezone\\)\n• ولما المريض يختار ميعاد، بنحوّله من توقيت العيادة لـ UTC قبل ما نخزن.\n• وفي React بنعرض التاريخ بالـ timezone اللي جاية من الـ API، مش بتوقيت جهاز المستخدم.\n\nالقاعدة: الداتابيز تفضل UTC، والتحويل يحصل بس لما تعرض للمستخدم أو تستقبل منه.\n\nقابلتك مشكلة توقيت في مشروع قبل كده؟\n\n{hashtag|\\#|Laravel} {hashtag|\\#|PHP} {hashtag|\\#|Backend} {hashtag|\\#|WebDevelopment} {hashtag|\\#|Carbon}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-timezones-utc/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-timezones-utc/og.png",
+   "title": "التوقيت في Laravel: خزّن UTC واعرض بتوقيت المستخدم",
+   "description": "ليه مواعيد الحجز بتبوظ، وإزاي تتعامل مع الـ Timezones صح"
+  },
+  "pm": {
+   "n": 27,
+   "comment": "كنت بعمل Review لمشروع Laravel، فيه صفحة تفاصيل الأوردر:\n/orders/1520\n\nجربت أغير الرقم لـ 1519، والصفحة فتحت أوردر عميل تاني، باسمه وعنوانه وتليفونه.\n\nالكونترولر كان كده:\n$order = Order::findOrFail\\($id\\);\n\nالكود بيتأكد إن المستخدم عامل Login، بس مش بيتأكد إن الأوردر ده بتاعه. الثغرة دي اسمها IDOR، ومن أشهر الثغرات في أي API.\n\nالحل:\n• اعمل Policy للموديل:\nphp artisan make:policy OrderPolicy --model=Order\n• جواها في ميثود view، اتأكد إن user\\_id بتاع الأوردر هو نفس id المستخدم.\n• في الكونترولر قبل ما ترجع الداتا:\nGate::authorize\\('view', $order\\);\nولو مش مسموح، Laravel بيرجع 403 لوحده.\n• أو هات الأوردر من علاقات المستخدم من الأول:\n$request-\\>user\\(\\)-\\>orders\\(\\)-\\>findOrFail\\($id\\);\n\nونفس الكلام على update وdelete، وعلى أي API بيستخدمه تطبيق React أو موبايل، لأن أي حد يقدر يبعت Request بإيده.\n\nالـ Login بيقولك المستخدم مين، والـ Authorization بيقولك يقدر يعمل إيه.\n\nبتعمل Policies في مشاريعك، ولا بتتحقق جوه الكونترولر؟\n\n{hashtag|\\#|Laravel} {hashtag|\\#|PHP} {hashtag|\\#|CyberSecurity} {hashtag|\\#|WebSecurity} {hashtag|\\#|Backend}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-idor-policies/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-idor-policies/og.png",
+   "title": "ثغرة IDOR في Laravel: لما المستخدم يشوف بيانات غيره",
+   "description": "الـ Login مش كفاية، محتاج Authorization، وده بالـ Policies"
+  }
+ },
+ "2026-12-24": {
+  "am": {
+   "n": 28,
+   "comment": "سؤال بيتكرر كتير من اللي لسه بيبدأ React:\nعملت كده:\nsetCount\\(count + 1\\);\nconsole.log\\(count\\);\nوالقيمة اللي اتطبعت هي القديمة. ليه؟\n\nلأن الـ State في React زي صورة متصورة للـ Render ده. الـ setCount مش بيغيّر المتغير اللي في إيدك دلوقتي، هو بيطلب Render جديد بالقيمة الجديدة.\n\nمثال أوضح، لو كتبت السطر ده 3 مرات ورا بعض:\nsetCount\\(count + 1\\);\n\nهتتوقع إن العداد يزيد 3، بس هو بيزيد 1 بس. لأن count في السطور التلاتة هي نفس القيمة.\n\nالحل لما القيمة الجديدة بتعتمد على القديمة:\nsetCount\\(c =\\> c + 1\\);\n\nكده React بيدي كل Update آخر قيمة، والعداد يزيد 3.\n\nوعشان تستخدم القيمة الجديدة:\n• اعرضها في الـ JSX، وهتظهر في الـ Render الجاي.\n• أو احسبها في متغير قبل ما تعمل set، واستخدم المتغير ده.\n\nإيه أكتر حاجة لخبطتك في React وإنت بتبدأ؟\n\n{hashtag|\\#|React} {hashtag|\\#|JavaScript} {hashtag|\\#|Frontend} {hashtag|\\#|Beginners} {hashtag|\\#|WebDevelopment}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/react-state-snapshot/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/react-state-snapshot/og.png",
+   "title": "ليه setState مش بيغيّر القيمة فوراً في React",
+   "description": "الـ State زي صورة، وده الحل لما القيمة الجديدة بتعتمد على القديمة"
+  },
+  "pm": {
+   "n": 29,
+   "comment": "كنت شغال على مشروع Laravel بيبعت تقرير يومي للعملاء الساعة 8 الصبح عن طريق الـ Scheduler.\nلما الضغط زاد، زودنا سيرفر تاني ورا Load Balancer، بنفس الكود ونفس الـ Cron.\n\nتاني يوم كل عميل وصله التقرير مرتين.\n\nالسبب: كل سيرفر عليه Cron بيشغّل schedule:run، فكل سيرفر شغّل التاسك لوحده.\n\nالحل:\n• ضيف onOneServer للتاسك:\nSchedule::command\\('reports:send'\\)-\\>daily\\(\\)-\\>onOneServer\\(\\);\n• أول سيرفر يبدأ التاسك بياخد Lock في الكاش، والباقيين بيعدّوها.\n• شرط مهم: الـ Default Cache Driver لازم يكون database أو memcached أو dynamodb أو redis، وكل السيرفرات تكلم نفس الكاش. لو كل سيرفر عنده file cache، الـ Lock مش هيشتغل.\n\nومشكلة قريبة منها:\nلو التاسك بتاخد وقت أطول من الفترة بين كل مرة والتانية، ممكن نسختين يشتغلوا مع بعض. هنا استخدم:\n-\\>withoutOverlapping\\(\\)\nوالـ Lock بيخلص لوحده بعد 24 ساعة، وتقدر تحدد عدد الدقايق بنفسك، زي withoutOverlapping\\(10\\).\n\nقبل ما تضيف أي تاسك، اسأل نفسك: لو اشتغلت مرتين هيحصل إيه؟\n\nإنت مشغّل الـ Scheduler على سيرفر واحد ولا أكتر؟\n\n{hashtag|\\#|Laravel} {hashtag|\\#|PHP} {hashtag|\\#|DevOps} {hashtag|\\#|Backend} {hashtag|\\#|SystemDesign}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-scheduler-multiple-servers/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-scheduler-multiple-servers/og.png",
+   "title": "الـ Scheduler في Laravel على أكتر من سيرفر: onOneServer وwithoutOverlapping",
+   "description": "ليه التاسك بتشتغل مرتين، وإزاي تمنعها"
+  }
+ },
+ "2026-12-25": {
+  "am": {
+   "n": 30,
+   "comment": "كنت شغال على مشروع Laravel بيكلم API بتاع شركة شحن عشان يحسب سعر التوصيل في صفحة الـ Checkout.\nفي يوم الـ API بتاعهم بقى بطيء جداً، وصفحة الـ Checkout بقت بتاخد نص دقيقة، وكل الـ PHP Workers بقت مستنية، فالموقع كله بقى بطيء.\n\nالسبب إني كنت بستخدم Http::get من غير أي حدود.\nوالـ HTTP Client في Laravel بيستنى 30 ثانية بشكل افتراضي قبل ما يعمل Timeout.\n\nاللي غيرته:\n• حطيت timeout قصير يناسب الصفحة:\nHttp::timeout\\(3\\)-\\>connectTimeout\\(2\\)-\\>get\\($url\\);\n• ضفت retry للأخطاء المؤقتة:\nHttp::retry\\(2, 200\\)-\\>get\\($url\\);\nيعني يجرب لحد مرتين، ويستنى 200 ميلي ثانية بينهم.\n• لو كل المحاولات فشلت، Laravel بيرمي Exception. مسكتها ورجعت سعر توصيل ثابت مع رسالة للمستخدم، بدل ما الصفحة تقع.\n• والحاجات اللي مش لازم تحصل قدام المستخدم، زي تحديث حالة الشحنة، نقلتها لـ Job في Queue.\n\nالقاعدة: أي خدمة خارجية هتقع في يوم، والسؤال هو موقعك هيعمل إيه ساعتها.\n\nإنت بتحط timeout على الـ Requests الخارجية، ولا سايبها على الـ Default؟\n\n{hashtag|\\#|Laravel} {hashtag|\\#|PHP} {hashtag|\\#|Backend} {hashtag|\\#|API} {hashtag|\\#|WebDevelopment}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-http-timeout-retry/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-http-timeout-retry/og.png",
+   "title": "لما API خارجي يبطّأ موقعك: timeout و retry في Laravel",
+   "description": "الـ HTTP Client بيستنى 30 ثانية بشكل افتراضي، وده اللي تغيره"
+  },
+  "pm": {
+   "n": 31,
+   "comment": "سؤال بيتسألني كتير عشان بشتغل Laravel وReact مع بعض: أعمل المشروع بـ Inertia، ولا أعمل API منفصل وتطبيق React لوحده؟\n\nاللي شايفه من شغلي:\n\nالـ Inertia مناسب لما:\n• الفريق صغير، ونفس الناس بتكتب الـ Backend والـ Frontend.\n• المشروع Web بس، ومفيش تطبيق موبايل جاي قريب.\n• عاوز الـ Routing والـ Auth والـ Validation بتاعة Laravel زي ما هي، من غير Tokens ولا CORS.\n\nالـ API المنفصل مناسب لما:\n• فيه تطبيق موبايل أو أكتر من Frontend بيستخدموا نفس الداتا.\n• فيه فريق Frontend لوحده بيرفع شغله بشكل مستقل.\n• الـ API نفسه منتج، زي إنك تديه لعملاء أو شركاء.\n\nوالتمن:\nمع Inertia إنت مربوط بـ Laravel أكتر، ولو جه موبايل بعدين هتعمل API برضه.\nومع الـ API المنفصل عندك شغل زيادة من أول يوم: Auth بـ Sanctum، وتوثيق، وVersioning، وCORS.\n\nرأيي: في المشاريع اللي Web بس بميل لـ Inertia، وبنقل لـ API لما يبقى فيه سبب حقيقي.\n\nإنت بتختار إيه في مشروعك الجاي؟ وليه؟\n\n{hashtag|\\#|Laravel} {hashtag|\\#|React} {hashtag|\\#|InertiaJS} {hashtag|\\#|WebDevelopment} {hashtag|\\#|FullStack}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/inertia-vs-separate-api/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/inertia-vs-separate-api/og.png",
+   "title": "Laravel وReact: Inertia ولا API منفصل؟",
+   "description": "نقاش: إمتى Inertia أحسن، وإمتى الـ API المنفصل يستاهل"
+  }
+ },
+ "2026-12-26": {
+  "am": {
+   "n": 32,
+   "comment": "سؤال صريح ومن غير حكم: بتكتب Tests لمشاريعك؟\n\nأنا كنت فترة طويلة بقول معنديش وقت. لحد ما عدلت حاجة صغيرة في حساب الخصم في متجر، والتعديل كسر حساب الشحن في صفحة تانية خالص، ومحدش اكتشف ده غير العميل.\n\nمن ساعتها مش بكتب Tests لكل حاجة، بس فيه حاجات مبقتش أعدّيها من غير Test:\n• أي حاجة فيها فلوس: الأسعار والخصومات والضرايب.\n• الـ Authorization: مين يقدر يشوف ويعدّل إيه.\n• أي Bug اتصلح، بكتبله Test عشان ميرجعش تاني.\n• الـ API اللي تطبيق React أو موبايل معتمد عليه.\n\nوفي Laravel البداية سهلة: Feature Test واحد بيبعت Request ويتأكد من الـ Response، بيغطي الـ Route والـ Validation والكونترولر والداتابيز مرة واحدة. ومعاك Pest أو PHPUnit جاهزين.\n\nمش لازم Coverage عالي من أول يوم. كتابة Test واحد على أخطر حتة في المشروع أحسن من صفر.\n\nإنت فين من الـ Tests؟ وإيه اللي مخليك تكتبها أو متكتبهاش؟\n\n{hashtag|\\#|Laravel} {hashtag|\\#|Testing} {hashtag|\\#|PHP} {hashtag|\\#|SoftwareEngineering} {hashtag|\\#|CleanCode}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/do-you-write-tests/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/do-you-write-tests/og.png",
+   "title": "بتكتب Tests لمشاريعك ولا لأ؟",
+   "description": "نقاش: الحاجات اللي مبقتش أعدّيها من غير Test"
+  },
+  "pm": {
+   "n": 33,
+   "comment": "كنت شغال على مشروع Laravel فيه API بيرجع سجل العمليات لتطبيق موبايل، بـ Infinite Scroll.\nفي الأول كان سريع. ومع الوقت الجدول بقى فيه ملايين الصفوف، واللي بينزلوا لتحت كتير بقوا يشتكوا إن التحميل بطيء.\n\nالكود كان:\nTransaction::latest\\('id'\\)-\\>paginate\\(20\\);\n\nالسبب إن paginate بيستخدم OFFSET في الـ SQL.\nيعني عشان يجيب صفحة رقم 5000، الداتابيز بتعدّي على كل الصفوف اللي قبلها الأول وبعدين ترميهم.\n\nالحل كان cursorPaginate:\nTransaction::orderByDesc\\('id'\\)-\\>cursorPaginate\\(20\\);\n\nبدل OFFSET، الـ cursorPaginate بيبني شرط where على آخر قيمة وصلتلها، يعني بيجيب الصفوف اللي id بتاعها أقل من آخر id شفته.\nوالـ Documentation بتاعة Laravel بتقول إنه أسرع في الداتا الكبيرة لو الأعمدة اللي بترتب بيها عليها Index.\n\nبس ليه حدود:\n• فيه Next وPrevious بس، مفيش أرقام صفحات.\n• لازم ترتب بعمود Unique أو مجموعة أعمدة Unique، ومينفعش أعمدة فيها null.\n• مناسب جداً للـ Infinite Scroll والـ APIs، ومش مناسب لجدول Admin محتاج تروح لصفحة 37 مباشرة.\n\nإنت بتستخدم cursorPaginate، ولا لسه على paginate في كل حاجة؟\n\n{hashtag|\\#|Laravel} {hashtag|\\#|PHP} {hashtag|\\#|MySQL} {hashtag|\\#|Backend} {hashtag|\\#|Performance}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-cursor-pagination/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-cursor-pagination/og.png",
+   "title": "ليه الصفحات الأخيرة بطيئة؟ cursorPaginate في Laravel",
+   "description": "الـ OFFSET بيعدّي على كل الصفوف اللي قبله، وده البديل"
   }
  }
 }

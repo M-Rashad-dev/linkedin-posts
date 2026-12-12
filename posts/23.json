@@ -1,0 +1,51 @@
+{
+ "n": 23,
+ "date": "2026-12-21",
+ "slot": "pm",
+ "slug": "laravel-mass-assignment",
+ "category": "Laravel",
+ "file": "ProfileController.php",
+ "title": "مستخدم عادي بقى <span>Admin</span> بـ <span>Request</span> واحد",
+ "sub": "ثغرة Mass Assignment وليه <bdi class=\"num\">$request->all()</bdi> خطر",
+ "og_title": "ثغرة Mass Assignment في Laravel: ليه $request->all() خطر",
+ "og_desc": "حقل is_admin واحد زيادة في الفورم كان كفاية، وده الحل",
+ "visual": {
+  "type": "code",
+  "lines": [
+   {
+    "h": "<span class=\"c\">// dangerous</span>"
+   },
+   {
+    "h": "<span class=\"v\">$user</span>-&gt;<span class=\"f\">update</span>(<span class=\"v\">$request</span>-&gt;<span class=\"f\">all</span>());",
+    "c": "hr"
+   },
+   {
+    "h": "<span class=\"k\">protected</span> <span class=\"v\">$guarded</span> = [];",
+    "c": "hr"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\">// safe</span>"
+   },
+   {
+    "h": "<span class=\"v\">$user</span>-&gt;<span class=\"f\">update</span>(",
+    "c": "hp"
+   },
+   {
+    "h": "  <span class=\"v\">$request</span>-&gt;<span class=\"f\">validated</span>());",
+    "c": "hp"
+   },
+   {
+    "h": "<span class=\"k\">protected</span> <span class=\"v\">$fillable</span> =",
+    "c": "hp"
+   },
+   {
+    "h": "  [<span class=\"s\">'name'</span>, <span class=\"s\">'phone'</span>];",
+    "c": "hp"
+   }
+  ]
+ },
+ "text": "كنت شغال على مشروع Laravel فيه صفحة تعديل البروفايل، وفي الكونترولر سطر شكله بريء:\n$user->update($request->all());\n\nوفي الموديل:\nprotected $guarded = [];\n\nيعني أي حقل ييجي في الـ Request يتحفظ. وجدول users فيه عمود is_admin.\nأي حد يفتح الـ DevTools ويضيف is_admin=1 للفورم، يبقى Admin.\n\nده اسمه Mass Assignment، وOWASP بيحذر منه بالاسم في الـ Laravel Cheat Sheet بتاعه.\n\nالحل:\n• متستخدمش $request->all() في create أو update. استخدم:\n$user->update($request->validated());\n• الـ Validation نفسها يبقى فيها الحقول المسموحة بس.\n• حدد $fillable في الموديل بالحقول اللي المستخدم يقدر يغيرها، ومتسيبش $guarded فاضية.\n• حقول زي is_admin وrole وbalance تتغير في كود لوحدها، وبعد Authorization.\n• خد بالك من forceFill وforceCreate، لأنهم بيتخطوا الحماية دي.\n\nالقاعدة: الـ Request بيقولك المستخدم عاوز إيه، مش إيه اللي هيتحفظ.\n\nإنت بتستخدم $fillable ولا $guarded في موديلاتك؟\n\n#Laravel #PHP #CyberSecurity #WebSecurity #Backend"
+}

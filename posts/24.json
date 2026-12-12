@@ -1,0 +1,45 @@
+{
+ "n": 24,
+ "date": "2026-12-22",
+ "slot": "am",
+ "slug": "money-not-float",
+ "category": "Laravel",
+ "file": "migration.php",
+ "title": "الفلوس متتخزنش <span class=\"lat\">float</span>",
+ "sub": "ليه إجمالي الأوردرات مش مطابق للبنك",
+ "og_title": "متخزنش الأسعار float في Laravel وMySQL",
+ "og_desc": "الـ float مش بيخزن الكسور بالظبط، وده البديل",
+ "visual": {
+  "type": "code",
+  "lines": [
+   {
+    "h": "<span class=\"c\">// 0.1 + 0.2 != 0.3</span>"
+   },
+   {
+    "h": "<span class=\"v\">$table</span>-&gt;<span class=\"f\">float</span>(<span class=\"s\">'price'</span>);",
+    "c": "hr"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\">// exact</span>"
+   },
+   {
+    "h": "<span class=\"v\">$table</span>-&gt;<span class=\"f\">decimal</span>(<span class=\"s\">'price'</span>, 10, 2);",
+    "c": "hp"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\">// or store cents</span>"
+   },
+   {
+    "h": "<span class=\"v\">$table</span>-&gt;<span class=\"f\">integer</span>(<span class=\"s\">'price_cents'</span>);",
+    "c": "hp"
+   }
+  ]
+ },
+ "text": "كنت شغال على مشروع Laravel، متجر إلكتروني، والعميل كلمني يقول إن إجمالي الأوردرات في التقرير مش مطابق للي في حساب البنك. الفرق قروش، بس بيكبر مع الوقت.\n\nالسبب كان عمود price في الـ Migration:\n$table->float('price');\n\nالـ float مش بيخزن الكسور العشرية بالظبط، بيخزن أقرب قيمة ليها. جرب في أي لغة:\n0.1 + 0.2\nهتلاقي الناتج 0.30000000000000004 مش 0.3.\nومع آلاف الأوردرات والخصومات والضرايب، الفروق الصغيرة دي بتتجمع.\n\nالحل:\n• في الداتابيز استخدم decimal بدل float:\n$table->decimal('price', 10, 2);\n• في الموديل استخدم Cast من نوع decimal:2، عشان القيمة توصلك String مظبوطة.\n• أو خزّن المبلغ كـ Integer بأصغر وحدة، يعني بالقروش، واقسم على 100 وإنت بتعرض بس.\n• وأي حساب على الفلوس متعملوش بـ float، لا في PHP ولا في JavaScript.\n\nونفس الكلام في React: اعرض الإجمالي اللي جاي من الـ API، متحسبوش من جديد في الـ Frontend.\n\nإنت بتخزن الفلوس decimal ولا Integer؟\n\n#Laravel #PHP #MySQL #Backend #Ecommerce"
+}

@@ -1,0 +1,47 @@
+{
+ "n": 19,
+ "date": "2026-12-13",
+ "slot": "pm",
+ "slug": "laravel-dimensions-rule-svg",
+ "category": "Laravel",
+ "file": "UploadRequest.php",
+ "title": "قاعدة <span class=\"lat\">dimensions</span> بقت بترفض <span>SVG</span>",
+ "sub": "تحديث أمني صغير ممكن يوقف رفع اللوجو عندك",
+ "og_title": "قاعدة dimensions في Laravel بقت بترفض SVG: ليه وإزاي تتعامل",
+ "og_desc": "ملف SVG ممكن يكون جواه JavaScript، وده اللي اتغير في الـ Validation",
+ "visual": {
+  "type": "code",
+  "lines": [
+   {
+    "h": "<span class=\"c\">// SVG fails now</span>"
+   },
+   {
+    "h": "<span class=\"s\">'avatar'</span> =&gt; [",
+    "c": "hr"
+   },
+   {
+    "h": "  <span class=\"s\">'dimensions:max_width=1000'</span>],",
+    "c": "hr"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\">// allow SVG explicitly</span>"
+   },
+   {
+    "h": "<span class=\"s\">'logo'</span> =&gt; [",
+    "c": "hp"
+   },
+   {
+    "h": "  <span class=\"s\">'image:allow_svg'</span>,",
+    "c": "hp"
+   },
+   {
+    "h": "  <span class=\"s\">'dimensions:max_width=1000'</span>],",
+    "c": "hp"
+   }
+  ]
+ },
+ "text": "لو عندك فورم في Laravel بيرفع لوجو أو صورة بروفايل، وبعد آخر composer update رفع ملفات SVG بقى بيفشل في الـ Validation، فده مقصود.\n\nيوم 10 ديسمبر Laravel News نشر إن قاعدة dimensions بقت بترفض ملفات SVG بشكل افتراضي، في آخر تحديثات Laravel 13 ومعاها Laravel 12.\n\nليه؟\nقبل كده dimensions كانت بتعدّي أي SVG، لأن ملف الـ SVG مالوش أبعاد بالـ Pixel أصلاً، فالقاعدة مكانتش بتقيس حاجة.\nوالمشكلة إن ملف SVG ممكن يكون جواه JavaScript. ولو بتعرض الملفات اللي المستخدمين رفعوها من الدومين بتاعك، زي الـ public disk، ده ممكن يبقى Stored XSS.\n\nاللي اتغير:\n• ملف SVG بيعدّي dimensions بس لو فيه قاعدة تانية على نفس الحقل بتسمح بـ SVG صراحة.\n• يعني image:allow_svg، أو mimes فيها svg، أو mimetypes فيها image/svg+xml.\n• حتى mimetypes:image/* لوحدها مبقتش كفاية.\n\nلو محتاج SVG فعلاً:\n'logo' => ['image:allow_svg', 'dimensions:max_width=1000']\n\nوخد بالك من حاجتين:\n• قيود الأبعاد زي max_width مش بتتطبق على SVG أصلاً، فاستخدم max عشان تحدد حجم الملف.\n• السماح بـ SVG مش بيشيل السكريبتات اللي جواه. نضّف الملفات، أو اعرضها كـ Download.\n\nإنت بتسمح برفع SVG في مشاريعك، ولا بتمنعه خالص؟\n\n#Laravel #PHP #CyberSecurity #WebSecurity #Backend"
+}

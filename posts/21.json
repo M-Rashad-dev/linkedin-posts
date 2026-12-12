@@ -1,0 +1,48 @@
+{
+ "n": 21,
+ "date": "2026-12-20",
+ "slot": "pm",
+ "slug": "laravel-jobs-after-commit",
+ "category": "Laravel",
+ "file": "OrderService.php",
+ "title": "ليه الـ <span>Job</span> مش لاقية <span>الأوردر</span>؟",
+ "sub": "الـ Worker سبق الـ Transaction، والحل في سطر",
+ "og_title": "ليه الـ Job مش لاقية الأوردر؟ afterCommit في Laravel",
+ "og_desc": "الـ Worker ممكن يشغّل الـ Job قبل الـ Commit، وده الحل",
+ "visual": {
+  "type": "code",
+  "lines": [
+   {
+    "h": "DB::<span class=\"f\">transaction</span>(<span class=\"k\">function</span> () {"
+   },
+   {
+    "h": "  <span class=\"v\">$order</span> = Order::<span class=\"f\">create</span>(<span class=\"v\">$data</span>);"
+   },
+   {
+    "h": "  SendInvoice::<span class=\"f\">dispatch</span>(<span class=\"v\">$order</span>)",
+    "c": "hp"
+   },
+   {
+    "h": "    -&gt;<span class=\"f\">afterCommit</span>();",
+    "c": "hp"
+   },
+   {
+    "h": "});"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\">// or for every job</span>"
+   },
+   {
+    "h": "<span class=\"c\">// config/queue.php</span>"
+   },
+   {
+    "h": "<span class=\"s\">'after_commit'</span> =&gt; true,",
+    "c": "hl"
+   }
+  ]
+ },
+ "text": "كنت شغال على مشروع Laravel، متجر إلكتروني، ولما الأوردر يتعمل بنبعت Job تجهز الفاتورة وتبعتها للعميل.\nالكود كان جوه DB::transaction: نعمل الأوردر، نضيف المنتجات، وبعدين dispatch للـ Job.\n\nمرة كل فين وفين الـ Job كانت بتفشل بـ ModelNotFoundException، أو الفاتورة تطلع من غير منتجات. ولما أجرب بإيدي كل حاجة تمام.\n\nالسبب:\nالـ Worker ممكن يمسك الـ Job ويشغلها قبل ما الـ Transaction تعمل Commit. ساعتها البيانات اللي اتعملت جوه الـ Transaction لسه مش موجودة بالنسبة له.\nوالـ Documentation بتاعة Laravel بتحذر من ده بالظبط.\n\nالحل:\n• ابعت الـ Job بعد الـ Commit:\nSendInvoice::dispatch($order)->afterCommit();\n• أو فعّل after_commit على الـ Connection كلها في config/queue.php، وكل الـ Jobs هتستنى الـ Commit.\n• ولو فعّلتها على الـ Connection واحتجت Job معينة تتبعت فوراً، فيه beforeCommit.\n• ولو الـ Transaction عملت Rollback، الـ Job مش هتتبعت أصلاً، وده الصح، لأن الأوردر مبقاش موجود.\n\nالـ Bugs اللي بتظهر ساعات بس، غالباً وراها توقيت مش كود غلط.\n\nقابلك Bug بيظهر مرة كل فين وفين؟ وكان سببه إيه؟\n\n#Laravel #PHP #Queues #Backend #Database"
+}

@@ -1,0 +1,32 @@
+{
+ "n": 31,
+ "date": "2026-12-25",
+ "slot": "pm",
+ "slug": "inertia-vs-separate-api",
+ "category": "Laravel",
+ "file": "poll.md",
+ "title": "تختار إيه: <span>Inertia</span> ولا <span>API</span> منفصل؟",
+ "sub": "نقاش لمشاريع Laravel وReact",
+ "og_title": "Laravel وReact: Inertia ولا API منفصل؟",
+ "og_desc": "نقاش: إمتى Inertia أحسن، وإمتى الـ API المنفصل يستاهل",
+ "visual": {
+  "type": "poll",
+  "q": "مشروعك الجاي؟",
+  "opts": [
+   {
+    "h": "Inertia مع React",
+    "w": 0,
+    "on": true
+   },
+   {
+    "h": "API منفصل + React",
+    "w": 0
+   },
+   {
+    "h": "Blade أو Livewire",
+    "w": 0
+   }
+  ]
+ },
+ "text": "سؤال بيتسألني كتير عشان بشتغل Laravel وReact مع بعض: أعمل المشروع بـ Inertia، ولا أعمل API منفصل وتطبيق React لوحده؟\n\nاللي شايفه من شغلي:\n\nالـ Inertia مناسب لما:\n• الفريق صغير، ونفس الناس بتكتب الـ Backend والـ Frontend.\n• المشروع Web بس، ومفيش تطبيق موبايل جاي قريب.\n• عاوز الـ Routing والـ Auth والـ Validation بتاعة Laravel زي ما هي، من غير Tokens ولا CORS.\n\nالـ API المنفصل مناسب لما:\n• فيه تطبيق موبايل أو أكتر من Frontend بيستخدموا نفس الداتا.\n• فيه فريق Frontend لوحده بيرفع شغله بشكل مستقل.\n• الـ API نفسه منتج، زي إنك تديه لعملاء أو شركاء.\n\nوالتمن:\nمع Inertia إنت مربوط بـ Laravel أكتر، ولو جه موبايل بعدين هتعمل API برضه.\nومع الـ API المنفصل عندك شغل زيادة من أول يوم: Auth بـ Sanctum، وتوثيق، وVersioning، وCORS.\n\nرأيي: في المشاريع اللي Web بس بميل لـ Inertia، وبنقل لـ API لما يبقى فيه سبب حقيقي.\n\nإنت بتختار إيه في مشروعك الجاي؟ وليه؟\n\n#Laravel #React #InertiaJS #WebDevelopment #FullStack"
+}

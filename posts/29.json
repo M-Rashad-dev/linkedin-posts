@@ -1,0 +1,50 @@
+{
+ "n": 29,
+ "date": "2026-12-24",
+ "slot": "pm",
+ "slug": "laravel-scheduler-multiple-servers",
+ "category": "Laravel",
+ "file": "console.php",
+ "title": "التقرير اتبعت <span>مرتين</span> لكل عميل",
+ "sub": "الـ Scheduler على أكتر من سيرفر",
+ "og_title": "الـ Scheduler في Laravel على أكتر من سيرفر: onOneServer وwithoutOverlapping",
+ "og_desc": "ليه التاسك بتشتغل مرتين، وإزاي تمنعها",
+ "visual": {
+  "type": "code",
+  "lines": [
+   {
+    "h": "<span class=\"c\">// routes/console.php</span>"
+   },
+   {
+    "h": "Schedule::<span class=\"f\">command</span>(<span class=\"s\">'reports:send'</span>)"
+   },
+   {
+    "h": "  -&gt;<span class=\"f\">daily</span>()"
+   },
+   {
+    "h": "  -&gt;<span class=\"f\">onOneServer</span>();",
+    "c": "hp"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "Schedule::<span class=\"f\">command</span>(<span class=\"s\">'sync:stock'</span>)"
+   },
+   {
+    "h": "  -&gt;<span class=\"f\">everyFiveMinutes</span>()"
+   },
+   {
+    "h": "  -&gt;<span class=\"f\">withoutOverlapping</span>(10);",
+    "c": "hp"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\">// all servers: one shared cache</span>"
+   }
+  ]
+ },
+ "text": "كنت شغال على مشروع Laravel بيبعت تقرير يومي للعملاء الساعة 8 الصبح عن طريق الـ Scheduler.\nلما الضغط زاد، زودنا سيرفر تاني ورا Load Balancer، بنفس الكود ونفس الـ Cron.\n\nتاني يوم كل عميل وصله التقرير مرتين.\n\nالسبب: كل سيرفر عليه Cron بيشغّل schedule:run، فكل سيرفر شغّل التاسك لوحده.\n\nالحل:\n• ضيف onOneServer للتاسك:\nSchedule::command('reports:send')->daily()->onOneServer();\n• أول سيرفر يبدأ التاسك بياخد Lock في الكاش، والباقيين بيعدّوها.\n• شرط مهم: الـ Default Cache Driver لازم يكون database أو memcached أو dynamodb أو redis، وكل السيرفرات تكلم نفس الكاش. لو كل سيرفر عنده file cache، الـ Lock مش هيشتغل.\n\nومشكلة قريبة منها:\nلو التاسك بتاخد وقت أطول من الفترة بين كل مرة والتانية، ممكن نسختين يشتغلوا مع بعض. هنا استخدم:\n->withoutOverlapping()\nوالـ Lock بيخلص لوحده بعد 24 ساعة، وتقدر تحدد عدد الدقايق بنفسك، زي withoutOverlapping(10).\n\nقبل ما تضيف أي تاسك، اسأل نفسك: لو اشتغلت مرتين هيحصل إيه؟\n\nإنت مشغّل الـ Scheduler على سيرفر واحد ولا أكتر؟\n\n#Laravel #PHP #DevOps #Backend #SystemDesign"
+}

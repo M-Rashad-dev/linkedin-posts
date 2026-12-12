@@ -1,0 +1,41 @@
+{
+ "n": 33,
+ "date": "2026-12-26",
+ "slot": "pm",
+ "slug": "laravel-cursor-pagination",
+ "category": "Laravel",
+ "file": "TransactionController.php",
+ "title": "الصفحة رقم <span>5000</span> بطيئة ليه؟",
+ "sub": "paginate و cursorPaginate في Laravel",
+ "og_title": "ليه الصفحات الأخيرة بطيئة؟ cursorPaginate في Laravel",
+ "og_desc": "الـ OFFSET بيعدّي على كل الصفوف اللي قبله، وده البديل",
+ "visual": {
+  "type": "code",
+  "lines": [
+   {
+    "h": "<span class=\"c\">// page 5000: offset 99980</span>"
+   },
+   {
+    "h": "Transaction::<span class=\"f\">latest</span>(<span class=\"s\">'id'</span>)"
+   },
+   {
+    "h": "  -&gt;<span class=\"f\">paginate</span>(20);",
+    "c": "hr"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\">// where id &lt; last seen id</span>"
+   },
+   {
+    "h": "Transaction::<span class=\"f\">orderByDesc</span>(<span class=\"s\">'id'</span>)"
+   },
+   {
+    "h": "  -&gt;<span class=\"f\">cursorPaginate</span>(20);",
+    "c": "hp"
+   }
+  ]
+ },
+ "text": "كنت شغال على مشروع Laravel فيه API بيرجع سجل العمليات لتطبيق موبايل، بـ Infinite Scroll.\nفي الأول كان سريع. ومع الوقت الجدول بقى فيه ملايين الصفوف، واللي بينزلوا لتحت كتير بقوا يشتكوا إن التحميل بطيء.\n\nالكود كان:\nTransaction::latest('id')->paginate(20);\n\nالسبب إن paginate بيستخدم OFFSET في الـ SQL.\nيعني عشان يجيب صفحة رقم 5000، الداتابيز بتعدّي على كل الصفوف اللي قبلها الأول وبعدين ترميهم.\n\nالحل كان cursorPaginate:\nTransaction::orderByDesc('id')->cursorPaginate(20);\n\nبدل OFFSET، الـ cursorPaginate بيبني شرط where على آخر قيمة وصلتلها، يعني بيجيب الصفوف اللي id بتاعها أقل من آخر id شفته.\nوالـ Documentation بتاعة Laravel بتقول إنه أسرع في الداتا الكبيرة لو الأعمدة اللي بترتب بيها عليها Index.\n\nبس ليه حدود:\n• فيه Next وPrevious بس، مفيش أرقام صفحات.\n• لازم ترتب بعمود Unique أو مجموعة أعمدة Unique، ومينفعش أعمدة فيها null.\n• مناسب جداً للـ Infinite Scroll والـ APIs، ومش مناسب لجدول Admin محتاج تروح لصفحة 37 مباشرة.\n\nإنت بتستخدم cursorPaginate، ولا لسه على paginate في كل حاجة؟\n\n#Laravel #PHP #MySQL #Backend #Performance"
+}

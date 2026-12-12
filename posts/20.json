@@ -1,0 +1,34 @@
+{
+ "n": 20,
+ "date": "2026-12-20",
+ "slot": "am",
+ "slug": "laravel-app-debug-production",
+ "category": "Laravel",
+ "file": ".env",
+ "title": "<span class=\"lat\">APP_DEBUG=true</span> على السيرفر؟ <span>اقفله</span>",
+ "sub": "صفحة الخطأ ممكن تكشف أسرار مشروعك",
+ "og_title": "APP_DEBUG=true في Production بيكشف بيانات مشروعك",
+ "og_desc": "ليه لازم تبقى false على السيرفر، وإزاي تتابع الأخطاء من غيرها",
+ "visual": {
+  "type": "list",
+  "items": [
+   {
+    "h": "خليها <span class=\"m\">APP_DEBUG=false</span>"
+   },
+   {
+    "h": "و <span class=\"m\">APP_ENV=production</span>"
+   },
+   {
+    "h": "شغّل <span class=\"m\">config:cache</span> تاني"
+   },
+   {
+    "h": "تابع الأخطاء من الـ Logs"
+   },
+   {
+    "h": "غيّر أي Key ظهر",
+    "c": "y"
+   }
+  ]
+ },
+ "text": "كنت شغال على مشروع Laravel لعميل، وطلب مني أبص على مشكلة في الموقع وهو شغال Live.\nفتحت صفحة فيها Error، ولقيت صفحة الخطأ الكاملة بتاعة Laravel: الـ Stack Trace وأجزاء من الكود ومعلومات عن السيرفر، قدام أي زائر.\n\nالسبب سطر واحد في .env على السيرفر:\nAPP_DEBUG=true\n\nالوضع ده معمول للتطوير على جهازك بس. والـ Documentation بتاعة Laravel بتقول صراحة إن القيمة دي لازم تبقى false في الـ Production، ولو true ممكن تكشف قيم Configuration حساسة للمستخدمين.\n\nاللي عملته:\n• خليت APP_DEBUG=false وAPP_ENV=production على السيرفر.\n• شغلت php artisan config:cache تاني عشان التعديل يتقري.\n• بقيت أتابع الأخطاء من storage/logs أو من أداة زي Sentry، مش من صفحة الخطأ.\n• غيّرت أي Keys أو Passwords كان ممكن تكون ظهرت، لأن مفيش طريقة تعرف مين شافها.\n\nومن ساعتها قبل أي Deploy بقيت أراجع .env بتاع السيرفر سطر سطر.\n\nإنت عندك Checklist بتراجعها قبل ما ترفع مشروع على السيرفر؟\n\n#Laravel #PHP #CyberSecurity #DevOps #Backend"
+}
