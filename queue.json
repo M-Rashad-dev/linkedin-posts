@@ -9,12 +9,12 @@
    "description": "ليه env() برة ملفات config بتبوظ على السيرفر وإزاي تحلها"
   },
   "pm": {
-   "n": 4,
-   "comment": "من أكتر الأخطاء اللي بشوفها في كود React: State زيادة وuseEffect وظيفتهم بس يحسبوا قيمة من State تانية.\n\nمثال: عندك سلة مشتريات وعاوز تعرض الإجمالي.\nناس كتير بتعمل State اسمها total، وuseEffect كل ما items تتغير يحسب الإجمالي ويعمل setTotal.\n\nالمشكلة:\n• الكومبوننت بيعمل Render مرتين بدل مرة.\n• فيه لحظة الإجمالي بيكون قديم ومش متزامن مع المنتجات.\n• كود أطول وأصعب في القراية.\n\nالحل أبسط بكتير: الإجمالي مش State، ده قيمة بتتحسب من items.\nاكتبه متغير عادي جوه الكومبوننت، وهيتحسب صح في كل Render.\n\nولو الحساب تقيل فعلاً، استخدم useMemo، أو React Compiler اللي بيعمل ده لوحده.\n\nالقاعدة: لو تقدر تحسب القيمة من الـ Props أو الـ State، متخزنهاش في State.\n\nإنت شايف أكتر استخدام غلط لـ useEffect إيه؟\n\n{hashtag|\\#|React} {hashtag|\\#|JavaScript} {hashtag|\\#|Frontend} {hashtag|\\#|WebDevelopment} {hashtag|\\#|CleanCode}",
-   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/react-you-might-not-need-useeffect/",
-   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/react-you-might-not-need-useeffect/og.png",
-   "title": "مش كل حاجة في React محتاجة useEffect",
-   "description": "Derived State: احسب القيمة أثناء الـ Render بدل State زيادة وEffect"
+   "n": 34,
+   "comment": "آخر يوم في ديسمبر ده، PHP 8.2 هيخلص دعمه نهائياً.\nيعني من أول يناير مفيش Security Patches ليه تاني. وموقع PHP الرسمي بيقول إن اللي لسه عليه ممكن يبقى مكشوف لثغرات مش هتتصلح.\n\nوالسؤال اللي بيتسأل: أحدّث لأنهي نسخة؟\n\nرأيي: لو هتحدّث دلوقتي، روح لـ PHP 8.4 على طول، مش 8.3.\n\nليه؟ المواعيد من موقع PHP نفسه:\n• في PHP 8.3 الدعم الأمني لحد آخر 2027 بس، يعني هتحدّث تاني السنة الجاية.\n• في PHP 8.4 الدعم الأمني لحد آخر 2028.\n• في PHP 8.5 لحد آخر 2029، بس اتأكد الأول إن كل الـ Packages بتاعتك بتدعمه.\n\nوعلى Laravel:\n• الـ Laravel 13 أصلاً محتاج PHP 8.3 على الأقل.\n• أما Laravel 12 فبيدعم من 8.2 لـ 8.5، وبياخد إصلاحات أمنية بس لحد 24 فبراير 2027.\n• يعني لو عندك مشروع Laravel 12 على PHP 8.2، ده وقت إنك تخطط لتحديث الاتنين.\n\nالتمن:\n• المشكلة غالباً مش في كودك، في الـ Dependencies. رفع نسخة PHP في composer.json ممكن يحرّك Packages لـ Major Version جديدة، فبص على composer.lock كويس.\n• حدّث الـ Docker Image وملفات الـ CI والسيرفر، مش جهازك بس.\n• شغّل الـ Tests كلها، ولو مفيش Tests جرّب أهم الـ Flows بإيدك قبل ما ترفع.\n\nولو مش هتلحق قبل 31 ديسمبر، متتأخرش كتير. كل أسبوع بعدها إنت على نسخة مبتجيلهاش أي إصلاحات.\n\nمشروعك الأساسي على أنهي نسخة PHP دلوقتي؟\n\n{hashtag|\\#|PHP} {hashtag|\\#|Laravel} {hashtag|\\#|Backend} {hashtag|\\#|CyberSecurity} {hashtag|\\#|WebDevelopment}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/php-8-2-end-of-life/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/php-8-2-end-of-life/og.png",
+   "title": "دعم PHP 8.2 بيخلص 31 ديسمبر: أحدّث لأنهي نسخة؟",
+   "description": "مواعيد الدعم من موقع PHP الرسمي، ورأيي في النسخة اللي تروحلها"
   }
  },
  "2026-12-12": {
@@ -33,6 +33,16 @@
    "image": "https://m-rashad-dev.github.io/linkedin-posts/p/gpt-6-3-astra-for-developers/og.png",
    "title": "GPT-6.3 Astra: إيه اللي يهمك كمطور؟",
    "description": "Persistent Mode، فهم الصوت والفيديو، والأرقام من OpenAI نفسها"
+  }
+ },
+ "2026-12-27": {
+  "am": {
+   "n": 4,
+   "comment": "من أكتر الأخطاء اللي بشوفها في كود React: State زيادة وuseEffect وظيفتهم بس يحسبوا قيمة من State تانية.\n\nمثال: عندك سلة مشتريات وعاوز تعرض الإجمالي.\nناس كتير بتعمل State اسمها total، وuseEffect كل ما items تتغير يحسب الإجمالي ويعمل setTotal.\n\nالمشكلة:\n• الكومبوننت بيعمل Render مرتين بدل مرة.\n• فيه لحظة الإجمالي بيكون قديم ومش متزامن مع المنتجات.\n• كود أطول وأصعب في القراية.\n\nالحل أبسط بكتير: الإجمالي مش State، ده قيمة بتتحسب من items.\nاكتبه متغير عادي جوه الكومبوننت، وهيتحسب صح في كل Render.\n\nولو الحساب تقيل فعلاً، استخدم useMemo، أو React Compiler اللي بيعمل ده لوحده.\n\nالقاعدة: لو تقدر تحسب القيمة من الـ Props أو الـ State، متخزنهاش في State.\n\nإنت شايف أكتر استخدام غلط لـ useEffect إيه؟\n\n{hashtag|\\#|React} {hashtag|\\#|JavaScript} {hashtag|\\#|Frontend} {hashtag|\\#|WebDevelopment} {hashtag|\\#|CleanCode}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/react-you-might-not-need-useeffect/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/react-you-might-not-need-useeffect/og.png",
+   "title": "مش كل حاجة في React محتاجة useEffect",
+   "description": "Derived State: احسب القيمة أثناء الـ Render بدل State زيادة وEffect"
   }
  },
  "2026-12-19": {

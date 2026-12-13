@@ -1,7 +1,7 @@
 {
  "n": 4,
- "date": "2026-12-18",
- "slot": "pm",
+ "date": "2026-12-27",
+ "slot": "am",
  "slug": "react-you-might-not-need-useeffect",
  "category": "React.js",
  "file": "Cart.jsx",
