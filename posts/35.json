@@ -1,0 +1,44 @@
+{
+ "n": 35,
+ "date": "2026-12-14",
+ "slot": "pm",
+ "slug": "vite-dev-server-cve-2026-140097",
+ "category": "Vite",
+ "file": "vite.config.js",
+ "title": "ثغرة خطيرة في <span>Vite</span> وبتتستغل دلوقتي",
+ "sub": "لو بتشغّل npm run dev على سيرفر، اقرا ده",
+ "og_title": "ثغرة Vite بتتستغل فعلاً: مين يتأثر وإزاي تحمي مشروعك",
+ "og_desc": "المشكلة في الـ Dev Server المفتوح على النت بس، والحل تحديث Vite ومتفتحوش",
+ "visual": {
+  "type": "code",
+  "lines": [
+   {
+    "h": "<span class=\"c\">// exposed: vulnerable</span>"
+   },
+   {
+    "h": "server: { host: <span class=\"s\">'0.0.0.0'</span> }",
+    "c": "hr"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\">// localhost only</span>"
+   },
+   {
+    "h": "server: { host: <span class=\"s\">'localhost'</span> }",
+    "c": "hp"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\">// fixed: 7.3.8 / 8.3.7+</span>"
+   },
+   {
+    "h": "<span class=\"c\">// check: npm ls vite</span>"
+   }
+  ]
+ },
+ "text": "لو شغال Laravel أو React، فغالباً بتستخدم Vite. وفيه ثغرة خطيرة فيه بتتستغل فعلاً دلوقتي.\n\nالخبر الكويس إن أغلبنا مش متأثر، بس لو إنت من الناس اللي متأثرة فالموضوع خطير جداً.\n\nالثغرة اسمها CVE-2026-140097، وتقييمها 9.1 (Critical).\nيوم 10 ديسمبر Unit 42 من Palo Alto نشرت إن فيه هجمات حقيقية على Vite Dev Servers مفتوحة على النت، ويوم 11 ديسمبر CISA ضافتها لقايمة الثغرات اللي بتتستغل فعلاً.\n\nمين يتأثر؟\n• الـ Dev Server بس، يعني npm run dev. الـ Production Build مش متأثر.\n• وبشرط إنه مفتوح على الشبكة: شغال بـ --host أو فيه server.host في vite.config.js.\n\nلو الشرطين دول عندك، أي حد يوصل للسيرفر يقدر يقرا ملفات زي .env ويشغّل كود على الجهاز.\n\nاعمل إيه:\n• شوف النسخة عندك:\nnpm ls vite\n• النسخ اللي فيها الحل: 6.4.6 و7.3.8 و8.1.7 و8.2.6 و8.3.7، أو أي نسخة أحدث.\n• وVite 4 و5 مفيش ليهم حل، لازم تنقل لنسخة أحدث.\n• متشغلش npm run dev على سيرفر Staging أو Production، اعمل npm run build.\n• في Docker اربط البورت على 127.0.0.1 بس.\n• لو كان عندك Dev Server مفتوح على النت، اعتبر الجهاز مخترق وغيّر كل الـ Keys والـ Passwords اللي في .env.\n\nإنت بتشغّل npm run dev على أي سيرفر غير جهازك؟\n\n#Laravel #React #Vite #CyberSecurity #WebSecurity"
+}
