@@ -1,0 +1,42 @@
+{
+ "n": 39,
+ "date": "2026-12-29",
+ "slot": "pm",
+ "slug": "react-fetch-race-condition",
+ "category": "React.js",
+ "file": "SearchResults.jsx",
+ "title": "البحث في <span class=\"lat\">React</span> بيعرض <span>نتيجة غلط</span>",
+ "sub": "Race Condition في useEffect وإزاي تحلها",
+ "og_title": "البحث في React بيعرض نتيجة قديمة: Race Condition في useEffect",
+ "og_desc": "الـ Requests مش بترجع بالترتيب، والحل Cleanup بمتغير ignore",
+ "visual": {
+  "type": "code",
+  "lines": [
+   {
+    "h": "<span class=\"f\">useEffect</span>(() =&gt; {"
+   },
+   {
+    "h": "  <span class=\"k\">let</span> ignore = <span class=\"k\">false</span>;",
+    "c": "hp"
+   },
+   {
+    "h": "  <span class=\"f\">fetchResults</span>(query).then(data =&gt; {"
+   },
+   {
+    "h": "    <span class=\"k\">if</span> (!ignore) <span class=\"f\">setResults</span>(data);",
+    "c": "hp"
+   },
+   {
+    "h": "  });"
+   },
+   {
+    "h": "  <span class=\"k\">return</span> () =&gt; { ignore = <span class=\"k\">true</span>; };",
+    "c": "hp"
+   },
+   {
+    "h": "}, [query]);"
+   }
+  ]
+ },
+ "text": "كنت شغال على لوحة تحكم بـ React لعيادة، فيها خانة بحث عن المرضى، وكل ما المستخدم يكتب حرف بنبعت Request للـ API.\n\nالسكرتيرة كتبت اسم كامل بسرعة، والنتايج اللي ظهرت كانت بتاعة أول حرفين بس.\n\nالسبب Race Condition:\nكل حرف بيبعت Request لوحده، والـ Requests مش لازم ترجع بنفس الترتيب اللي اتبعتت بيه.\nالـ Request القديم رجع متأخر بعد الجديد، وعمل setResults فوق النتيجة الصح.\n\nالحل من Docs بتاعة React نفسها، Cleanup جوه الـ useEffect:\n• اعمل متغير في أول الـ Effect:\nlet ignore = false;\n• قبل ما تعمل setResults، اتأكد إن ignore لسه false.\n• في الـ Cleanup خليه true.\n\nكل ما query تتغير، React بيشغّل الـ Cleanup بتاع الـ Effect القديم الأول. فأي رد قديم يوصل متأخر بيتجاهل.\n\nولو المشروع كبير، Docs بتاعة React بتنصح تستخدم الـ Data Fetching بتاع الـ Framework اللي شغال بيه، أو مكتبة زي TanStack Query أو useSWR بدل ما تكتب ده بإيدك في كل مكان.\n\nوخد بالك: في الـ Development هتلاقي الـ Request بيتبعت مرتين، ده طبيعي من React، وفي الـ Production بيتبعت مرة واحدة.\n\n#React #JavaScript #Frontend #WebDevelopment"
+}

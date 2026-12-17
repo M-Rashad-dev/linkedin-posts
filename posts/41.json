@@ -1,0 +1,43 @@
+{
+ "n": 41,
+ "date": "2026-12-30",
+ "slot": "pm",
+ "slug": "laravel-cache-forget-stale-data",
+ "category": "Laravel",
+ "file": "ProductController.php",
+ "title": "غيّرت السعر و<span>العملا شايفين القديم</span>",
+ "sub": "Cache::remember من غير Cache::forget",
+ "og_title": "غيّرت السعر والعملا شايفين القديم: Cache في Laravel",
+ "og_desc": "أي مكان بيعدّل الداتا لازم يمسح الكاش بتاعها",
+ "visual": {
+  "type": "code",
+  "lines": [
+   {
+    "h": "<span class=\"c\">// show</span>"
+   },
+   {
+    "h": "<span class=\"v\">$product</span> = Cache::<span class=\"f\">remember</span>("
+   },
+   {
+    "h": "  <span class=\"s\">\"product:{$id}\"</span>, 3600,"
+   },
+   {
+    "h": "  <span class=\"k\">fn</span> () =&gt; Product::<span class=\"f\">findOrFail</span>(<span class=\"v\">$id</span>));"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\">// update</span>"
+   },
+   {
+    "h": "<span class=\"v\">$product</span>-&gt;<span class=\"f\">update</span>(<span class=\"v\">$data</span>);"
+   },
+   {
+    "h": "Cache::<span class=\"f\">forget</span>(<span class=\"s\">\"product:{$id}\"</span>);",
+    "c": "hp"
+   }
+  ]
+ },
+ "text": "كنت شغال على مشروع Laravel لمتجر، وصفحة المنتج كانت تقيلة عشان فيها Queries كتير. فحطيت بيانات المنتج في Cache لمدة ساعة بـ:\nCache::remember\n\nالصفحة بقت أسرع بكتير. لحد ما صاحب المتجر عمل خصم على منتج من لوحة التحكم، والعملا فضلوا شايفين السعر القديم لحد ساعة كاملة.\n\nالسبب: الكاش مش عارف إن الداتا اتغيرت. هو بيرجّع اللي اتخزن لحد ما المدة تخلص.\n\nالحل:\n• أي مكان بيعدّل الداتا يمسح الكاش بتاعها:\nCache::forget(\"product:{$id}\");\n• خلي اسم الـ Key ثابت ومعروف، زي product:15، عشان تعرف تمسحه من أي حتة.\n• لو المنتج بيتعدل من أكتر من مكان (لوحة التحكم، Import من Excel، Job)، حط المسح في مكان واحد بدل ما تكرره وتنسى مكان منهم.\n• متحلش المشكلة بالأمر ده، لأنه بيمسح كل الكاش اللي في المشروع:\nCache::flush()\n\nوالأهم: قبل ما تحط أي حاجة في Cache، اسأل نفسك: لو الداتا دي اتعرضت قديمة شوية، هيحصل إيه؟\nفي عدد الزيارات مفيش مشكلة. في السعر والمخزون فيه مشكلة كبيرة.\n\n#Laravel #PHP #Caching #Performance #Backend"
+}

@@ -50,6 +50,21 @@
 | 33 | 2026-12-26 pm | cursorPaginate بدل paginate (OFFSET) في الجداول الكبيرة |
 | 34 | 2026-12-18 pm | دعم PHP 8.2 بيخلص 31 ديسمبر 2026: أحدّث لأنهي نسخة؟ (بطلب محمد، بأسلوب #16) |
 | 35 | 2026-12-14 pm | خبر: ثغرة Vite Dev Server CVE-2026-140097 بتتستغل (Unit 42 يوم 10 ديسمبر، CISA KEV يوم 11 ديسمبر) |
+| 36 | 2026-12-18 am | خبر: تحديث PHP الأمني 17 ديسمبر (8.2.37 / 8.3.38 / 8.4.29 / 8.5.14 / 8.6.1، 15 CVE منهم 5 Critical) |
+| 37 | 2026-12-28 pm | الـ Queue Worker شغال بالكود القديم: queue:restart بعد الـ Deploy |
+| 38 | 2026-12-29 am | الصور 404 على السيرفر: storage:link و Storage::url |
+| 39 | 2026-12-29 pm | React: Race Condition في الـ Fetch جوه useEffect (ignore و Cleanup) |
+| 40 | 2026-12-30 am | Enum Casting لحالات الأوردر بدل النصوص |
+| 41 | 2026-12-30 pm | الكاش بيعرض سعر قديم: Cache::remember و Cache::forget |
+| 42 | 2026-12-31 am | أول أسبوع في مشروع كبير: إزاي تقرا الكود |
+| 43 | 2026-12-31 pm | MySQL: utf8 (utf8mb3) و utf8mb4 والإيموجي (Error 1366) |
+| 44 | 2027-01-01 am | SoftDeletes وقاعدة unique: withoutTrashed والـ Unique Index |
+| 45 | 2027-01-01 pm | نقاش: Repository Pattern في Laravel |
+| 46 | 2027-01-02 am | Git: revert مش reset --force على Branch مشترك |
+| 47 | 2027-01-02 pm | API Resources: متعملش return للموديل مباشرة |
+| 48 | 2027-01-03 am | laravel.log ملّى الهارد: daily و LOG_DAILY_DAYS و LOG_LEVEL |
+| 49 | 2027-01-03 pm | نقاش: أول شغلانة Freelance ولا شركة |
+| 50 | 2027-01-04 am | React: تقسيم Component كبير (600 سطر) و Custom Hook |
 
 ملحوظة: بوست #2 (env و config:cache) اتنقل لـ 2026-12-18 am عشان خبر Laravel Rust/Go.
 ملحوظة: بوست #4 (React useEffect) اتنقل لـ 2026-12-18 pm عشان خبر Packagist/Composer.
@@ -57,6 +72,7 @@
 ملحوظة: بوست #4 (React useEffect) اتنقل لـ 2026-12-27 am عشان بوست PHP 8.2 (#34) ياخد 18 pm، بطلب محمد.
 ملحوظة: بوست #17 (Packagist) اتنقل لـ 2026-12-13 am عشان خبر GPT-6.3 Astra ياخد 12 pm، وبوست #5 (البورتفوليو) اتنقل لـ 2026-12-19 am.
 ملحوظة: بوست #8 (نقاش الـ AI) اتنقل لـ 2026-12-27 pm عشان خبر ثغرة Vite (#35) ياخد 14 pm.
+ملحوظة: بوست #2 (env و config:cache) اتنقل تاني لـ 2026-12-28 am عشان خبر تحديث PHP الأمني (#36) ياخد 18 am.
 
 ## أخبار اتشافت ومتكتبش عنها (عشان متتكررش)
 - 2026-12-11: Node.js security release يوم 9 ديسمبر (22.24.0 / 24.24.0 / 26.15.0، 17 CVE، 4 High). اتشاف ومتكتبش لأن أغلب المشاريع مش متأثرة.
@@ -68,3 +84,4 @@
 - 2026-12-13: ثغرة phpAfterShell (CVE-2026-126714، اتصلحت 19 نوفمبر) و Laravel 22 CVE (اتنشرت 2-4 ديسمبر، الحل في 12.74.0 / 13.44.1) و React CVE-2026-130165 (23 نوفمبر): قديمة، متكتبش.
 - 2026-12-13: Laravel 12.76 / 12.77 (8 و10 ديسمبر): إصدارات أسبوعية عادية، متكتبش.
 - 2026-12-15: Laravel MCP 1.4.0 (اتطلق 10 ديسمبر، مقال Laravel News يوم 14: Skill::make و Response::embeddedResource): إصدار package صغير، متكتبش. Laravel 12.77.0 (10 ديسمبر): إصدار عادي. مفيش إصدار PHP أو React أو أمني جديد بين 12 و15 ديسمبر (php.net و react.dev). DeepSeek V4.1-Flash-1214 و OpenAI Skydive (تحكم في الماك) و Gemini Agent (14 ديسمبر): مش أخبار مطورين كبيرة كفاية، متكتبش.
+- 2026-12-16/17: Laravel 13.47 (16 ديسمبر، Batched Job Assertions): إصدار أسبوعي عادي. Laravel Rust/Go v0.4 (16 ديسمبر، Unique Jobs و Precognition): إصدار Beta صغير بعد بوستين عن نفس الموضوع، متكتبش. State of PHP 2026 (Laravel News 15 ديسمبر): متكتبش. ثغرة mysql2 لـ Node (CVE-2026-139877، 30 نوفمبر): قديمة. OpenAI Skydive و Gemini Agent: اتشافوا قبل كده.

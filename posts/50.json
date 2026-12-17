@@ -1,0 +1,52 @@
+{
+ "n": 50,
+ "date": "2027-01-04",
+ "slot": "am",
+ "slug": "react-split-big-component",
+ "category": "React.js",
+ "file": "BookingPage.jsx",
+ "title": "كومبوننت <span class=\"lat\">React</span> فيه <span>600 سطر</span>",
+ "sub": "إمتى تقسمه وإزاي",
+ "og_title": "كومبوننت React فيه 600 سطر: إمتى تقسمه وإزاي",
+ "og_desc": "كل جزء في Component لوحده، والـ State تنزل لأقرب مكان محتاجها",
+ "visual": {
+  "type": "code",
+  "lines": [
+   {
+    "h": "<span class=\"c\">// before: one 600-line component</span>"
+   },
+   {
+    "h": "<span class=\"k\">function</span> <span class=\"f\">BookingPage</span>() { ... }",
+    "c": "hr"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\">// after</span>"
+   },
+   {
+    "h": "&lt;DoctorInfo doctor={doctor} /&gt;",
+    "c": "hp"
+   },
+   {
+    "h": "&lt;SlotPicker onPick={setSlot} /&gt;",
+    "c": "hp"
+   },
+   {
+    "h": "&lt;PatientForm onSubmit={book} /&gt;",
+    "c": "hp"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\">// API, loading, errors</span>"
+   },
+   {
+    "h": "<span class=\"k\">const</span> booking = <span class=\"f\">useBooking</span>();"
+   }
+  ]
+ },
+ "text": "كنت شغال على صفحة حجز في تطبيق React، والصفحة كلها كانت Component واحد: بيانات الدكتور، واختيار المعاد، وفورم المريض، والدفع. حوالي 600 سطر، وأكتر من 15 useState.\n\nأي تعديل صغير في الفورم كان بياخد وقت عشان ألاقي مكانه، وكل مرة أخاف أبوّظ حتة تانية.\n\nإمتى تقسم؟\n• لما تلاقي State مستخدمة في جزء واحد بس من الصفحة. ده غالباً Component لوحده.\n• لما تحتاج تعمل Scroll كتير عشان تفهم الكومبوننت بيعمل إيه.\n• لما نفس الـ JSX بيتكرر في أكتر من مكان.\n\nقسمتها كده:\n• كل جزء من الصفحة بقى Component لوحده: DoctorInfo وSlotPicker وPatientForm.\n• الـ State اللي محتاجها أكتر من جزء، زي المعاد المختار، فضلت في الصفحة الأب ونازلة كـ Props.\n• الـ State اللي جزء واحد بس محتاجها، زي قيم الفورم، نزلت جوه الكومبوننت بتاعها.\n• منطق الحجز نفسه (الـ API والـ Loading والـ Errors) طلعته في Custom Hook اسمه useBooking.\n\nالنتيجة: الصفحة الأب بقت حوالي 60 سطر، وكل جزء أقدر أفهمه وأعدّله لوحده.\n\nومش لازم تقسم من أول يوم. ابدأ بكومبوننت واحد، وقسّم لما تحس إنك بتتوه جواه.\n\n#React #JavaScript #Frontend #CleanCode #WebDevelopment"
+}

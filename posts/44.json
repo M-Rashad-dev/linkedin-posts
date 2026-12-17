@@ -1,0 +1,41 @@
+{
+ "n": 44,
+ "date": "2027-01-01",
+ "slot": "am",
+ "slug": "laravel-softdeletes-unique-email",
+ "category": "Laravel",
+ "file": "RegisterRequest.php",
+ "title": "مسح حسابه و<span>مش عارف يسجّل تاني</span>",
+ "sub": "SoftDeletes وقاعدة unique في Laravel",
+ "og_title": "مستخدم مسح حسابه ومش عارف يسجّل تاني: SoftDeletes و unique",
+ "og_desc": "قاعدة unique بتعد الصفوف الممسوحة، والحل withoutTrashed وقرار في الداتابيز",
+ "visual": {
+  "type": "code",
+  "lines": [
+   {
+    "h": "<span class=\"c\">// soft-deleted rows still count</span>"
+   },
+   {
+    "h": "<span class=\"s\">'email'</span> =&gt; <span class=\"s\">'unique:users'</span>,",
+    "c": "hr"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"s\">'email'</span> =&gt; ["
+   },
+   {
+    "h": "  Rule::<span class=\"f\">unique</span>(<span class=\"s\">'users'</span>)"
+   },
+   {
+    "h": "    -&gt;<span class=\"f\">withoutTrashed</span>(),",
+    "c": "hp"
+   },
+   {
+    "h": "],"
+   }
+  ]
+ },
+ "text": "كنت شغال على مشروع Laravel، والمستخدمين يقدروا يمسحوا حساباتهم. الموديل كان عليه SoftDeletes، يعني الحساب مبيتمسحش فعلاً، بيتحط له تاريخ في deleted_at.\n\nبعد شهر، واحد من المستخدمين دول رجع يسجل بنفس الإيميل، وجاله:\nThe email has already been taken.\n\nالسبب:\nقاعدة unique في الـ Validation بتعمل Query مباشرة على الجدول، ومش بتطبق الـ SoftDeletes بتاع الموديل. فالحساب الممسوح بيتحسب كأنه موجود.\n\nالحل:\n• في الـ Validation استخدم:\nRule::unique('users')->withoutTrashed()\n• بس خد بالك: لو عامل Unique Index على عمود email في الداتابيز، الـ Insert هيفشل برضه بـ Duplicate entry، لأن الصف القديم لسه موجود.\n• فلازم تاخد قرار: ترجّع الحساب القديم بـ restore بدل ما تعمل حساب جديد؟ ولا تغيّر الإيميل القديم وقت المسح عشان يتحرر؟\n\nفي الحالة دي اخترنا نعرض على المستخدم إنه يرجّع حسابه القديم، عشان حجوزاته وبياناته ترجع معاه بدل ما يبدأ من الصفر.\n\nالقاعدة: أي عمود unique في جدول عليه SoftDeletes محتاج تفكر فيه مرتين، مرة في الـ Validation ومرة في الداتابيز.\n\n#Laravel #PHP #Eloquent #Database #Backend"
+}

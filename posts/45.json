@@ -1,0 +1,32 @@
+{
+ "n": 45,
+ "date": "2027-01-01",
+ "slot": "pm",
+ "slug": "laravel-repository-pattern-discussion",
+ "category": "Laravel",
+ "file": "poll.md",
+ "title": "محتاج <span class=\"lat\">Repository</span> في <span class=\"lat\">Laravel</span>؟",
+ "sub": "إمتى بيفيد وإمتى بيبقى ملفات زيادة",
+ "og_title": "Repository Pattern في Laravel: محتاجه ولا ملفات زيادة؟",
+ "og_desc": "نقاش محدد: حجم الفريق والمشروع هو اللي بيحدد",
+ "visual": {
+  "type": "poll",
+  "q": "بتستخدم Repository مع Eloquent؟",
+  "opts": [
+   {
+    "h": "في كل مشروع",
+    "w": 0
+   },
+   {
+    "h": "لما يبقى فيه سبب واضح",
+    "w": 0,
+    "on": true
+   },
+   {
+    "h": "لأ، Eloquent كفاية",
+    "w": 0
+   }
+  ]
+ },
+ "text": "من أكتر المواضيع اللي بتعمل خناق في مجتمع Laravel: تعمل Repository لكل موديل، ولا تستخدم Eloquent مباشرة؟\n\nخليني أكون محدد، لأن الإجابة بتختلف حسب المشروع.\n\nمشروع زي متجر أو سيستم حجز، فريق من 1 لـ 4 مطورين، وداتابيز MySQL واحدة ومفيش خطة تتغير:\nهنا Repository لكل موديل غالباً ملفات زيادة. هتلاقي نفسك عامل UserRepository فيه find وcreate وupdate بتنادي Eloquent زي ما هي. وكل Feature جديدة بقت 3 ملفات بدل واحد، من غير فايدة حقيقية.\n\nاللي بعمله في المشاريع دي:\n• الـ Queries البسيطة بـ Eloquent مباشرة.\n• الـ Queries اللي بتتكرر أو معقدة: Scope على الموديل، أو Class لوحدها للـ Query دي.\n• الـ Business Logic في Service أو Action، مش في الكونترولر.\n\nإمتى الـ Repository بيفرق فعلاً؟\n• لما الداتا جاية من أكتر من مصدر، زي داتابيز وAPI خارجي، وعاوز باقي الكود يتعامل معاهم بنفس الشكل.\n• لما فيه احتمال حقيقي، مكتوب في الخطة، إن مصدر الداتا يتغير.\n• في مشروع كبير فيه أكتر من فريق، ومحتاج حدود واضحة بين الـ Modules.\n\nوجملة \"عشان لو غيرنا الداتابيز بعدين\" لوحدها مش سبب كفاية. نادراً ما مشروع بينقل من MySQL لداتابيز تانية، ولو حصل فالشغل بيبقى أكبر بكتير من تغيير Repository.\n\nإنت بتستخدم Repository في مشاريعك؟ ولو آه، إيه اللي كسبته منه فعلاً؟\n\n#Laravel #PHP #SoftwareArchitecture #CleanCode #Backend"
+}

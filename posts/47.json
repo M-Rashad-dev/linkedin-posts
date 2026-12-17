@@ -1,0 +1,44 @@
+{
+ "n": 47,
+ "date": "2027-01-02",
+ "slot": "pm",
+ "slug": "laravel-api-resources-hide-fields",
+ "category": "Laravel",
+ "file": "DoctorResource.php",
+ "title": "الـ <span class=\"lat\">API</span> كان بيرجّع <span>أكتر من اللازم</span>",
+ "sub": "ليه متعملش return للموديل مباشرة",
+ "og_title": "الـ API كان بيرجّع بيانات مش المفروض تطلع: API Resources في Laravel",
+ "og_desc": "لما بترجّع الموديل مباشرة كل الأعمدة بتطلع، والحل Resource",
+ "visual": {
+  "type": "code",
+  "lines": [
+   {
+    "h": "<span class=\"c\">// every column goes out</span>"
+   },
+   {
+    "h": "<span class=\"k\">return</span> <span class=\"v\">$doctor</span>;",
+    "c": "hr"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\">// only what the app needs</span>"
+   },
+   {
+    "h": "<span class=\"k\">return new</span> DoctorResource(<span class=\"v\">$doctor</span>);",
+    "c": "hp"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"s\">'id'</span>   =&gt; <span class=\"v\">$this</span>-&gt;id,"
+   },
+   {
+    "h": "<span class=\"s\">'name'</span> =&gt; <span class=\"v\">$this</span>-&gt;name,"
+   }
+  ]
+ },
+ "text": "كنت شغال على API لتطبيق موبايل لحجز الدكاترة، وفي الكونترولر كنت بعمل:\nreturn $doctor;\nوساعتها Laravel بيحوّل الموديل لـ JSON لوحده، والدنيا شغالة.\n\nلحد ما حد من فريق الموبايل سألني: إنتو ليه باعتين رقم موبايل الدكتور الشخصي ونسبة العمولة بتاعته؟\n\nالسبب: لما بترجّع الموديل مباشرة، Laravel بيحوّل كل الـ Attributes لـ JSON. وأي عمود يتضاف للجدول بعدين هيطلع في الـ API من غير ما تاخد بالك.\n\nالحل:\n• اعمل Resource:\nphp artisan make:resource DoctorResource\n• جوه toArray اكتب الحقول اللي التطبيق محتاجها بس.\n• للـ Relations استخدم whenLoaded، عشان العلاقة تظهر بس لو إنت عاملها Load.\n• ولحماية زيادة على مستوى الموديل، تقدر تخفي حقول زي password من أي JSON للموديل باستخدام Hidden.\n\nوالـ Resource كمان بيفصل شكل الـ API عن شكل الجدول. لو غيرت اسم عمود في الداتابيز، التطبيق مش هيتأثر طالما الـ Resource بيرجّع نفس الاسم.\n\nالقاعدة: الـ API بيرجّع اللي التطبيق محتاجه، مش كل اللي في الجدول.\n\n#Laravel #PHP #API #WebSecurity #Backend"
+}

@@ -1,0 +1,46 @@
+{
+ "n": 43,
+ "date": "2026-12-31",
+ "slot": "pm",
+ "slug": "mysql-utf8mb4-emoji-error",
+ "category": "MySQL",
+ "file": "migration.sql",
+ "title": "عميل كتب <span>إيموجي</span> والداتابيز رفضته",
+ "sub": "الفرق بين utf8 وutf8mb4 في MySQL",
+ "og_title": "عميل كتب إيموجي والـ Insert فشل: utf8 و utf8mb4 في MySQL",
+ "og_desc": "الـ utf8 في MySQL هو utf8mb3 وبيخزن لحد 3 Bytes بس، والإيموجي محتاج 4",
+ "visual": {
+  "type": "code",
+  "lines": [
+   {
+    "h": "<span class=\"c\">-- utf8 = utf8mb3: max 3 bytes</span>"
+   },
+   {
+    "h": "<span class=\"c\">-- emoji needs 4 bytes</span>"
+   },
+   {
+    "h": "ERROR 1366: Incorrect",
+    "c": "hr"
+   },
+   {
+    "h": "string value",
+    "c": "hr"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"k\">ALTER TABLE</span> reviews"
+   },
+   {
+    "h": "<span class=\"k\">CONVERT TO CHARACTER SET</span> utf8mb4",
+    "c": "hp"
+   },
+   {
+    "h": "<span class=\"k\">COLLATE</span> utf8mb4_unicode_ci;",
+    "c": "hp"
+   }
+  ]
+ },
+ "text": "كنت شغال على مشروع Laravel قديم، والداتابيز بتاعته معمولة من سنين. في يوم عميل كتب تقييم لمنتج وحط في آخره إيموجي، والصفحة رجعت Error 500.\n\nفي الـ Log لقيت:\nIncorrect string value: '\\xF0\\x9F\\x98\\x80'\n\nالسبب:\nالجدول كان معمول بـ Charset اسمه utf8. وفي MySQL الاسم ده بيشاور على utf8mb3، اللي بيخزن لحد 3 Bytes للحرف بس.\nوالإيموجي محتاج 4 Bytes، فـ utf8mb3 مبيقدرش يخزنه خالص.\n\nالحل:\n• حوّل الجدول لـ utf8mb4، وده بيدعم الحروف اللي محتاجة 4 Bytes:\nALTER TABLE reviews CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;\n• اتأكد إن الاتصال نفسه utf8mb4، مش الجدول بس. في Laravel الإعداد في config/database.php، والقيمة الافتراضية فيه أصلاً utf8mb4.\n• اعمل Backup قبل التحويل، خصوصاً لو الجدول كبير أو الداتا القديمة متخزنة بـ Charset غلط.\n• في الجداول القديمة ممكن يطلعلك Error في الـ Index على عمود:\nVARCHAR(255)\nلأن الحرف بقى ممكن ياخد مساحة أكبر. الحل المعروف إنك تخليه:\nVARCHAR(191)\n\nومش الإيموجي بس: فيه حروف ورموز تانية برة الـ 3 Bytes. فأي جدول جديد يبدأ بـ utf8mb4 من أول يوم.\n\n#MySQL #Laravel #Database #Backend #WebDevelopment"
+}

@@ -1,6 +1,6 @@
 {
  "n": 2,
- "date": "2026-12-18",
+ "date": "2026-12-28",
  "slot": "am",
  "slug": "laravel-env-config-cache",
  "category": "Laravel",
@@ -48,5 +48,5 @@
    }
   ]
  },
- "text": "كنت شغال على مشروع Laravel، وكل حاجة شغالة تمام على جهازي.\nرفعته على السيرفر، وشغلت أوامر الـ Deploy العادية، ومنهم:\nphp artisan config:cache\n\nوفجأة الدفع بقى يرجع Error، ومفتاح الـ API طالع فاضي.\n\nالسبب كان سطر واحد في Service:\nenv('PAYMENT_KEY')\n\nلما بتعمل config:cache، Laravel بيجمع كل ملفات config في ملف واحد، ومبيقراش ملف .env تاني.\nفأي استدعاء لـ:\nenv()\nبرة ملفات config بيرجع null.\n\nالحل:\n• خلي استدعاء:\nenv()\nفي ملفات config بس، زي config/services.php.\n• في الكود استخدم:\nconfig('services.payment.key')\n• لو عدلت في .env على السيرفر، شغّل config:cache تاني عشان التعديل يتقري.\n\nولو حاجة مش راكبة عندك Local، جرب config:clear الأول، بيحل مشاكل كتير.\n\nحصلتلك مشكلة شغالة Local وبايظة على السيرفر؟ وكان السبب إيه؟\n\n#Laravel #PHP #Backend #DevOps #WebDevelopment"
+ "text": "كنت شغال على مشروع Laravel، وكل حاجة شغالة تمام على جهازي.\nرفعته على السيرفر، وشغلت أوامر الـ Deploy العادية، ومنهم:\nphp artisan config:cache\n\nوفجأة الدفع بقى يرجع Error، ومفتاح الـ API طالع فاضي.\n\nالسبب كان سطر واحد في Service:\nenv('PAYMENT_KEY')\n\nلما بتعمل config:cache، Laravel بيجمع كل ملفات config في ملف واحد، ومبيقراش ملف .env تاني.\nفأي استدعاء لـ:\nenv()\nبرة ملفات config بيرجع null.\n\nالحل:\n• خلي استدعاء:\nenv()\nفي ملفات config بس، زي config/services.php.\n• في الكود استخدم:\nconfig('services.payment.key')\n• لو عدلت في .env على السيرفر، شغّل config:cache تاني عشان التعديل يتقري.\n\nولو حاجة مش راكبة عندك Local، جرب config:clear الأول، بيحل مشاكل كتير.\n\n#Laravel #PHP #Backend #DevOps #WebDevelopment"
 }

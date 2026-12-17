@@ -1,0 +1,44 @@
+{
+ "n": 38,
+ "date": "2026-12-29",
+ "slot": "am",
+ "slug": "laravel-storage-link-images-404",
+ "category": "Laravel",
+ "file": "filesystems.php",
+ "title": "الصور <span>مش ظاهرة</span> على السيرفر",
+ "sub": "غالباً ناسي storage:link",
+ "og_title": "الصور بترجع 404 على السيرفر في Laravel؟ غالباً ناسي storage:link",
+ "og_desc": "الـ public Disk بيخزن في storage/app/public ومحتاج Symbolic Link",
+ "visual": {
+  "type": "code",
+  "lines": [
+   {
+    "h": "<span class=\"c\">// saved in storage/app/public</span>"
+   },
+   {
+    "h": "<span class=\"v\">$path</span> = <span class=\"v\">$request</span>-&gt;<span class=\"f\">file</span>(<span class=\"s\">'avatar'</span>)"
+   },
+   {
+    "h": "  -&gt;<span class=\"f\">store</span>(<span class=\"s\">'avatars'</span>, <span class=\"s\">'public'</span>);"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\">// public/storage → storage/app/public</span>"
+   },
+   {
+    "h": "php artisan storage:link",
+    "c": "hp"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "Storage::<span class=\"f\">url</span>(<span class=\"v\">$path</span>);",
+    "c": "hp"
+   }
+  ]
+ },
+ "text": "كنت شغال على مشروع Laravel فيه صور بروفايل للدكاترة. على جهازي كل حاجة تمام، والصور بتترفع وبتظهر.\nرفعت المشروع على السيرفر: الرفع شغال، والملف موجود فعلاً في الفولدر، بس الصورة نفسها بترجع 404.\n\nالسبب:\nالـ public Disk في Laravel بيخزن الملفات في:\nstorage/app/public\nوالفولدر ده مش جوه فولدر public اللي السيرفر بيعرضه للناس. عشان كده محتاج Symbolic Link من:\npublic/storage\nللفولدر ده.\nعلى جهازي كنت عامله من زمان ونسيته، وعلى السيرفر محدش عمله.\n\nالحل:\n• شغّل الأمر ده على السيرفر:\nphp artisan storage:link\n• ضيفه في خطوات الـ Deploy، خصوصاً لو كل Deploy بيعمل نسخة جديدة من فولدر المشروع.\n• متكتبش رابط الصورة بإيدك. استخدم:\nStorage::url($path)\nوهو بيضيف /storage قبل المسار.\n• ولو عندك فولدرات تانية محتاجة Link، تقدر تضيفها في مصفوفة links جوه config/filesystems.php.\n\nولو الصور كتير، أو المشروع هيشتغل على أكتر من سيرفر، فكّر في S3 أو أي Object Storage بدل ما الصور تبقى على هارد سيرفر واحد.\n\n#Laravel #PHP #Backend #DevOps #WebDevelopment"
+}

@@ -1,0 +1,51 @@
+{
+ "n": 40,
+ "date": "2026-12-30",
+ "slot": "am",
+ "slug": "laravel-enum-casting-order-status",
+ "category": "Laravel",
+ "file": "OrderStatus.php",
+ "title": "حالة الأوردر <span class=\"lat\">payed</span> بدل <span class=\"lat\">paid</span>",
+ "sub": "استخدم Enum بدل النصوص في Laravel",
+ "og_title": "غلطة إملائية بوّظت تقرير المبيعات: Enum Casting في Laravel",
+ "og_desc": "خلي حالات الأوردر Enum بدل نصوص، وLaravel يحوّلها لوحده",
+ "visual": {
+  "type": "code",
+  "lines": [
+   {
+    "h": "<span class=\"k\">enum</span> OrderStatus: <span class=\"k\">string</span> {"
+   },
+   {
+    "h": "  <span class=\"k\">case</span> Pending = <span class=\"s\">'pending'</span>;"
+   },
+   {
+    "h": "  <span class=\"k\">case</span> Paid = <span class=\"s\">'paid'</span>;"
+   },
+   {
+    "h": "}"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\">// Order.php -> casts()</span>"
+   },
+   {
+    "h": "<span class=\"s\">'status'</span> =&gt; OrderStatus::<span class=\"k\">class</span>,",
+    "c": "hp"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"v\">$order</span>-&gt;status = <span class=\"s\">'payed'</span>;",
+    "c": "hr"
+   },
+   {
+    "h": "<span class=\"v\">$order</span>-&gt;status = OrderStatus::Paid;",
+    "c": "hp"
+   }
+  ]
+ },
+ "text": "كنت شغال على مشروع Laravel لمتجر، والأوردرات ليها حالات: pending وpaid وshipped، ومتخزنة كنصوص عادية.\n\nفي يوم تقرير المبيعات طلع ناقص. بعد تدوير لقيت في مكان واحد في الكود:\n$order->status = 'payed';\nغلطة إملائية، والداتابيز قبلتها عادي، والتقرير بيعد paid بس.\n\nالحل: PHP Enum مع الـ Casting بتاع Laravel.\n• اعمل Enum فيه كل الحالات:\nenum OrderStatus: string\n• في الموديل، جوه casts:\n'status' => OrderStatus::class\n• ومن هنا بتكتب:\n$order->status = OrderStatus::Paid;\n\nساعتها Laravel بيحوّل القيمة من وإلى Enum لوحده وإنت بتقرا أو بتكتب.\nولو كتبت حالة مش موجودة، زي:\nOrderStatus::Payed\nهيطلع Error فوراً، والـ IDE هيعلّم عليها قبل ما تشغّل الكود أصلاً.\n\nوفيه مكسب تاني: كل الحالات بقت في ملف واحد. أي حد جديد في المشروع يفتحه ويعرف الأوردر ممكن يبقى في أنهي حالة، من غير ما يدوّر في الكود.\n\nولو عندك عمود بيخزن أكتر من حالة، فيه كمان:\nAsEnumCollection\n\n#Laravel #PHP #CleanCode #Backend #WebDevelopment"
+}

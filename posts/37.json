@@ -1,0 +1,43 @@
+{
+ "n": 37,
+ "date": "2026-12-28",
+ "slot": "pm",
+ "slug": "laravel-queue-restart-after-deploy",
+ "category": "Laravel",
+ "file": "deploy.sh",
+ "title": "الـ <span class=\"lat\">Queue</span> لسه شغال <span>بالكود القديم</span>",
+ "sub": "ليه لازم queue:restart بعد كل Deploy",
+ "og_title": "عملت Deploy والـ Queue لسه شغال بالكود القديم",
+ "og_desc": "الـ Queue Worker مبيشوفش الكود الجديد غير بعد queue:restart",
+ "visual": {
+  "type": "code",
+  "lines": [
+   {
+    "h": "<span class=\"c\"># deploy.sh</span>"
+   },
+   {
+    "h": "git pull origin main"
+   },
+   {
+    "h": "composer install --no-dev"
+   },
+   {
+    "h": "php artisan migrate --force"
+   },
+   {
+    "h": "php artisan queue:restart",
+    "c": "hp"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\"># needs a persistent cache driver</span>"
+   },
+   {
+    "h": "<span class=\"c\"># (array driver fails silently)</span>"
+   }
+  ]
+ },
+ "text": "كنت شغال على مشروع Laravel، والفواتير بتتبعت للعملاء بالإيميل عن طريق Queue.\nاكتشفنا Bug في حساب الضريبة جوه الفاتورة، صلحته وعملت Deploy، وجربت بنفسي من الموقع: الرقم مظبوط.\n\nبعد ساعة عميل بعت إن الفاتورة اللي وصلته لسه بالرقم الغلط.\n\nالسبب:\nالـ Worker اللي شغال بالأمر ده:\nphp artisan queue:work\nهو Process شغالة على طول ومش بتقف. بتحمّل التطبيق مرة واحدة لما تبدأ، ومبتعملش Reload لأي كود جديد بعدها.\nفالموقع كان شغال بالكود الجديد، والـ Worker لسه شغال بالقديم.\n\nالحل:\n• ضيف في آخر سكريبت الـ Deploy:\nphp artisan queue:restart\n• الأمر ده مش بيقتل الـ Workers في النص. كل Worker بيخلص الـ Job اللي في إيده وبعدين يقفل.\n• لازم يكون فيه Supervisor أو أي Process Monitor يرجّع الـ Workers تاني، وساعتها بيقوموا بالكود الجديد.\n• الأمر محتاج Cache Driver بيحفظ الداتا بين الـ Requests. لو الكاش array، الأمر هيفشل من غير ما يقولك.\n\nونفس الكلام لو عدلت في .env أو أي Config: الـ Worker مش هيشوف التعديل غير بعد الـ Restart.\n\nومن ساعتها أي إصلاح في كود بيشتغل جوه Queue، بجربه من الـ Queue نفسها، مش من الموقع بس.\n\n#Laravel #PHP #Queues #DevOps #Backend"
+}

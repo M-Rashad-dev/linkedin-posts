@@ -1,0 +1,43 @@
+{
+ "n": 46,
+ "date": "2027-01-02",
+ "slot": "am",
+ "slug": "git-revert-not-reset-shared-branch",
+ "category": "Git",
+ "file": "terminal",
+ "title": "رفعت <span class=\"lat\">Commit</span> غلط على <span class=\"lat\">main</span>؟",
+ "sub": "على أي Branch مشترك، استخدم revert",
+ "og_title": "رفعت Commit غلط على main؟ استخدم revert مش reset",
+ "og_desc": "الـ reset بيعدّل التاريخ ويبوظ نسخ باقي الفريق، والـ revert بيعمل Commit جديد",
+ "visual": {
+  "type": "code",
+  "lines": [
+   {
+    "h": "<span class=\"c\"># shared branch: no history rewrite</span>"
+   },
+   {
+    "h": "git reset --hard HEAD~1",
+    "c": "hr"
+   },
+   {
+    "h": "git push --force",
+    "c": "hr"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\"># safe: a new commit that undoes it</span>"
+   },
+   {
+    "h": "git revert a1b2c3d",
+    "c": "hp"
+   },
+   {
+    "h": "git push",
+    "c": "hp"
+   }
+  ]
+ },
+ "text": "كنت شغال مع فريق على مشروع Laravel، وزميل رفع Commit على main فيه كود لسه مش جاهز وكسر صفحة الدفع. وعاوز يرجع فيه بسرعة.\nأول حاجة عملها:\ngit reset --hard HEAD~1\nوبعدها:\ngit push --force\n\nعنده الموضوع اتحل. بس باقي الفريق كانوا عملوا pull للـ Commit ده. وأول ما حد فيهم عمل push، الـ Commit الغلط رجع تاني، ومعاه Conflicts ملهاش لازمة.\n\nالفرق:\n• الأمر reset بيشيل الـ Commit من التاريخ نفسه، وده بيبوظ أي حد عنده نسخة من التاريخ القديم.\n• الأمر revert بيعمل Commit جديد بيعكس التغييرات، والتاريخ بيفضل زي ما هو. وتقدر كمان تعمل revert للـ revert لو احتجت.\n\nوالقاعدة اللي في Docs بتاعة GitLab واضحة: متعدلش تاريخ الـ Default Branch أو أي Branch مشترك.\n\nالصح هنا:\ngit revert <commit-sha>\nوبعدها push عادي.\n\nوخلي reset للـ Commits اللي لسه على جهازك ومحدش شافها.\n\nولو الـ Commit الغلط كان Merge Commit، الـ revert محتاج تحدد أنهي Parent ترجعله بـ -m، فاقرا الأمر كويس قبل ما تنفذه.\n\n#Git #GitHub #Programming #SoftwareEngineering"
+}

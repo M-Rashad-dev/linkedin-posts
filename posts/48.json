@@ -1,0 +1,47 @@
+{
+ "n": 48,
+ "date": "2027-01-03",
+ "slot": "am",
+ "slug": "laravel-log-daily-disk-full",
+ "category": "Laravel",
+ "file": ".env",
+ "title": "السيرفر وقف عشان <span class=\"lat\">laravel.log</span> <span>ملّى الهارد</span>",
+ "sub": "اختار الـ Log Channel صح من الأول",
+ "og_title": "السيرفر وقف عشان laravel.log ملّى الهارد",
+ "og_desc": "الـ single بيكتب في ملف واحد بيكبر على طول، والحل daily و LOG_LEVEL",
+ "visual": {
+  "type": "code",
+  "lines": [
+   {
+    "h": "<span class=\"c\"># default: one file, grows forever</span>"
+   },
+   {
+    "h": "LOG_STACK=single",
+    "c": "hr"
+   },
+   {
+    "h": "LOG_LEVEL=debug",
+    "c": "hr"
+   },
+   {
+    "h": " "
+   },
+   {
+    "h": "<span class=\"c\"># one file per day, old ones deleted</span>"
+   },
+   {
+    "h": "LOG_STACK=daily",
+    "c": "hp"
+   },
+   {
+    "h": "LOG_DAILY_DAYS=14",
+    "c": "hp"
+   },
+   {
+    "h": "LOG_LEVEL=warning",
+    "c": "hp"
+   }
+  ]
+ },
+ "text": "كنت شغال على مشروع Laravel على VPS صغير. في يوم الموقع وقف، والسبب إن مفيش مساحة فاضية على الهارد.\nبعد تدوير لقيت ملف واحد واكل المساحة كلها:\nstorage/logs/laravel.log\n\nالسبب:\nفي ملف .env الافتراضي بتاع Laravel:\nLOG_STACK=single\nLOG_LEVEL=debug\nيعني كل الـ Logs بتتكتب في ملف واحد، بكل التفاصيل، ومفيش حاجة بتمسح القديم. ومع شهور من الـ Requests، الملف كبر لحد ما ملّى الهارد.\n\nالحل:\n• استخدم daily بدل single، فكل يوم بيبقى له ملف لوحده.\n• حدد عدد الأيام اللي تتحفظ بـ:\nLOG_DAILY_DAYS\nوالملفات الأقدم بتتمسح لوحدها. القيمة الافتراضية 14 يوم.\n• في الـ Production ارفع الـ Level لـ warning أو error، عشان رسايل debug وinfo متتكتبش أصلاً.\n• شيل أي سطر زي ده كنت حاطه وقت الـ Debugging ونسيته:\nLog::info(...)\n• ولو عندك أكتر من سيرفر، ابعت الـ Logs لمكان واحد بدل ما تدوّر على كل سيرفر لوحده.\n\nوراقب مساحة الهارد نفسها، مش الـ Logs بس. الـ Uploads والـ Backups القديمة بتعمل نفس المشكلة.\n\n#Laravel #PHP #DevOps #Backend #Logging"
+}
