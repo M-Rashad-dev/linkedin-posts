@@ -53,8 +53,8 @@
    "description": "نقاش: إيه اللي اتغير فعلاً في شغلنا وإيه اللي لسه محتاجك"
   }
  },
- "2026-12-19": {
-  "am": {
+ "2027-01-04": {
+  "pm": {
    "n": 5,
    "comment": "لو بتدور على أول شغل، البورتفوليو بتاعك أهم من الـ CV نفسه.\nبس أغلب البورتفوليوهات اللي بشوفها شبه بعض: Todo App وWeather App وCalculator.\n\nاللي بيعين بيشوف المشاريع دي كل يوم، ومش بتفرق معاه.\n\nبدل 20 مشروع صغير، اعمل 3 مشاريع حقيقية:\n• مشروع بيحل مشكلة حقيقية، حتى لو صغيرة: نظام حجز لعيادة قريبك، أو متجر بسيط لحد تعرفه.\n• فيه الحاجات اللي هتعملها في الشغل فعلاً: تسجيل دخول وصلاحيات، Database فيها علاقات، رفع ملفات، ومنشور على سيرفر.\n• فيه لينك شغال يقدر يجربه، وREADME يشرح المشكلة والتقنيات وإيه اللي اتعلمته.\n\nولو حد استخدم المشروع فعلاً، اكتب ده. مستخدمين حقيقيين بيفرقوا أكتر من أي تقنية.\n\nاللي بيعين مش بيدور على حد عارف كل حاجة، بيدور على حد يقدر يخلص حاجة للآخر.\n\n{hashtag|\\#|Junior} {hashtag|\\#|Career} {hashtag|\\#|WebDevelopment} {hashtag|\\#|Portfolio} {hashtag|\\#|Programming}",
    "url": "https://m-rashad-dev.github.io/linkedin-posts/p/junior-portfolio-projects/",
@@ -62,6 +62,16 @@
    "title": "3 مشاريع في البورتفوليو أحسن من 20 Todo App",
    "description": "إزاي تختار مشاريع بورتفوليو بتفرق معاك في التقديم على الشغل"
   },
+  "am": {
+   "n": 50,
+   "comment": "كنت شغال على صفحة حجز في تطبيق React، والصفحة كلها كانت Component واحد: بيانات الدكتور، واختيار المعاد، وفورم المريض، والدفع. حوالي 600 سطر، وأكتر من 15 useState.\n\nأي تعديل صغير في الفورم كان بياخد وقت عشان ألاقي مكانه، وكل مرة أخاف أبوّظ حتة تانية.\n\nإمتى تقسم؟\n• لما تلاقي State مستخدمة في جزء واحد بس من الصفحة. ده غالباً Component لوحده.\n• لما تحتاج تعمل Scroll كتير عشان تفهم الكومبوننت بيعمل إيه.\n• لما نفس الـ JSX بيتكرر في أكتر من مكان.\n\nقسمتها كده:\n• كل جزء من الصفحة بقى Component لوحده: DoctorInfo وSlotPicker وPatientForm.\n• الـ State اللي محتاجها أكتر من جزء، زي المعاد المختار، فضلت في الصفحة الأب ونازلة كـ Props.\n• الـ State اللي جزء واحد بس محتاجها، زي قيم الفورم، نزلت جوه الكومبوننت بتاعها.\n• منطق الحجز نفسه \\(الـ API والـ Loading والـ Errors\\) طلعته في Custom Hook اسمه useBooking.\n\nالنتيجة: الصفحة الأب بقت حوالي 60 سطر، وكل جزء أقدر أفهمه وأعدّله لوحده.\n\nومش لازم تقسم من أول يوم. ابدأ بكومبوننت واحد، وقسّم لما تحس إنك بتتوه جواه.\n\n{hashtag|\\#|React} {hashtag|\\#|JavaScript} {hashtag|\\#|Frontend} {hashtag|\\#|CleanCode} {hashtag|\\#|WebDevelopment}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/react-split-big-component/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/react-split-big-component/og.png",
+   "title": "كومبوننت React فيه 600 سطر: إمتى تقسمه وإزاي",
+   "description": "كل جزء في Component لوحده، والـ State تنزل لأقرب مكان محتاجها"
+  }
+ },
+ "2026-12-19": {
   "pm": {
    "n": 6,
    "comment": "الـ Laravel 13 نزل في مارس، وأغلب الناس اللي حدّثت مركزة على الـ AI SDK بس.\nبس فيه حاجات أصغر بتوفر كود كتير كل يوم:\n\n1. Queue::route\nبدل ما تحدد الـ queue والـ connection جوه كل Job، تقدر تحدد القواعد دي في مكان واحد.\nالميثود دي بتاخد كلاس الـ Job وتحدد له connection وqueue، وكده كل الإعدادات قدامك في ملف واحد.\n\n2. PHP Attributes\nالـ Middleware والـ Authorization وإعدادات الـ Queue زي Tries وTimeout بقت تتكتب فوق الكلاس أو الميثود نفسها.\nالكود بقى واضح أكتر وإنت بتقراه.\n\n3. Cache::touch\nبتمد مدة صلاحية عنصر في الكاش من غير ما تجيبه وتخزنه تاني.\n\nومعلومة مهمة: Laravel 11 خلص دعمه الأمني في مارس 2026، وLaravel 12 بياخد إصلاحات أمنية بس لحد فبراير 2027.\nلو لسه على 11، ده وقت التحديث.\n\n{hashtag|\\#|Laravel} {hashtag|\\#|PHP} {hashtag|\\#|Backend} {hashtag|\\#|WebDevelopment}",
@@ -69,6 +79,14 @@
    "image": "https://m-rashad-dev.github.io/linkedin-posts/p/laravel-13-features/og.png",
    "title": "3 حاجات في Laravel 13 غالباً مش بتستخدمها",
    "description": "Queue::route و PHP Attributes و Cache::touch"
+  },
+  "am": {
+   "n": 51,
+   "comment": "امبارح جوجل نزّلت موديل جديد اسمه Gemini Helium، بعد حوالي 5 أسابيع بس من Gemini 4 Hydrogen اللي جاي مكانه.\n\nالموديل ده مش أقوى موديل عندهم. ده الموديل السريع والرخيص، ومعمول للشغل الكتير المتكرر: الكود، وتحليل المستندات، والـ Subagents اللي بتشتغل بالتوازي.\n\nإيه اللي يهمنا كمطورين:\n• السعر 1.5 دولار لكل مليون Token دخل و7.5 للخرج، نفس سعر Hydrogen بالظبط. وفيه Free Tier في AI Studio والـ Gemini API.\n• جوجل بتقول إنه بيوصل لنفس مستوى Hydrogen وهو بيكتب Tokens أقل بأكتر من 40%. ولأن الخرج هو الأغلى، ده معناه فاتورة أقل.\n• في تجارب الكود بتاعتهم، التكلفة قلّت من 20% لـ 30% على مستوى التفكير medium، والمطورين رجعوا في تعديلاته أو لغوها أقل بحوالي 40%.\n• الـ Context Window حوالي مليون Token، والخرج لحد 65 ألف Token في الطلب الواحد.\n• فيه 5 مستويات تفكير من minimal لحد xhigh، والافتراضي high.\n\nوالطريقة اللي جوجل بتقترحها: موديل أكبر يخطط للمهمة، وHelium ينفذ الأجزاء الصغيرة بالتوازي.\n\nاسمه في الـ API:\ngemini-helium\n\nبس خد بالك قبل ما تغيّر اسم الموديل في الكود:\n• لو كودك بيبعت thinking\\_budget، الطلب هيرجع Error 400، واستخدم مستويات التفكير بداله.\n• قيم الـ Sampling زي temperature ثابتة، واللي بتبعته مش هيتطبق.\n• كل الأرقام دي من جوجل نفسها، ولسه مفيش اختبارات مستقلة.\n\nرأيي: لو عندك Feature فيها AI بتتنادى كتير، زي تلخيص أو تصنيف أو ردود Support، ده موديل يستاهل تجربه وتقارن الفاتورة. بس جربه على داتا حقيقية من مشروعك الأول، وبعدين قرر.\n\n{hashtag|\\#|AI} {hashtag|\\#|Gemini} {hashtag|\\#|Google} {hashtag|\\#|Programming} {hashtag|\\#|Developers}",
+   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/gemini-helium-for-developers/",
+   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/gemini-helium-for-developers/og.png",
+   "title": "Gemini Helium: موديل جوجل الجديد، إيه اللي يهمك كمطور؟",
+   "description": "السعر، وTokens أقل في الخرج، وحاجتين خد بالك منهم قبل ما تغيّر اسم الموديل"
   }
  },
  "2026-12-14": {
@@ -421,16 +439,6 @@
    "image": "https://m-rashad-dev.github.io/linkedin-posts/p/first-job-freelance-or-company/og.png",
    "title": "أول شغلانة ليك: Freelance ولا شركة؟",
    "description": "رأيي: الشركة الأول، وإمتى الـ Freelance يبقى منطقي"
-  }
- },
- "2027-01-04": {
-  "am": {
-   "n": 50,
-   "comment": "كنت شغال على صفحة حجز في تطبيق React، والصفحة كلها كانت Component واحد: بيانات الدكتور، واختيار المعاد، وفورم المريض، والدفع. حوالي 600 سطر، وأكتر من 15 useState.\n\nأي تعديل صغير في الفورم كان بياخد وقت عشان ألاقي مكانه، وكل مرة أخاف أبوّظ حتة تانية.\n\nإمتى تقسم؟\n• لما تلاقي State مستخدمة في جزء واحد بس من الصفحة. ده غالباً Component لوحده.\n• لما تحتاج تعمل Scroll كتير عشان تفهم الكومبوننت بيعمل إيه.\n• لما نفس الـ JSX بيتكرر في أكتر من مكان.\n\nقسمتها كده:\n• كل جزء من الصفحة بقى Component لوحده: DoctorInfo وSlotPicker وPatientForm.\n• الـ State اللي محتاجها أكتر من جزء، زي المعاد المختار، فضلت في الصفحة الأب ونازلة كـ Props.\n• الـ State اللي جزء واحد بس محتاجها، زي قيم الفورم، نزلت جوه الكومبوننت بتاعها.\n• منطق الحجز نفسه \\(الـ API والـ Loading والـ Errors\\) طلعته في Custom Hook اسمه useBooking.\n\nالنتيجة: الصفحة الأب بقت حوالي 60 سطر، وكل جزء أقدر أفهمه وأعدّله لوحده.\n\nومش لازم تقسم من أول يوم. ابدأ بكومبوننت واحد، وقسّم لما تحس إنك بتتوه جواه.\n\n{hashtag|\\#|React} {hashtag|\\#|JavaScript} {hashtag|\\#|Frontend} {hashtag|\\#|CleanCode} {hashtag|\\#|WebDevelopment}",
-   "url": "https://m-rashad-dev.github.io/linkedin-posts/p/react-split-big-component/",
-   "image": "https://m-rashad-dev.github.io/linkedin-posts/p/react-split-big-component/og.png",
-   "title": "كومبوننت React فيه 600 سطر: إمتى تقسمه وإزاي",
-   "description": "كل جزء في Component لوحده، والـ State تنزل لأقرب مكان محتاجها"
   }
  }
 }
